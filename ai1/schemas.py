@@ -30,10 +30,10 @@ class PostingOut(BaseModel):
     preferred: list[str] = []
     required_documents: list[str] = []
     benefits: Optional[str] = None
-    activity_period: Optional[str] = None
+    activity_period: Optional[str] = None 
     extra: Optional[Extra] = None
     mode: Optional[Literal["온라인", "오프라인", "혼합"]] = None
-    participation: Optional[Literal["개인", "팀", "무관"]] = None   # team_type을 대체
+    participation: Optional[Literal["개인", "팀", "무관"]] = None
     max_grade: Optional[int] = None
 
 class AnalyzeRequest(BaseModel):
