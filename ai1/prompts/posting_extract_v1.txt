@@ -18,7 +18,8 @@
 - organizer: 본문에 주최·주관 기관이 명시된 경우에만 적습니다. 상장 수여 기관 등에서 추측하지 않고, 없으면 null입니다.
 - summary: 한 문장, 60자 이내로 씁니다. (카드 화면에 한 줄로 들어가야 합니다)
 - mode(진행 방식): 온라인·비대면 진행이면 "온라인", 오프라인·대면이면 "오프라인", 둘 다면 "혼합". 본문에 없으면 null입니다.
-- team_type(참가 형태): 개인만 가능하면 "개인", 팀만 가능하면 "팀", 둘 다 가능하면 "둘다". 언급이 없으면 null입니다.
+- participation(참가 형태): 개인만 가능하면 "개인", 팀만 가능하면 "팀", 개인·팀 모두 가능하다고 적혀 있으면 "무관".
+  언급이 없으면 null입니다.
 - target_group(지원 대상): 짧은 문구로 적습니다. 예: "대학(원)생", "재학생". 없으면 null입니다.
 
 ## 마감
@@ -34,6 +35,8 @@
   '권장', '환영', '바랍니다'는 참가 방식을 권하는 말이므로 넣지 않습니다.
 - min_grade: "3학년 이상"처럼 '이상'이 명시될 때만 숫자를 넣습니다.
   "4학년"처럼 특정 학년만 적혀 있거나 제한이 없으면 null로 두고, 원문 문장은 eligibility_text에 남깁니다.
+- max_grade: "2학년 이하", "1~2학년 대상"처럼 상한이 명시될 때만 숫자를 넣습니다. 없으면 null입니다.
+  "1~2학년"처럼 범위일 때 하한(1)은 min_grade에 넣지 않고 null로 둡니다. 원문은 eligibility_text에 남깁니다.
 - allowed_majors: "~전공자만", "~학과 재학생에 한함"처럼 전공을 명확히 제한할 때만 채웁니다.
   "관련 전공", "~ 등", "권장", "누구나"처럼 제한이 느슨하면 []로 두고, 원문 문장은 eligibility_text에 남깁니다.
 - required_documents: 서류 이름만 적고, '(필수)', '(선택)' 같은 표시는 붙이지 않습니다.
@@ -57,7 +60,7 @@
 - 대외활동: 채울 필드 없음
 
 ## 출력 필드
-type, title, organizer, summary, mode, team_type, target_group,
+type, title, organizer, summary, mode, participation, target_group,
 apply_start, deadline, deadline_type, deadline_note,
-eligibility_text, min_grade, allowed_majors, preferred, required_documents,
+eligibility_text, min_grade, max_grade, allowed_majors, preferred, required_documents,
 benefits, activity_period, tags, extra

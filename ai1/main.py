@@ -25,6 +25,7 @@ MOCK_RESULT = {
     "summary": "대학생 대상 SW 아이디어 공모전 (가짜 데이터)",
     "eligibility_text": ["대학(원)생", "팀 구성 가능(최대 4인)"],
     "min_grade": None,
+    "max_grade": None,
     "allowed_majors": [],
     "preferred": ["관련 수상 경력자"],
     "required_documents": ["참가신청서", "기획서"],
@@ -34,7 +35,7 @@ MOCK_RESULT = {
     "link": "https://example.com/contest/123",
     "source_format": "text",
     "mode": "온라인",
-    "team_type": "둘다",
+    "participation": "무관",
     "target_group": "대학(원)생",
 }
 
