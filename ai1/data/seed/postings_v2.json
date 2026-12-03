@@ -89,44 +89,226 @@
     "source_format": "text"
   },
   {
+    "type": "공모전",
+    "title": "제24회 KPR 대학생 PR 아이디어 공모전",
+    "organizer": "㈜케이피알앤드어소시에이츠 (KPR)",
+    "apply_start": "2026-11-09",
+    "deadline": "2027-01-05",
+    "deadline_type": "날짜",
+    "deadline_note": "17:59:59 까지, 홈페이지 온라인 접수",
+    "tags": [
+      "마케팅",
+      "예술/콘텐츠"
+    ],
+    "summary": "국내 대학생들을 대상으로 창의적인 PR 아이디어를 발굴하는 공모전입니다.",
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "대외활동",
+    "title": "서포터즈",
+    "organizer": null,
+    "apply_start": "2026-11-23",
+    "deadline": "2026-12-13",
+    "deadline_type": "날짜",
+    "deadline_note": "이메일 접수",
+    "tags": [],
+    "summary": null,
+    "eligibility_text": [
+      "상상마당 및 문화예술 전반 관심자(나이, 학력, 직업 제한 없음)",
+      "콘텐츠 기획, 촬영, 편집, 출연 가능자"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "장학금",
+    "title": "청년창업농 장학금",
+    "organizer": null,
+    "apply_start": "2026-12-01",
+    "deadline": "2027-01-05",
+    "deadline_type": "날짜",
+    "deadline_note": "17:00 까지",
+    "tags": [
+      "경영/창업"
+    ],
+    "summary": "농업농촌농산업 분야 취ㆍ창업을 조건으로 장학금을 지원합니다.",
+    "eligibility_text": [
+      "대한민국 국적자",
+      "대학교 3학년 이상(선발학기 기준, 3학년 1학기 진학 예정자 포함) 또는 전문대 및 농업계대학 농식품계열학과 1학년 2학기 이상",
+      "재학생 중 시행연도(2027.1.1.) 기준 만40세 미만인 자(1987.1.1.이후 출생자)",
+      "직전학기 기준 학점 12학점 이상 이수",
+      "직전학기 기준 성적 70점 이상"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": "등록금 + 학업장려금 250만원",
+    "activity_period": null,
+    "extra": {
+      "amount": "등록금 + 학업장려금 250만원",
+      "gpa_requirement": "70점 이상 (백분위 점수, 직전학기 12학점 이상 이수)"
+    },
+    "mode": "온라인",
+    "participation": "개인",
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "장학금",
+    "title": "문우림 제6기 장학생 모집",
+    "organizer": null,
+    "apply_start": "2026-11-09",
+    "deadline": "2026-12-11",
+    "deadline_type": "날짜",
+    "deadline_note": "23시 59분까지, 온라인 접수",
+    "tags": [
+      "인문/사회"
+    ],
+    "summary": "동아시아 고전과 역사에 관심 있는 학부생을 선발하여 장학금 및 교육비를 지원합니다.",
+    "eligibility_text": [
+      "대한민국 국적 보유자 (복수국적자 지원 가능)",
+      "학부 2, 3학년이며 2개 학기 이상 이수자 (학년 수료 기준은 재학 중인 학교 기준을 따름)",
+      "이수 학기 개수에 계절 학기는 불포함",
+      "2026년 10월 기준, 1학년 2학기 이수 후~3학년 2학기 이수 후 휴학중인 자",
+      "학제가 5년 혹은 6년인 전공에 한하여, 각각 2~4학년과 2~5학년에 재학중인 자",
+      "평균 학점 3.5 이상인 자(4.5 만점 기준)",
+      "2년간 재단 연수 프로그램에 대면 참여할 수 있는 자",
+      "도중 어학연수 및 교환학생, 군 복무 등의 사유로 프로그램 중단이 불가함"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "온라인 지원서",
+      "대학교 성적증명서"
+    ],
+    "benefits": "문우림 프로그램 교육비 및 답사비 전액 지원, 교통비 지원(수도권 외 거주자), 장학금(연간 800만원)",
+    "activity_period": "2년(2027년 2월~2029년 2월)",
+    "extra": {
+      "amount": "연간 800만원",
+      "selection_count": 10,
+      "gpa_requirement": "평균 3.5 이상 (4.5 만점 기준)"
+    },
+    "mode": "오프라인",
+    "participation": "개인",
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
     "type": "인턴십",
-    "title": "물리 AI 기반 미래상황 탐지 및 이상 예측 기술 개발 현장실습",
-    "organizer": "한국과학기술연구원",
+    "title": "서울영커리언스 인턴십",
+    "organizer": null,
+    "apply_start": "2027-01-04",
+    "deadline": "2027-01-22",
+    "deadline_type": "날짜",
+    "deadline_note": "2027. 1. 22.(금)까지 신청접수",
+    "tags": [
+      "기타"
+    ],
+    "summary": "서울 소재 대학 재학생을 대상으로 직무훈련과 인턴형 실습 기회를 제공합니다.",
+    "eligibility_text": [
+      "참여학생 : 서울영커리언스 참여 대학(41학교) 재학 청년(만19~39세)"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": "표준현장실습학기제와 연계하여 학점인정(최대 18학점)",
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": "개인",
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "Software Engineer, Backend (인턴) - 서비스 코어 (지도)",
+    "organizer": "당근",
+    "apply_start": null,
+    "deadline": "2026-12-27",
+    "deadline_type": "날짜",
+    "deadline_note": "오후 11시 59분 마감 예정, 상황에 따라 조기 마감 혹은 연장될 수 있음",
+    "tags": [
+      "IT/개발"
+    ],
+    "summary": "당근 지도 Maps 서비스 코어 백엔드 인턴 채용 공고",
+    "eligibility_text": [
+      "체험형 인턴 포지션으로 해당 기간 동안 풀타임 근무가 가능해야 해요"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "공간 데이터 처리, 지도, 검색 시스템을 다뤄 보신 분",
+      "본인만의 AI 에이전트 워크플로우를 만들고, 실제 개발에 적용하며 개선해 보신 분",
+      "실제 사용자가 있는 서비스를 개발·운영하며 성능이나 안정성을 개선해 보신 분",
+      "여러 서비스가 함께 사용하는 플랫폼이나 API를 설계하고 운영해 보신 분",
+      "대규모 데이터 파이프라인이나 이벤트 수집·처리 시스템을 구축해 보신 분",
+      "장애인 및 보훈대상자는 채용 전형 시 우대"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": "3개월 근무 후 평가에 따라 3개월 연장 여부 결정",
+    "extra": {
+      "work_location": "신논현역 오피스",
+      "work_schedule": "주 5일 대면 근무, 풀타임"
+    },
+    "mode": "오프라인",
+    "participation": "개인",
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "Product Engineer 인턴",
+    "organizer": "핀다",
     "apply_start": null,
     "deadline": null,
     "deadline_type": "미정",
     "deadline_note": null,
     "tags": [
-      "IT/개발",
-      "공학"
+      "IT/개발"
     ],
-    "summary": "한국과학기술연구원에서 수소 기체 누출 탐지 등 물리 AI 기술 개발을 보조할 현장실습생을 모집합니다.",
+    "summary": "핀다 오픈업에서 B2B CRM 개발 및 DB 설계를 담당할 Product Engineer 인턴을 모집합니다.",
     "eligibility_text": [
-      "컴퓨터공학, 인공지능, 전자공학 등 관련 전공자",
-      "Python 프로그래밍 및 AI·딥러닝 기술에 관심이 있는 학생"
+      "채용 과정에서 허위사실이나 부정행위가 발견될 경우, 입사 이후에도 채용이 취소될 수 있습니다."
     ],
     "min_grade": null,
-    "allowed_majors": [
-      "컴퓨터공학",
-      "인공지능",
-      "전자공학"
-    ],
-    "preferred": [
-      "PyTorch 등 딥러닝 프레임워크 활용 경험자 우대",
-      "물리 AI, 유체역학, 수치해석 또는 물리 시뮬레이션 관련 지식 보유자 우대",
-      "AI 분야 대학원 진학 및 연구개발에 관심이 있는 학생 우대"
-    ],
+    "allowed_majors": [],
+    "preferred": [],
     "required_documents": [],
-    "benefits": "월 1,690,000 원",
-    "activity_period": "2026-12-21 ~ 2027-02-19",
-    "extra": {
-      "work_location": "서울특별시 성북구 화랑로14길 5 한국과학기술연구원",
-      "work_schedule": "월, 화, 수, 목, 금 09:00 ~ 18:00",
-      "pay": "월 1,690,000 원",
-      "selection_count": 3
-    },
-    "mode": "오프라인",
-    "participation": "개인",
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
     "max_grade": null,
     "link": null,
     "source_format": "text"

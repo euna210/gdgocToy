@@ -1,0 +1,27 @@
+{
+  "type": "대외활동",
+  "title": "서포터즈",
+  "organizer": null,
+  "apply_start": "2026-11-23",
+  "deadline": "2026-12-13",
+  "deadline_type": "날짜",
+  "deadline_note": "이메일 접수",
+  "tags": [],
+  "summary": null,
+  "eligibility_text": [
+    "상상마당 및 문화예술 전반 관심자(나이, 학력, 직업 제한 없음)",
+    "콘텐츠 기획, 촬영, 편집, 출연 가능자"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "link": null,
+  "source_format": "text"
+}
