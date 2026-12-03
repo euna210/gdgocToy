@@ -1,0 +1,31 @@
+{
+  "type": "공모전",
+  "title": "2026 제1회 KIBE 융합디자인 공모전",
+  "organizer": null,
+  "apply_start": "2026-12-28",
+  "deadline": "2026-12-31",
+  "deadline_type": "날짜",
+  "deadline_note": "17시까지. 메일 접수 (landkibe@naver.com)",
+  "tags": [
+    "디자인",
+    "공학"
+  ],
+  "summary": "미래 시대에 어울리는 새로운 진입 공간을 제안하는 융합디자인 공모전",
+  "eligibility_text": [
+    "조경, 건축, 도시계획, 산림, 디자인 등 관련 대학(원)생 개인 및 팀",
+    "팀은 5명 이하로 구성, 팀별 대표자 반드시 명기",
+    "2개 이상의 작품에 중복 등재 불가"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "link": null,
+  "source_format": "text"
+}

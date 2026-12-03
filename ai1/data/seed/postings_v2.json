@@ -1,0 +1,134 @@
+[
+  {
+    "type": "대외활동",
+    "title": "갤럭시 대학생 서포터즈 7기 모집",
+    "organizer": "삼성전자",
+    "apply_start": "2026-11-09",
+    "deadline": "2026-11-30",
+    "deadline_type": "날짜",
+    "deadline_note": "이메일 접수",
+    "tags": [
+      "마케팅",
+      "예술/콘텐츠"
+    ],
+    "summary": "갤럭시 제품 및 서비스 홍보와 마케팅 활동을 수행하는 대학생 서포터즈 모집",
+    "eligibility_text": [
+      "국내 대학에 재학 중인 전국의 모든 대학생",
+      "휴학/졸업예정자도 지원 가능",
+      "2027년 활동기간 동안 병역/교환 학생 중이거나 예정된 경우 지원 불가"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "2026 제1회 KIBE 융합디자인 공모전",
+    "organizer": null,
+    "apply_start": "2026-12-28",
+    "deadline": "2026-12-31",
+    "deadline_type": "날짜",
+    "deadline_note": "17시까지. 메일 접수 (landkibe@naver.com)",
+    "tags": [
+      "디자인",
+      "공학"
+    ],
+    "summary": "미래 시대에 어울리는 새로운 진입 공간을 제안하는 융합디자인 공모전",
+    "eligibility_text": [
+      "조경, 건축, 도시계획, 산림, 디자인 등 관련 대학(원)생 개인 및 팀",
+      "팀은 5명 이하로 구성, 팀별 대표자 반드시 명기",
+      "2개 이상의 작품에 중복 등재 불가"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "장학금",
+    "title": "2027년 1학기 국가장학금 1차 신청",
+    "organizer": "한국장학재단",
+    "apply_start": "2026-11-24",
+    "deadline": "2027-01-07",
+    "deadline_type": "날짜",
+    "deadline_note": "18시까지. 서류제출 및 가구원 동의는 2027-01-14 18시까지",
+    "tags": [],
+    "summary": "2027년 1학기 국가장학금 1차 신청 안내입니다.",
+    "eligibility_text": [
+      "재학생 · 신입생 · 편입생 · 재입학생 · 복학생 등 모든 학적",
+      "국가유공자, 보훈보상대상자, 북한이탈주민 등 등록금 전액을 지원받는 교육지원대상자는 국가장학금으로 대체하여 지원 불가"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": "온라인",
+    "participation": "개인",
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "물리 AI 기반 미래상황 탐지 및 이상 예측 기술 개발 현장실습",
+    "organizer": "한국과학기술연구원",
+    "apply_start": null,
+    "deadline": null,
+    "deadline_type": "미정",
+    "deadline_note": null,
+    "tags": [
+      "IT/개발",
+      "공학"
+    ],
+    "summary": "한국과학기술연구원에서 수소 기체 누출 탐지 등 물리 AI 기술 개발을 보조할 현장실습생을 모집합니다.",
+    "eligibility_text": [
+      "컴퓨터공학, 인공지능, 전자공학 등 관련 전공자",
+      "Python 프로그래밍 및 AI·딥러닝 기술에 관심이 있는 학생"
+    ],
+    "min_grade": null,
+    "allowed_majors": [
+      "컴퓨터공학",
+      "인공지능",
+      "전자공학"
+    ],
+    "preferred": [
+      "PyTorch 등 딥러닝 프레임워크 활용 경험자 우대",
+      "물리 AI, 유체역학, 수치해석 또는 물리 시뮬레이션 관련 지식 보유자 우대",
+      "AI 분야 대학원 진학 및 연구개발에 관심이 있는 학생 우대"
+    ],
+    "required_documents": [],
+    "benefits": "월 1,690,000 원",
+    "activity_period": "2026-12-21 ~ 2027-02-19",
+    "extra": {
+      "work_location": "서울특별시 성북구 화랑로14길 5 한국과학기술연구원",
+      "work_schedule": "월, 화, 수, 목, 금 09:00 ~ 18:00",
+      "pay": "월 1,690,000 원",
+      "selection_count": 3
+    },
+    "mode": "오프라인",
+    "participation": "개인",
+    "max_grade": null,
+    "link": null,
+    "source_format": "text"
+  }
+]
