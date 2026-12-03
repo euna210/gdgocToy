@@ -1,0 +1,43 @@
+{
+  "type": "인턴십",
+  "title": "물리 AI 기반 미래상황 탐지 및 이상 예측 기술 개발 현장실습",
+  "organizer": "한국과학기술연구원",
+  "apply_start": null,
+  "deadline": null,
+  "deadline_type": "미정",
+  "deadline_note": null,
+  "tags": [
+    "IT/개발",
+    "공학"
+  ],
+  "summary": "한국과학기술연구원에서 수소 기체 누출 탐지 등 물리 AI 기술 개발을 보조할 현장실습생을 모집합니다.",
+  "eligibility_text": [
+    "컴퓨터공학, 인공지능, 전자공학 등 관련 전공자",
+    "Python 프로그래밍 및 AI·딥러닝 기술에 관심이 있는 학생"
+  ],
+  "min_grade": null,
+  "allowed_majors": [
+    "컴퓨터공학",
+    "인공지능",
+    "전자공학"
+  ],
+  "preferred": [
+    "PyTorch 등 딥러닝 프레임워크 활용 경험자 우대",
+    "물리 AI, 유체역학, 수치해석 또는 물리 시뮬레이션 관련 지식 보유자 우대",
+    "AI 분야 대학원 진학 및 연구개발에 관심이 있는 학생 우대"
+  ],
+  "required_documents": [],
+  "benefits": "월 1,690,000 원",
+  "activity_period": "2026-12-21 ~ 2027-02-19",
+  "extra": {
+    "work_location": "서울특별시 성북구 화랑로14길 5 한국과학기술연구원",
+    "work_schedule": "월, 화, 수, 목, 금 09:00 ~ 18:00",
+    "pay": "월 1,690,000 원",
+    "selection_count": 3
+  },
+  "mode": "오프라인",
+  "participation": "개인",
+  "max_grade": null,
+  "link": null,
+  "source_format": "text"
+}
