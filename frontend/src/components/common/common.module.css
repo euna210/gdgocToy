@@ -1,0 +1,239 @@
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: filter 0.15s, background 0.15s;
+}
+.btn:disabled {
+  cursor: not-allowed;
+}
+.btn:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+.full {
+  width: 100%;
+}
+
+/* 크기 */
+.sm { height: 34px; padding: 0 16px; font-size: var(--fs-13); border-radius: var(--radius-pill); }
+.md { height: 44px; padding: 0 28px; font-size: var(--fs-15); border-radius: var(--radius-pill); }
+.lg { height: 72px; padding: 0 48px; font-size: var(--fs-20); border-radius: 47px; }
+
+/* 맞춤 공고 추천 받기 (그라데이션) */
+.primary { background: var(--gradient-button); color: var(--color-white); }
+.primary:disabled { background: var(--color-slate-300); }
+/* 내 정보 수정, 원문 보기 */
+.light {
+  background: var(--color-primary-light);
+  color: var(--color-white);
+  box-shadow: inset 0 0 0 2px var(--color-primary-soft);
+}
+/* 맞춤 공고 모두 보기, 캘린더에 마감일 등록 */
+.white { background: var(--color-white); color: var(--color-primary-main); }
+/* 분석하기 */
+.navy { background: #0049b7; color: var(--color-white); }
+/* 공고 더보기 */
+.outline {
+  background: var(--color-white);
+  color: var(--color-gray-600);
+  box-shadow: inset 0 0 0 1.5px var(--color-gray-200);
+  border-radius: 12px;
+}
+.ghost { background: transparent; color: var(--color-primary-main); padding: 0 4px; }
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.clickable {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(12, 117, 255, 0.14);
+}
+
+/* ---------- Tag (작은 뱃지) ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* 공고유형: 공모전, 인턴십 ... */
+.type { background: var(--color-blue-bg-200); color: var(--color-primary-main); }
+/* 분야/프로필: IT/개발, 3학년, 컴퓨터공학 */
+.category {
+  background: var(--color-blue-bg-100);
+  color: var(--color-slate-700);
+  box-shadow: inset 0 0 0 1px var(--color-blue-line-200);
+  padding: 0 18px;
+}
+/* 참여형태/참여단위: 온라인, 개인 */
+.attr {
+  background: var(--color-white);
+  color: var(--color-slate-700);
+  box-shadow: inset 0 0 0 1.2px var(--color-blue-line-200);
+  font-size: var(--fs-12);
+}
+
+/* ---------- Chip (선택 필터) ---------- */
+.chip {
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--color-blue-line-200);
+  border-radius: 28px;
+  background: var(--color-white);
+  color: var(--color-navy-800);
+  font-size: var(--fs-15);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.chip:hover {
+  background: var(--color-blue-bg-100);
+}
+.chipSelected,
+.chipSelected:hover {
+  background: var(--color-primary-main);
+  border-color: var(--color-primary-main);
+  color: var(--color-white);
+}
+
+/* ---------- Field ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.label {
+  display: flex;
+  gap: 4px;
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: var(--color-navy-800);
+}
+.required {
+  color: var(--color-primary-main);
+}
+.optional {
+  color: var(--color-gray-400);
+}
+.control {
+  width: 100%;
+  height: 56px;
+  padding: 0 22px;
+  border: 1px solid var(--color-blue-line-200);
+  border-radius: 54px;
+  background: var(--color-white);
+  font-size: var(--fs-15);
+  color: var(--color-navy-900);
+}
+.control::placeholder {
+  color: var(--color-gray-400);
+}
+.control:focus {
+  outline: none;
+  border-color: var(--color-primary-main);
+}
+textarea.control {
+  height: auto;
+  min-height: 103px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.controlError {
+  border-color: var(--color-red-500);
+}
+.hint { font-size: var(--fs-13); color: var(--color-slate-500); }
+.error { font-size: var(--fs-13); color: var(--color-red-500); }
+
+/* ---------- Modal ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(11, 31, 68, 0.45);
+}
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  padding: 28px;
+}
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.modalTitle { font-size: var(--fs-20); font-weight: 700; color: var(--color-navy-900); }
+.modalClose {
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: var(--color-slate-500);
+}
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* ---------- 상태 화면 (로딩 / 빈 / 에러) ---------- */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 16px;
+  text-align: center;
+  color: var(--color-slate-500);
+  font-size: var(--fs-15);
+}
+.stateTitle { font-size: var(--fs-18); font-weight: 700; color: var(--color-navy-900); }
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-blue-bg-200);
+  border-top-color: var(--color-primary-main);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 카드 로딩 스켈레톤 (와이어프레임 "공고 카드 정보 로딩 중일 때") */
+.skeleton {
+  border-radius: var(--radius-card);
+  background: linear-gradient(90deg, #eef3fa 25%, #f7faff 50%, #eef3fa 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}

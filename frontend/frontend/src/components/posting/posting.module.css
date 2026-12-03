@@ -1,0 +1,393 @@
+/* ================= 공고 카드 ================= */
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px 21px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px 22px;
+  min-height: 250px;
+}
+.cardCompact {
+  min-height: 237px;
+  padding: 22px;
+}
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cardTitle {
+  font-size: var(--fs-17);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-navy-900);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(var(--fs-17) * 1.35 * 2);
+}
+.hostRow {
+  display: flex;
+  gap: 8px;
+  font-size: var(--fs-13);
+}
+.host {
+  font-weight: 500;
+  color: var(--color-slate-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.summary {
+  font-size: var(--fs-13);
+  color: var(--color-slate-500);
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card > .tagRow:last-child {
+  margin-top: auto;
+}
+.cardFit {
+  margin-top: 12px;
+}
+.cardFitCompact {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-blue-line-100);
+}
+.reason {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-blue-line-100);
+  font-size: var(--fs-13);
+  color: var(--color-slate-700);
+  line-height: 1.5;
+}
+.reason strong {
+  color: var(--color-primary-main);
+}
+
+/* D-day */
+.deadline { font-weight: 700; white-space: nowrap; }
+.deadline-normal { color: var(--color-primary-main); }
+.deadline-urgent { color: var(--color-red-500); }
+.deadline-closed,
+.deadline-neutral { color: var(--color-slate-500); }
+
+/* 지원 가능 / 일부 부족 */
+.fit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 20px 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  width: fit-content;
+}
+.fitOk { background: var(--color-primary-main); color: var(--color-white); }
+.fitPartial { background: var(--color-yellow-100); color: var(--color-yellow-700); }
+
+/* 스크랩 ☆ */
+.scrap {
+  display: inline-flex;
+  padding: 2px;
+  border: none;
+  background: none;
+  color: var(--color-slate-300);
+  flex-shrink: 0;
+}
+.scrap:hover { color: var(--color-primary-soft); }
+.scrapOn,
+.scrapOn:hover { color: #ffc400; }
+
+/* ================= 상세 / 분석 공통 ================= */
+.panel {
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.mainCard {
+  padding: 36px 44px 48px;
+}
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.detailHost {
+  font-size: var(--fs-13);
+  font-weight: 500;
+  color: var(--color-slate-700);
+  margin-bottom: 8px;
+}
+.detailTitle {
+  font-size: var(--fs-32);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: 10px;
+}
+.detailSummary {
+  font-size: var(--fs-13);
+  color: var(--color-gray-600);
+}
+.originalBtn {
+  min-width: 180px;
+}
+.blockTitle {
+  font-size: var(--fs-20);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: 28px;
+}
+
+/* 지원 자격 박스 (학년 / 전공 / 학력 / 접수 시작일) */
+.qualGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.qualGrid4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.qualBox {
+  position: relative;
+  padding: 34px 20px 24px;
+  background: var(--color-blue-bg-50);
+  border: 1px solid var(--color-blue-line-200);
+  border-radius: 8px;
+}
+.qualLabel {
+  position: absolute;
+  top: -1px;
+  left: 14px;
+  padding: 4px 16px;
+  background: var(--color-primary-main);
+  color: var(--color-white);
+  font-size: var(--fs-15);
+  font-weight: 500;
+  transform: translateY(-40%);
+}
+.qualValue {
+  font-size: var(--fs-18);
+  font-weight: 700;
+  color: var(--color-gray-900);
+}
+
+/* 우대 조건 / 제출 서류 / 혜택 / 활동 기간 */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.infoCard {
+  padding: 18px 16px 24px;
+  background: var(--color-white);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(11, 31, 68, 0.12);
+  min-height: 120px;
+}
+.infoLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-bottom: 16px;
+}
+.infoLabel::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-primary-main);
+}
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-15);
+  color: var(--color-gray-800);
+}
+.infoNone {
+  font-size: var(--fs-15);
+  color: var(--color-gray-600);
+}
+
+/* 지원 가능 여부 */
+.fitPanel {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.panelTitle {
+  font-size: var(--fs-18);
+  font-weight: 700;
+  color: var(--color-gray-900);
+}
+.fitLists {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fitLists > div {
+  padding-top: 18px;
+  border-top: 1px solid var(--color-blue-line-100);
+}
+.fitListsRow {
+  flex-direction: row;
+  gap: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-blue-line-100);
+}
+.fitListsRow > div {
+  flex: 1;
+  padding-top: 0;
+  border-top: none;
+}
+.fitSubTitle {
+  font-size: var(--fs-15);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: 12px;
+}
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-15);
+  color: var(--color-gray-800);
+}
+.checkList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.checkDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-blue-bg-200);
+  color: var(--color-primary-main);
+}
+.unmetList li::before {
+  content: '!';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-yellow-100);
+  color: var(--color-yellow-700);
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+/* D-day 패널 */
+.deadlinePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 28px;
+  border-radius: var(--radius-card);
+  background: var(--gradient-primary);
+  color: var(--color-white);
+}
+.deadlineHead {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+.dday {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+}
+.deadlineAt {
+  font-size: var(--fs-15);
+}
+.deadlineBar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+}
+.deadlineBar .deadlineHead {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.deadlineBar .dday {
+  font-size: var(--fs-32);
+}
+.deadlineBar button {
+  min-width: 230px;
+}
+
+/* AI 지원 전략 */
+.strategy {
+  padding: 28px 36px;
+  min-height: 130px;
+}
+.strategyDashed {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--color-primary-soft);
+}
+.strategyTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-20);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: 16px;
+}
+.strategyTitle svg {
+  color: var(--color-primary-main);
+}
+.strategyList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 30px;
+  font-size: var(--fs-15);
+  color: var(--color-gray-800);
+  list-style: disc;
+}
+.strategyEmpty {
+  padding-left: 30px;
+  font-size: var(--fs-14);
+  color: var(--color-gray-600);
+}
