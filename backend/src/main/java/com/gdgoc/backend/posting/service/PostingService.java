@@ -14,8 +14,12 @@ public class PostingService {
 
     private final PostingRepository postingRepository;
 
-    public List<Posting> getAllPostings() {
-        return postingRepository.findAll();
+    public List<Posting> getAllPostings(String type) {
+        if (type == null || type.isBlank()) {
+            return postingRepository.findAll();
+        }
+
+        return postingRepository.findByType(type);
     }
 
     public Optional<Posting> getPosting(Long id) {
