@@ -1,0 +1,28 @@
+{
+  "type": "인턴십",
+  "title": "서울영커리언스 인턴십",
+  "organizer": null,
+  "apply_start": "2027-01-04",
+  "deadline": "2027-01-22",
+  "deadline_type": "날짜",
+  "deadline_note": "2027. 1. 22.(금)까지 신청접수",
+  "tags": [
+    "기타"
+  ],
+  "summary": "서울 소재 대학 재학생을 대상으로 직무훈련과 인턴형 실습 기회를 제공합니다.",
+  "eligibility_text": [
+    "참여학생 : 서울영커리언스 참여 대학(41학교) 재학 청년(만19~39세)"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": "표준현장실습학기제와 연계하여 학점인정(최대 18학점)",
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": "개인",
+  "max_grade": null,
+  "link": null,
+  "source_format": "text"
+}

@@ -1,0 +1,28 @@
+{
+  "type": "인턴십",
+  "title": "Product Engineer 인턴",
+  "organizer": "핀다",
+  "apply_start": null,
+  "deadline": null,
+  "deadline_type": "미정",
+  "deadline_note": null,
+  "tags": [
+    "IT/개발"
+  ],
+  "summary": "핀다 오픈업에서 B2B CRM 개발 및 DB 설계를 담당할 Product Engineer 인턴을 모집합니다.",
+  "eligibility_text": [
+    "채용 과정에서 허위사실이나 부정행위가 발견될 경우, 입사 이후에도 채용이 취소될 수 있습니다."
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "link": null,
+  "source_format": "text"
+}
