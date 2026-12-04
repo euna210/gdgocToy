@@ -16,8 +16,10 @@ public class PostingController {
     private final PostingService postingService;
 
     @GetMapping
-    public List<PostingResponse> getAllPostings() {
-        return postingService.getAllPostings()
+    public List<PostingResponse> getAllPostings(
+            @RequestParam(value = "type", required = false) String type) {
+
+        return postingService.getAllPostings(type)
                 .stream()
                 .map(PostingResponse::from)
                 .toList();
