@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Posting",
+  "description": "팀 API 명세(레포 README.md)의 Posting. 필드 이름은 camelCase. 배열이 null이면 빈 배열로 본다. 명세에 없는 필드가 와도 무시한다.",
+  "type": "object",
+  "required": [
+    "type",
+    "title",
+    "deadlineType"
+  ],
+  "properties": {
+    "id": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ],
+      "description": "공고 ID"
+    },
+    "type": {
+      "enum": [
+        "공모전",
+        "인턴십",
+        "장학금",
+        "대외활동"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "organizer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "applyStart": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "마감일(deadlineType이 날짜일 때만)"
+    },
+    "deadlineType": {
+      "enum": [
+        "날짜",
+        "상시",
+        "미정"
+      ]
+    },
+    "deadlineNote": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "mode": {
+      "enum": [
+        "온라인",
+        "오프라인",
+        "혼합",
+        null
+      ]
+    },
+    "participation": {
+      "enum": [
+        "개인",
+        "팀",
+        "둘다",
+        null
+      ]
+    },
+    "targetGroup": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "eligibilityText": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "minGrade": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "maxGrade": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "allowedMajors": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "preferred": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "requiredDocuments": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "benefits": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "activityPeriod": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "extra": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scrapped": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}
