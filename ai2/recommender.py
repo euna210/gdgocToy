@@ -21,6 +21,19 @@ DEFAULT_CONFIG = {
     "user_text": "interests",
     "rerank_k": 10,
     "drop_low_fit": True,
+    "tag_bonus": 0.3,
+}
+
+CATEGORY_KEYWORDS = {
+    "IT/개발": ["IT", "개발", "소프트웨어", "프로그래밍", "코딩", "AI", "인공지능", "데이터", "머신러닝", "딥러닝",
+              "앱", "웹", "서버", "백엔드", "프론트엔드", "클라우드", "보안", "알고리즘", "해커톤", "챗봇"],
+    "디자인": ["디자인", "UI", "UX", "브랜딩", "시각", "그래픽", "포스터", "일러스트", "프로토타입", "제품디자인"],
+    "마케팅": ["마케팅", "홍보", "광고", "브랜드", "SNS", "콘텐츠", "PR", "캠페인", "서포터즈"],
+    "경영/창업": ["경영", "창업", "스타트업", "사업", "비즈니스", "사업계획", "기획", "피칭", "투자", "금융"],
+    "공학": ["공학", "기계", "전기", "전자", "로봇", "임베디드", "화학", "건축", "설계", "제조"],
+    "인문/사회": ["인문", "사회", "정책", "문학", "역사", "철학", "교육", "봉사", "공공", "글쓰기"],
+    "예술/콘텐츠": ["예술", "콘텐츠", "영상", "사진", "음악", "미술", "웹툰", "공연", "창작", "미디어"],
+    "기타": [],
 }
 
 STAGE2_TOP_K = 20
@@ -279,8 +292,19 @@ def posting_text(post):
     return " ".join([post["title"], post.get("summary") or "", " ".join(post.get("tags", []))])
 
 
+def _norm(text):
+    return re.sub(r"\s+", "", str(text)).lower()
+
+
+def tag_match(user, post):
+    interests = {_norm(i) for i in user["interests"] if str(i).strip()}
+    return any(_norm(tag) in interests for tag in post.get("tags") or [])
+
+
 def user_text(user, mode="interests"):
     parts = list(user["interests"])
+    for interest in user["interests"]:
+        parts += CATEGORY_KEYWORDS.get(str(interest).strip(), [])
     if mode in ("interests_major", "interests_major_skills"):
         parts.append(user.get("major") or "")
     if mode == "interests_major_skills":
@@ -535,15 +559,18 @@ def score_candidates(user, postings, backend, today, cfg, info=None):
         info["backend_used"], info["embedding_error"] = "tfidf", error_text(e)
         backend = "tfidf"
         sims = _similarities(backend, texts)
-    order = np.argsort(-sims)[:STAGE2_TOP_K]
+    bonus = cfg.get("tag_bonus") or 0.0
+    hits = [tag_match(user, post) for post in candidates]
+    interest = np.array([min(1.0, max(float(s), 0.0) + (bonus if hit else 0.0)) for s, hit in zip(sims, hits)])
+    order = np.argsort(-interest)[:STAGE2_TOP_K]
     min_sim = (cfg["min_interest"] or {}).get(backend)
     for idx in order:
-        post, sim = candidates[idx], float(sims[idx])
-        if min_sim is not None and sim < min_sim:
+        post, sim = candidates[idx], float(interest[idx])
+        if min_sim is not None and sim < min_sim and not hits[idx] and post.get("tags"):
             continue
         qual, matched = history_match(user, post, cfg["qual_floor"])
         detail = {
-            "interest_similarity": round(max(sim, 0.0), 3),
+            "interest_similarity": round(sim, 3),
             "qualification_match": round(qual, 3),
             "preference_match": round(preference_match(user, post), 3),
         }
