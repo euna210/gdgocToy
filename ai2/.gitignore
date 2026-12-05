@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.rerank_cache.json
+*.npz
+venv/
+.venv/
+
+
+# 테스트 코드
+tests/

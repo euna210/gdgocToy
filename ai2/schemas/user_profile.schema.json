@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UserProfile",
+  "description": "팀 API 명세(레포 README.md)의 UserProfile. 필드 이름은 camelCase. 명세에 없는 필드가 와도 무시한다.",
+  "type": "object",
+  "required": [
+    "grade",
+    "major",
+    "interests"
+  ],
+  "properties": {
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "학년 1~4"
+    },
+    "major": {
+      "type": "string",
+      "description": "전공"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "관심 분야(1개 이상, 공고 tags와 같은 분류)"
+    },
+    "preferredTypes": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "enum": [
+          "공모전",
+          "인턴십",
+          "장학금",
+          "대외활동"
+        ]
+      },
+      "description": "희망 공고 유형(선택). 없으면 네 유형 모두"
+    },
+    "activities": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "수상/활동 이력(선택). 쉼표·줄바꿈으로 나눠 우대 조건과 비교"
+    }
+  },
+  "additionalProperties": true
+}
