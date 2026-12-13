@@ -1,0 +1,100 @@
+{
+  "profile": {
+    "grade": 2,
+    "major": "AI",
+    "interests": [
+      "IT/개발"
+    ],
+    "preferredTypes": [
+      "공모전",
+      "인턴십"
+    ],
+    "activities": "교내 해커톤 참가, Python 데이터 분석 프로젝트"
+  },
+  "postings": [
+    {
+      "id": 102,
+      "type": "공모전",
+      "title": "데이터 분석 아이디어 공모전",
+      "organizer": "OO대학교 산학협력단",
+      "summary": "공공데이터를 활용한 분석 아이디어를 겨루는 교내 공모전",
+      "applyStart": null,
+      "deadline": "2027-01-04",
+      "deadlineType": "날짜",
+      "deadlineNote": null,
+      "link": "https://example.com/p102",
+      "imageUrl": null,
+      "tags": [
+        "IT/개발"
+      ],
+      "mode": "온라인",
+      "participation": "둘다",
+      "targetGroup": "OO대학교 재학생",
+      "eligibilityText": [
+        "OO대학교 재학생"
+      ],
+      "minGrade": null,
+      "maxGrade": null,
+      "allowedMajors": [],
+      "preferred": [
+        "Python 활용 가능자",
+        "팀 참가 경험"
+      ],
+      "requiredDocuments": [
+        "참가 신청서"
+      ],
+      "benefits": "대상 50만원",
+      "activityPeriod": null,
+      "extra": {
+        "prizeDetail": "대상 1팀 50만원"
+      },
+      "createdAt": "2026-12-01T10:00:00",
+      "scrapped": false
+    },
+    {
+      "id": 87,
+      "type": "인턴십",
+      "title": "머신러닝 엔지니어 인턴 모집",
+      "organizer": "OO테크",
+      "summary": "추천 모델 개발을 보조하는 4주 인턴십",
+      "applyStart": "2026-12-01",
+      "deadline": "2027-01-11",
+      "deadlineType": "날짜",
+      "deadlineNote": "18시까지",
+      "link": "https://example.com/p087",
+      "imageUrl": null,
+      "tags": [
+        "IT/개발"
+      ],
+      "mode": "오프라인",
+      "participation": "개인",
+      "targetGroup": null,
+      "eligibilityText": [
+        "2학년 이상",
+        "지원 가능 전공: AI, 컴퓨터공학"
+      ],
+      "minGrade": 2,
+      "maxGrade": null,
+      "allowedMajors": [
+        "AI",
+        "컴퓨터공학"
+      ],
+      "preferred": [
+        "Python",
+        "SQL 가능자"
+      ],
+      "requiredDocuments": [
+        "이력서"
+      ],
+      "benefits": null,
+      "activityPeriod": "2027-01 ~ 2027-02",
+      "extra": {
+        "workLocation": "서울",
+        "pay": "월 200만원"
+      },
+      "createdAt": "2026-12-02T09:00:00",
+      "scrapped": true
+    }
+  ],
+  "topN": 5
+}
