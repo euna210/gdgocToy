@@ -5,12 +5,12 @@
   "apply_start": "2026-12-28",
   "deadline": "2026-12-31",
   "deadline_type": "날짜",
-  "deadline_note": "17시까지. 메일 접수 (landkibe@naver.com)",
+  "deadline_note": "오후 5시 마감, 메일 접수",
   "tags": [
     "디자인",
-    "공학"
+    "예술/콘텐츠"
   ],
-  "summary": "미래 시대에 어울리는 새로운 진입 공간을 제안하는 융합디자인 공모전",
+  "summary": "건축·도시·조경·디자인·예술이 융합된 미래의 진입 공간을 제안하는 공모전.",
   "eligibility_text": [
     "조경, 건축, 도시계획, 산림, 디자인 등 관련 대학(원)생 개인 및 팀",
     "팀은 5명 이하로 구성, 팀별 대표자 반드시 명기",
@@ -19,13 +19,21 @@
   "min_grade": null,
   "allowed_majors": [],
   "preferred": [],
-  "required_documents": [],
-  "benefits": null,
+  "required_documents": [
+    "작품",
+    "작품출품서",
+    "작품설명서"
+  ],
+  "benefits": "대상 (1점) 상금 1,000만원 및 상장, 우수상 (3점) 상금 100만원 및 상장, 입선 (다수) 상장",
   "activity_period": null,
-  "extra": null,
+  "extra": {
+    "prize_detail": "대상 (1점): 상금 1,000만원 및 (사)한국녹색플랜연구원장 상장, 우수상 (3점): 상금 100만원 및 기관장 상장, 입선 (다수): 상장",
+    "theme": "건축물의 진입부를 새로운 관계와 경험이 시작되는 진입부로 상상하여 제안"
+  },
   "mode": null,
-  "participation": null,
+  "participation": "둘다",
   "max_grade": null,
+  "target_group": "대학(원)생",
   "link": null,
   "source_format": "text"
 }

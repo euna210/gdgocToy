@@ -1,0 +1,41 @@
+{
+  "type": "공모전",
+  "title": "밝은성모 자체 폰트 출시 기념 공모전",
+  "organizer": "밝은성모안과",
+  "apply_start": "2026-11-09",
+  "deadline": "2027-01-22",
+  "deadline_type": "날짜",
+  "deadline_note": "23:59까지",
+  "tags": [
+    "디자인",
+    "예술/콘텐츠"
+  ],
+  "summary": "밝은성모 폰트를 활용하여 초성 'ㅅㅁ' 단어를 디자인하는 공모전입니다.",
+  "eligibility_text": [
+    "만 15세 이상 누구나 (2010년생 및 이전 출생자)",
+    "2011년생도 접수 마감일까지 만 15세 충족 시 참가 가능",
+    "개인 또는 팀 단위 참여 가능 (최대 3인)",
+    "1인(팀)당 부문 구분 없이 최대 3점까지 출품 가능"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [
+    "참가신청서",
+    "작품 파일",
+    "SNS 게시물 URL"
+  ],
+  "benefits": "총상금 1,000만 원 (대상 300만 원, 최우수상 100만 원, 우수상 30만 원)",
+  "activity_period": null,
+  "extra": {
+    "prize_detail": "대상 1명(팀) 300만 원, 최우수상 4명(팀) 100만 원, 우수상 10명(팀) 30만 원",
+    "theme": "나를 밝게 만드는 'ㅅㅁ' 단어 디자인",
+    "selection_count": 15
+  },
+  "mode": null,
+  "participation": "둘다",
+  "max_grade": null,
+  "target_group": "만 15세 이상",
+  "link": null,
+  "source_format": "text"
+}

@@ -1,0 +1,31 @@
+{
+  "type": "공모전",
+  "title": "2027 국가유산 재난안전 공모전",
+  "organizer": "국가유산청",
+  "apply_start": "2026-11-23",
+  "deadline": "2026-12-28",
+  "deadline_type": "날짜",
+  "deadline_note": "18:00 마감",
+  "tags": [
+    "예술/콘텐츠"
+  ],
+  "summary": "국가유산 안전을 주제로 한 동영상 및 포스터 공모전",
+  "eligibility_text": [
+    "대한민국 국민 누구나",
+    "개인 또는 팀(대표자 포함 3인 이내) 참여 가능",
+    "중복 접수는 가능하나 수상은 1인 1작품으로 제한"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": "대한민국 국민(대학생 포함 가능함으로 본문 기준 국민 누구나 지정이나 대학생 대상 공고의 정보추출 대상범주에 부합하여 유지하되 엄밀하게는 '대한민국 국민 누구나'임. 단, target_group 필드는 신분을 짧은 문구로 적으므로 '대학(원)생' 등 정보가 명시되지 않아 null 처리하거나 대한민국 국민 누구나로 적을 수 있으나 명시된 그대로 '대한민국 국민 누구나' 또는 본문 대상이 특정 대학생이 아니므로 null 또는 대학(원)생 중 본문 근거에 따라 null 처리함 - 여기서는 본문 그대로 대한민국 국민이므로 null 또는 적절히 처리. 룰에 따라 없으면 null이나 본문 대상이 명시됨. 단 대학생 전용이 아니어도 대학생 포함이므로 '대한민국 국민'으로 표기 가능. 규칙에 신분을 짧은 문구로 적는다고 되어 있으므로 '대한민국 국민'으로 입력함.)",
+  "link": null,
+  "source_format": "text"
+}

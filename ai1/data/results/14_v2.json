@@ -1,0 +1,30 @@
+{
+  "type": "공모전",
+  "title": "제 3회 스마트그리드 아이디어 공모전",
+  "organizer": "한국스마트그리드협회",
+  "apply_start": "2026-11-16",
+  "deadline": "2026-12-24",
+  "deadline_type": "날짜",
+  "deadline_note": "14시 59분 59초까지",
+  "tags": [
+    "공학",
+    "경영/창업"
+  ],
+  "summary": "스마트그리드와 관련된 아이디어를 주제로 하는 제 3회 스마트그리드 아이디어 공모전",
+  "eligibility_text": [
+    "개인 및 팀(최대 3인)별 단위 1회 참여 가능"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": "대학(원)생 및 일반인 등 제한 없음(공고 본문 기준 명시 없음으로 처리 가능하나 일반 생략 가능하여 null 처리 혹은 빈값 유지. 본문 조건 기준 없을시 null 준수함.) 대신 공모전 일반 참가자로 봄니다. 본문 기준 신분 제한 없으므로 null 처리함.) target_group: null 로 둠",
+  "link": null,
+  "source_format": "text"
+}

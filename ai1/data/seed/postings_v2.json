@@ -1,8 +1,8 @@
 [
   {
     "type": "대외활동",
-    "title": "갤럭시 대학생 서포터즈 7기 모집",
-    "organizer": "삼성전자",
+    "title": "갤럭시 대학생 서포터즈 7기",
+    "organizer": null,
     "apply_start": "2026-11-09",
     "deadline": "2026-11-30",
     "deadline_type": "날짜",
@@ -11,7 +11,7 @@
       "마케팅",
       "예술/콘텐츠"
     ],
-    "summary": "갤럭시 제품 및 서비스 홍보와 마케팅 활동을 수행하는 대학생 서포터즈 모집",
+    "summary": "삼성전자 공식 갤럭시 대학생 서포터즈 7기를 모집합니다.",
     "eligibility_text": [
       "국내 대학에 재학 중인 전국의 모든 대학생",
       "휴학/졸업예정자도 지원 가능",
@@ -27,6 +27,7 @@
     "mode": null,
     "participation": null,
     "max_grade": null,
+    "target_group": "대학생, 휴학생, 졸업예정자 등 대학(원)생 전반(국내 대학 재학생 등)",
     "link": null,
     "source_format": "text"
   },
@@ -37,16 +38,52 @@
     "apply_start": "2026-12-28",
     "deadline": "2026-12-31",
     "deadline_type": "날짜",
-    "deadline_note": "17시까지. 메일 접수 (landkibe@naver.com)",
+    "deadline_note": "오후 5시 마감, 메일 접수",
     "tags": [
       "디자인",
-      "공학"
+      "예술/콘텐츠"
     ],
-    "summary": "미래 시대에 어울리는 새로운 진입 공간을 제안하는 융합디자인 공모전",
+    "summary": "건축·도시·조경·디자인·예술이 융합된 미래의 진입 공간을 제안하는 공모전.",
     "eligibility_text": [
       "조경, 건축, 도시계획, 산림, 디자인 등 관련 대학(원)생 개인 및 팀",
       "팀은 5명 이하로 구성, 팀별 대표자 반드시 명기",
       "2개 이상의 작품에 중복 등재 불가"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "작품",
+      "작품출품서",
+      "작품설명서"
+    ],
+    "benefits": "대상 (1점) 상금 1,000만원 및 상장, 우수상 (3점) 상금 100만원 및 상장, 입선 (다수) 상장",
+    "activity_period": null,
+    "extra": {
+      "prize_detail": "대상 (1점): 상금 1,000만원 및 (사)한국녹색플랜연구원장 상장, 우수상 (3점): 상금 100만원 및 기관장 상장, 입선 (다수): 상장",
+      "theme": "건축물의 진입부를 새로운 관계와 경험이 시작되는 진입부로 상상하여 제안"
+    },
+    "mode": null,
+    "participation": "둘다",
+    "max_grade": null,
+    "target_group": "대학(원)생",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "장학금",
+    "title": "2027년 1학기 국가장학금 1차 신청",
+    "organizer": "한국장학재단",
+    "apply_start": "2026-11-24",
+    "deadline": "2027-01-07",
+    "deadline_type": "날짜",
+    "deadline_note": "18시까지 마감. 서류제출 및 가구원 동의는 2027-01-14 18시까지",
+    "tags": [],
+    "summary": "2027년 1학기 국가장학금 1차 신청 일정 및 매뉴얼 안내",
+    "eligibility_text": [
+      "재학생 · 신입생 · 편입생 · 재입학생 · 복학생 등 모든 학적",
+      "재학생은 1차 신청이 원칙",
+      "국가유공자, 보훈보상대상자, 북한이탈주민 등 등록금 전액을 지원받는 교육지원대상자는 국가장학금으로 대체하여 지원 불가"
     ],
     "min_grade": null,
     "allowed_majors": [],
@@ -58,33 +95,7 @@
     "mode": null,
     "participation": null,
     "max_grade": null,
-    "link": null,
-    "source_format": "text"
-  },
-  {
-    "type": "장학금",
-    "title": "2027년 1학기 국가장학금 1차 신청",
-    "organizer": "한국장학재단",
-    "apply_start": "2026-11-24",
-    "deadline": "2027-01-07",
-    "deadline_type": "날짜",
-    "deadline_note": "18시까지. 서류제출 및 가구원 동의는 2027-01-14 18시까지",
-    "tags": [],
-    "summary": "2027년 1학기 국가장학금 1차 신청 안내입니다.",
-    "eligibility_text": [
-      "재학생 · 신입생 · 편입생 · 재입학생 · 복학생 등 모든 학적",
-      "국가유공자, 보훈보상대상자, 북한이탈주민 등 등록금 전액을 지원받는 교육지원대상자는 국가장학금으로 대체하여 지원 불가"
-    ],
-    "min_grade": null,
-    "allowed_majors": [],
-    "preferred": [],
-    "required_documents": [],
-    "benefits": null,
-    "activity_period": null,
-    "extra": null,
-    "mode": "온라인",
-    "participation": "개인",
-    "max_grade": null,
+    "target_group": "대학생",
     "link": null,
     "source_format": "text"
   },
@@ -100,31 +111,40 @@
       "마케팅",
       "예술/콘텐츠"
     ],
-    "summary": "국내 대학생들을 대상으로 창의적인 PR 아이디어를 발굴하는 공모전입니다.",
+    "summary": "국내 대학생들을 위한 PR 아이디어 공모전입니다.",
     "eligibility_text": [],
     "min_grade": null,
     "allowed_majors": [],
     "preferred": [],
-    "required_documents": [],
-    "benefits": null,
+    "required_documents": [
+      "PR기획서"
+    ],
+    "benefits": "대상 상금 500만원 및 KPR 인턴십 기회 제공 등",
     "activity_period": null,
-    "extra": null,
+    "extra": {
+      "prize_detail": "대상(1팀): 상금 500만원, 최우수상(2팀): 상금 200만원, 우수상(2팀): 상금 100만원, 장려상(5팀): 상금 50만원",
+      "theme": "PR 아이디어"
+    },
     "mode": null,
     "participation": null,
     "max_grade": null,
+    "target_group": "대학생",
     "link": null,
     "source_format": "text"
   },
   {
     "type": "대외활동",
-    "title": "서포터즈",
-    "organizer": null,
+    "title": "상상마당 서포터즈 23기",
+    "organizer": "상상마당",
     "apply_start": "2026-11-23",
     "deadline": "2026-12-13",
     "deadline_type": "날짜",
     "deadline_note": "이메일 접수",
-    "tags": [],
-    "summary": null,
+    "tags": [
+      "마케팅",
+      "예술/콘텐츠"
+    ],
+    "summary": "상상마당 문화예술 콘텐츠를 기획하고 제작하는 23기 서포터즈 모집",
     "eligibility_text": [
       "상상마당 및 문화예술 전반 관심자(나이, 학력, 직업 제한 없음)",
       "콘텐츠 기획, 촬영, 편집, 출연 가능자"
@@ -139,6 +159,7 @@
     "mode": null,
     "participation": null,
     "max_grade": null,
+    "target_group": "제한 없음 (나이, 학력, 직업 제한 없음으로 명시됨) 또는 지원자 모두",
     "link": null,
     "source_format": "text"
   },
@@ -149,16 +170,14 @@
     "apply_start": "2026-12-01",
     "deadline": "2027-01-05",
     "deadline_type": "날짜",
-    "deadline_note": "17:00 까지",
-    "tags": [
-      "경영/창업"
-    ],
-    "summary": "농업농촌농산업 분야 취ㆍ창업을 조건으로 장학금을 지원합니다.",
+    "deadline_note": "17시까지",
+    "tags": [],
+    "summary": "농업농촌 분야 취·창업을 조건으로 등록금 및 학업장려금을 지원합니다.",
     "eligibility_text": [
       "대한민국 국적자",
       "대학교 3학년 이상(선발학기 기준, 3학년 1학기 진학 예정자 포함) 또는 전문대 및 농업계대학 농식품계열학과 1학년 2학기 이상",
       "재학생 중 시행연도(2027.1.1.) 기준 만40세 미만인 자(1987.1.1.이후 출생자)",
-      "직전학기 기준 학점 12학점 이상 이수",
+      "직전학기 기준 12학점 이상 이수",
       "직전학기 기준 성적 70점 이상"
     ],
     "min_grade": 3,
@@ -169,32 +188,33 @@
     "activity_period": null,
     "extra": {
       "amount": "등록금 + 학업장려금 250만원",
-      "gpa_requirement": "70점 이상 (백분위 점수, 직전학기 12학점 이상 이수)"
+      "gpa_requirement": "직전학기 백분위 70점 이상"
     },
-    "mode": "온라인",
-    "participation": "개인",
+    "mode": null,
+    "participation": null,
     "max_grade": null,
+    "target_group": "대학(원)생",
     "link": null,
     "source_format": "text"
   },
   {
     "type": "장학금",
-    "title": "문우림 제6기 장학생 모집",
+    "title": "문우림 제6기 지원자 모집",
     "organizer": null,
     "apply_start": "2026-11-09",
     "deadline": "2026-12-11",
     "deadline_type": "날짜",
-    "deadline_note": "23시 59분까지, 온라인 접수",
+    "deadline_note": "23시 59분까지, 온라인 지원서 제출",
     "tags": [
       "인문/사회"
     ],
-    "summary": "동아시아 고전과 역사에 관심 있는 학부생을 선발하여 장학금 및 교육비를 지원합니다.",
+    "summary": "동아시아 역사와 고전에 관심 있는 대학생을 선발하여 장학금과 교육을 지원합니다.",
     "eligibility_text": [
-      "대한민국 국적 보유자 (복수국적자 지원 가능)",
+      "대한민국 국적 보유자 ※복수국적자 지원 가능",
       "학부 2, 3학년이며 2개 학기 이상 이수자 (학년 수료 기준은 재학 중인 학교 기준을 따름)",
       "이수 학기 개수에 계절 학기는 불포함",
       "2026년 10월 기준, 1학년 2학기 이수 후~3학년 2학기 이수 후 휴학중인 자",
-      "학제가 5년 혹은 6년인 전공에 한하여, 각각 2~4학년과 2~5학년에 재학중인 자",
+      "학제가 5년 혹은 6년인 전공에 한하여, 각각 2~4학년과 2~5학년에 재학중인 자 (ex. 건축학과 / 한의예과 등)",
       "평균 학점 3.5 이상인 자(4.5 만점 기준)",
       "2년간 재단 연수 프로그램에 대면 참여할 수 있는 자",
       "도중 어학연수 및 교환학생, 군 복무 등의 사유로 프로그램 중단이 불가함"
@@ -211,11 +231,12 @@
     "extra": {
       "amount": "연간 800만원",
       "selection_count": 10,
-      "gpa_requirement": "평균 3.5 이상 (4.5 만점 기준)"
+      "gpa_requirement": "평균 학점 3.5 이상 (4.5 만점 기준)"
     },
     "mode": "오프라인",
     "participation": "개인",
     "max_grade": null,
+    "target_group": "학부 2, 3학년",
     "link": null,
     "source_format": "text"
   },
@@ -226,13 +247,11 @@
     "apply_start": "2027-01-04",
     "deadline": "2027-01-22",
     "deadline_type": "날짜",
-    "deadline_note": "2027. 1. 22.(금)까지 신청접수",
-    "tags": [
-      "기타"
-    ],
-    "summary": "서울 소재 대학 재학생을 대상으로 직무훈련과 인턴형 실습 기회를 제공합니다.",
+    "deadline_note": "22일 23시 59분까지",
+    "tags": [],
+    "summary": "서울 소재 대학 재학생을 대상으로 유망기업에서의 인턴형 실습 기회를 제공합니다.",
     "eligibility_text": [
-      "참여학생 : 서울영커리언스 참여 대학(41학교) 재학 청년(만19~39세)"
+      "서울영커리언스 참여 대학(41학교) 재학 청년(만19~39세)"
     ],
     "min_grade": null,
     "allowed_majors": [],
@@ -242,8 +261,9 @@
     "activity_period": null,
     "extra": null,
     "mode": null,
-    "participation": "개인",
+    "participation": null,
     "max_grade": null,
+    "target_group": "재학생",
     "link": null,
     "source_format": "text"
   },
@@ -258,9 +278,13 @@
     "tags": [
       "IT/개발"
     ],
-    "summary": "당근 지도 Maps 서비스 코어 백엔드 인턴 채용 공고",
+    "summary": "당근 지도 플랫폼의 백엔드 시스템을 개발하고 운영할 체험형 인턴을 모집합니다.",
     "eligibility_text": [
-      "체험형 인턴 포지션으로 해당 기간 동안 풀타임 근무가 가능해야 해요"
+      "스스로 문제를 발견하고 정의하며, 동료와 맥락을 공유하고 실행까지 이끄는 분",
+      "문제의 원인을 깊이 탐구하고, 해결 결과를 확인하며 개선하는 과정을 즐기는 분",
+      "하나 이상의 프로그래밍 언어를 깊이 있게 사용하고 탐구해 보신 분",
+      "서로 다른 의견을 근거와 함께 나누고, 더 나은 판단을 위해 자신의 생각도 바꿀 수 있는 분",
+      "해당 기간 동안 풀타임 근무가 가능해야 함"
     ],
     "min_grade": null,
     "allowed_majors": [],
@@ -270,18 +294,19 @@
       "실제 사용자가 있는 서비스를 개발·운영하며 성능이나 안정성을 개선해 보신 분",
       "여러 서비스가 함께 사용하는 플랫폼이나 API를 설계하고 운영해 보신 분",
       "대규모 데이터 파이프라인이나 이벤트 수집·처리 시스템을 구축해 보신 분",
-      "장애인 및 보훈대상자는 채용 전형 시 우대"
+      "장애인 및 보훈대상자 우대"
     ],
     "required_documents": [],
     "benefits": null,
     "activity_period": "3개월 근무 후 평가에 따라 3개월 연장 여부 결정",
     "extra": {
       "work_location": "신논현역 오피스",
-      "work_schedule": "주 5일 대면 근무, 풀타임"
+      "work_schedule": "주 5일 대면 근무"
     },
     "mode": "오프라인",
-    "participation": "개인",
+    "participation": null,
     "max_grade": null,
+    "target_group": "체험형 인턴",
     "link": null,
     "source_format": "text"
   },
@@ -296,9 +321,134 @@
     "tags": [
       "IT/개발"
     ],
-    "summary": "핀다 오픈업에서 B2B CRM 개발 및 DB 설계를 담당할 Product Engineer 인턴을 모집합니다.",
+    "summary": "핀다 오픈업 팀에서 CRM 개발 및 DB 설계를 담당할 Product Engineer 인턴을 모집합니다.",
     "eligibility_text": [
-      "채용 과정에서 허위사실이나 부정행위가 발견될 경우, 입사 이후에도 채용이 취소될 수 있습니다."
+      "MySQL, PostgreSQL 등 관계형 데이터베이스로 테이블을 설계해 보고, 그 이유를 설명할 수 있는 분",
+      "Python을 활용한 프로그래밍 경험이 있는 분",
+      "NoSQL을 다뤄본 경험이 있는 분",
+      "웹 서비스가 동작하는 구조와 백엔드 개발에 관심이 있는 분",
+      "새로운 기술을 배우고 직접 구현해 보는 것을 즐기는 분",
+      "AI를 활용하여 개발 생산성을 높이면서 결과물에 대한 검증 방법을 고민해 본 분",
+      "개발자가 아닌 동료(기획자, 영업 담당자)에게 질문하고, 요구 사항을 해결해본 분"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "Python으로 데이터 처리, 자동화 스크립트 또는 웹 서버를 만들어 본 경험",
+      "React를 활용한 프론트엔드 개발 경험 (관리도구, 어드민 등)",
+      "기존 데이터를 정리하거나 다른 시스템으로 옮겨 본 경험",
+      "AWS 등 클라우드 환경을 사용해 본 경험",
+      "개인정보 암호화 및 접근 기록 경험",
+      "Git을 활용한 협업 및 프로젝트 경험",
+      "Claude, Codex 등 AI 코딩 도구를 활용해 개발해 본 경험",
+      "국가유공자 및 장애인 등 취업보호대상자는 관계 법령에 따라 우대합니다."
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": "3~6개월",
+    "extra": {
+      "work_location": "대한민국 서울특별시 강남구 테헤란로 518, 4층 핀다"
+    },
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "사랑의열매 배분사업 아이디어 공모전",
+    "organizer": "사회복지공동모금회 사랑의열매",
+    "apply_start": "2026-11-16",
+    "deadline": "2027-01-15",
+    "deadline_type": "날짜",
+    "deadline_note": "온라인 접수",
+    "tags": [
+      "인문/사회",
+      "기타"
+    ],
+    "summary": "사회문제 해결을 위한 사랑의열매 신규 배분사업 아이디어 공모전",
+    "eligibility_text": [
+      "사회문제 해결을 위한 아이디어를 가진 개인, 팀 및 기관·단체",
+      "동일인이 복수의 아이디어를 제출하거나 개인·팀으로 각각 참여할 수 있으나 중복시상은 불가",
+      "공모 주제 또는 제출양식 등 응모요건을 충족하지 않은 경우 심사대상에서 제외 가능",
+      "타인의 제안 또는 자료를 표절·도용하거나 제3자의 권리를 침해한 경우 수상을 취소하고 상장 및 상금을 환수할 수 있음",
+      "타 공모전에서 이미 수상한 제안과 동일하거나 실질적으로 동일한 내용을 제출한 경우 수상을 취소하고 상장 및 상금을 환수할 수 있음"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "사랑의열매 배분사업 아이디어 제안서",
+      "개인정보 수집 동의서"
+    ],
+    "benefits": "총 상금 6,000,000원 및 보건복지부 장관상 등 시상",
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": "둘다",
+    "max_grade": null,
+    "target_group": "개인, 팀 및 기관·단체 등 누구나 참여 가능하나 제한이 있어 일반적인 대상을 의미함",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "상주시 대표축제 대국민 아이디어 공모전",
+    "organizer": "상주시",
+    "apply_start": "2026-10-01",
+    "deadline": "2027-01-15",
+    "deadline_type": "날짜",
+    "deadline_note": "18시까지, 전용 홈페이지를 통한 온라인 접수",
+    "tags": [],
+    "summary": null,
+    "eligibility_text": [
+      "전 국민 누구나 (만 19세 이상, 개인 또는 팀 단위 참가 가능)",
+      "개인·법인·단체 모두 참가 가능",
+      "축제 대행업체, 관광·문화 콘텐츠기업, 대학·연구기관, 관련 협회 등 전문 분야 참가 가능",
+      "법인·기관·단체 참가 시 사업자등록증 등 관련 증빙자료 제출 필수"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "참가신청서",
+      "제안서 요약본",
+      "축제 종합기획 제안서",
+      "개인정보 수집·이용 동의서",
+      "저작권 및 공모작 활용 동의서",
+      "공모전 참가 서약서"
+    ],
+    "benefits": "대상 3,000만원, 최우수상 2,000만원, 우수상 1,000만원 시상",
+    "activity_period": null,
+    "extra": {
+      "prize_detail": "대상(1명/팀): 3,000만원 및 상주시장상, 최우수상(1명/팀): 2,000만원 및 상주시장상, 우수상(1명/팀): 1,000만원 및 상주시장상",
+      "theme": "상주시의 정체성과 지역 자원을 활용하여 2027년부터 개최할 수 있는 상주시 대표축제 전반의 기획 및 종합 실행계획"
+    },
+    "mode": "온라인",
+    "participation": "둘다",
+    "max_grade": null,
+    "target_group": "전 국민 (만 19세 이상)",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "2027 국가유산 재난안전 공모전",
+    "organizer": "국가유산청",
+    "apply_start": "2026-11-23",
+    "deadline": "2026-12-28",
+    "deadline_type": "날짜",
+    "deadline_note": "18:00 마감",
+    "tags": [
+      "예술/콘텐츠"
+    ],
+    "summary": "국가유산 안전을 주제로 한 동영상 및 포스터 공모전",
+    "eligibility_text": [
+      "대한민국 국민 누구나",
+      "개인 또는 팀(대표자 포함 3인 이내) 참여 가능",
+      "중복 접수는 가능하나 수상은 1인 1작품으로 제한"
     ],
     "min_grade": null,
     "allowed_majors": [],
@@ -310,6 +460,559 @@
     "mode": null,
     "participation": null,
     "max_grade": null,
+    "target_group": "대한민국 국민(대학생 포함 가능함으로 본문 기준 국민 누구나 지정이나 대학생 대상 공고의 정보추출 대상범주에 부합하여 유지하되 엄밀하게는 '대한민국 국민 누구나'임. 단, target_group 필드는 신분을 짧은 문구로 적으므로 '대학(원)생' 등 정보가 명시되지 않아 null 처리하거나 대한민국 국민 누구나로 적을 수 있으나 명시된 그대로 '대한민국 국민 누구나' 또는 본문 대상이 특정 대학생이 아니므로 null 또는 대학(원)생 중 본문 근거에 따라 null 처리함 - 여기서는 본문 그대로 대한민국 국민이므로 null 또는 적절히 처리. 룰에 따라 없으면 null이나 본문 대상이 명시됨. 단 대학생 전용이 아니어도 대학생 포함이므로 '대한민국 국민'으로 표기 가능. 규칙에 신분을 짧은 문구로 적는다고 되어 있으므로 '대한민국 국민'으로 입력함.)",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "제 3회 스마트그리드 아이디어 공모전",
+    "organizer": "한국스마트그리드협회",
+    "apply_start": "2026-11-16",
+    "deadline": "2026-12-24",
+    "deadline_type": "날짜",
+    "deadline_note": "14시 59분 59초까지",
+    "tags": [
+      "공학",
+      "경영/창업"
+    ],
+    "summary": "스마트그리드와 관련된 아이디어를 주제로 하는 제 3회 스마트그리드 아이디어 공모전",
+    "eligibility_text": [
+      "개인 및 팀(최대 3인)별 단위 1회 참여 가능"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "대학(원)생 및 일반인 등 제한 없음(공고 본문 기준 명시 없음으로 처리 가능하나 일반 생략 가능하여 null 처리 혹은 빈값 유지. 본문 조건 기준 없을시 null 준수함.) 대신 공모전 일반 참가자로 봄니다. 본문 기준 신분 제한 없으므로 null 처리함.) target_group: null 로 둠",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "밝은성모 자체 폰트 출시 기념 공모전",
+    "organizer": "밝은성모안과",
+    "apply_start": "2026-11-09",
+    "deadline": "2027-01-22",
+    "deadline_type": "날짜",
+    "deadline_note": "23:59까지",
+    "tags": [
+      "디자인",
+      "예술/콘텐츠"
+    ],
+    "summary": "밝은성모 폰트를 활용하여 초성 'ㅅㅁ' 단어를 디자인하는 공모전입니다.",
+    "eligibility_text": [
+      "만 15세 이상 누구나 (2010년생 및 이전 출생자)",
+      "2011년생도 접수 마감일까지 만 15세 충족 시 참가 가능",
+      "개인 또는 팀 단위 참여 가능 (최대 3인)",
+      "1인(팀)당 부문 구분 없이 최대 3점까지 출품 가능"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "참가신청서",
+      "작품 파일",
+      "SNS 게시물 URL"
+    ],
+    "benefits": "총상금 1,000만 원 (대상 300만 원, 최우수상 100만 원, 우수상 30만 원)",
+    "activity_period": null,
+    "extra": {
+      "prize_detail": "대상 1명(팀) 300만 원, 최우수상 4명(팀) 100만 원, 우수상 10명(팀) 30만 원",
+      "theme": "나를 밝게 만드는 'ㅅㅁ' 단어 디자인",
+      "selection_count": 15
+    },
+    "mode": null,
+    "participation": "둘다",
+    "max_grade": null,
+    "target_group": "만 15세 이상",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "대외활동",
+    "title": "수원시청소년청년재단 홍보 기자단 2기",
+    "organizer": "수원시청소년청년재단",
+    "apply_start": "2026-12-01",
+    "deadline": "2027-02-13",
+    "deadline_type": "날짜",
+    "deadline_note": "네이버 폼을 통한 지원신청서 접수",
+    "tags": [
+      "인문/사회"
+    ],
+    "summary": "수원시청소년청년재단에서 활동할 홍보 기자단 2기를 모집합니다.",
+    "eligibility_text": [
+      "19세 ~ 34세 청년 15명"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "청년",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "대외활동",
+    "title": "2027 BATCH 공개 오디션",
+    "organizer": null,
+    "apply_start": "2026-12-01",
+    "deadline": "2026-12-31",
+    "deadline_type": "날짜",
+    "deadline_note": "23시 59분 59초까지",
+    "tags": [
+      "경영/창업"
+    ],
+    "summary": "문샷을 꿈꾸는 창업천재를 찾는 2027 BATCH 공개 오디션 대외활동입니다.",
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "지원서"
+    ],
+    "benefits": "3억원의 주인공이 되세요.",
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "창업천재",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "장학금",
+    "title": "에몬스 장학생 19기",
+    "organizer": "에몬스 장학회",
+    "apply_start": "2026-12-14",
+    "deadline": "2027-01-08",
+    "deadline_type": "날짜",
+    "deadline_note": "오후 17시 마감",
+    "tags": [],
+    "summary": "2027년 제19기 에몬스 장학회에서 재학 중인 대학생 장학생 20명을 선발합니다.",
+    "eligibility_text": [
+      "대한민국 국적 보유자",
+      "국내 대학에서 한 학기 이상 수료한 자로서, 2027년 1학기에 재학 예정인 자",
+      "학과장 또는 지도교수의 추천을 받은 자",
+      "직전 학기 성적이 백분위 87점 이상 또는 평점평균 3.5/4.5(3.3/4.3) 이상인 자",
+      "차세대 리더로서 우수성과 리더십이 입증되고 성장 가능성과 잠재성이 있는 인재",
+      "2027년 2월 졸업 예정자, 2027년 신규 입학자, 대학원생(석사·박사 과정 및 수료자)은 지원 대상에서 제외됩니다."
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "장학생 지원서",
+      "성장계획서",
+      "장학생 추천서",
+      "성적증명서",
+      "재학증명서 또는 휴학증명서",
+      "가족관계증명서",
+      "학자금 지원구간 통지서"
+    ],
+    "benefits": "1명당 장학금 500만 원 (생활비성)",
+    "activity_period": null,
+    "extra": {
+      "amount": "500만 원",
+      "selection_count": 20,
+      "gpa_requirement": "백분위 87점 이상 또는 평점평균 3.5/4.5(3.3/4.3) 이상"
+    },
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "대학생",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "DeepAI팀 인턴십 프로그램",
+    "organizer": null,
+    "apply_start": null,
+    "deadline": null,
+    "deadline_type": "미정",
+    "deadline_note": null,
+    "tags": [
+      "IT/개발",
+      "공학"
+    ],
+    "summary": "DeepAI팀에서 비전 기반 AI 모델 연구 및 개발 인턴을 모집합니다.",
+    "eligibility_text": [
+      "비전 기반 AI 모델 연구/개발 경험이 있으신 분",
+      "3d Reconstruction 연구/개발 경험이 있으신 분",
+      "대학(원) 재학 중일 경우 수업 수강에 상관없이 주 5일 근무 가능하신 분"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "대학(원)생 및 기졸업자 등 (재학생의 경우 주 5일 근무 가능자 조건 있음)",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "AI & 데이터 엔지니어 인턴 채용",
+    "organizer": "삼일회계법인",
+    "apply_start": null,
+    "deadline": null,
+    "deadline_type": "상시",
+    "deadline_note": "채용시 마감",
+    "tags": [
+      "IT/개발"
+    ],
+    "summary": "삼일회계법인 AI 연구소에서 AI 및 데이터 엔지니어 인턴을 채용합니다.",
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "2026 국가시범도시 AI 아이디어·기술 공모전",
+    "organizer": null,
+    "apply_start": "2026-11-16",
+    "deadline": "2026-12-14",
+    "deadline_type": "날짜",
+    "deadline_note": "18시까지, 온라인 접수",
+    "tags": [],
+    "summary": null,
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": "총상금 1,000만원",
+    "activity_period": null,
+    "extra": {
+      "prize_detail": "대상 100만원, 최우수상 60만원, 우수상 30만원, 장려상 10만원",
+      "theme": "AI 기술 중심의 국가시범도시 미래상 발굴 및 도시문제 해결 아이디어"
+    },
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "국민과 기업",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "생활문예대상",
+    "organizer": "좋은생각사람들",
+    "apply_start": null,
+    "deadline": null,
+    "deadline_type": "상시",
+    "deadline_note": "매년 12월 ~ 다음 해 2월 중순",
+    "tags": [
+      "인문/사회",
+      "예술/콘텐츠"
+    ],
+    "summary": "일상 생활 속 모든 이야기를 기다리는 월간 좋은생각의 대표 공모전입니다.",
+    "eligibility_text": [
+      "별도의 자격 없이 누구나 참여하실 수 있습니다."
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [
+      "원고"
+    ],
+    "benefits": "대상 300만 원 및 다양한 부상 및 기념품 증정",
+    "activity_period": null,
+    "extra": {
+      "prize_detail": "대상: 300만 원(1명), 금상: 각 200만 원(2명), 은상: 각 100만 원(3명), 동상: 각 50만 원(5명), 장려상: 각 10만 원(50명), 입선: 좋은생각 1년 정기 구독권(100명)",
+      "theme": "인생의 전환점, 감동 에피소드, 꿈과 도전, 여행기, 일상 생활 속 모든 이야기"
+    },
+    "mode": null,
+    "participation": "개인",
+    "max_grade": null,
+    "target_group": "누구나",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "공모전",
+    "title": "NEW TAKE ON AI 영상 공모전",
+    "organizer": null,
+    "apply_start": null,
+    "deadline": "2027-01-05",
+    "deadline_type": "날짜",
+    "deadline_note": "23:59까지",
+    "tags": [
+      "예술/콘텐츠"
+    ],
+    "summary": "AI 영상과 뉴테이크 AI 광고를 모집하는 공모전입니다.",
+    "eligibility_text": [
+      "만 14세 이상 대한민국 국민 누구나"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": "총 상금 및 뉴테이크 픽 시상",
+    "activity_period": "2026-12-07 ~ 2027-01-05",
+    "extra": {
+      "prize_detail": "종합 대상 1명 1천만원, AI 스토리텔링 부문 최우수상 각 250만원, AI 스토리텔링 부문 우수상 각 100만원, AI 광고 부문 최우수상 각 150만원, AI 광고 부문 우수상 각 100만원, Newtake Pick 16명",
+      "theme": "AI 영상 및 뉴테이크 AI 광고"
+    },
+    "mode": null,
+    "participation": "둘다",
+    "max_grade": null,
+    "target_group": "대한민국 국민",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "대외활동",
+    "title": "트레일마크 프론티어 1기",
+    "organizer": "트레일마크",
+    "apply_start": "2026-12-01",
+    "deadline": "2026-12-13",
+    "deadline_type": "날짜",
+    "deadline_note": "23:59까지. 서류 합격 발표 2026-12-21, 면접 2026-12-23 ~ 2026-12-29, 최종 합격 발표 2027-01-11",
+    "tags": [],
+    "summary": "지역의 문제를 함께 풀며 나의 가능성을 발견하는 9개월 과정의 대외활동입니다.",
+    "eligibility_text": [
+      "1997~2007년생 청년(출생연도 기준)",
+      "2027. 2. 1. ~ 10. 31. 전 기간 참여 및 11월 성과 공유 참석 가능자",
+      "재학생은 1년(두 학기) 휴학 필요",
+      "공통 교육과 팀 프로젝트에 빠짐없이 참여해야 함"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "청년 및 대학생",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "대외활동",
+    "title": "청년/청소년 문화예술서포터즈",
+    "organizer": "토당청소년수련관",
+    "apply_start": null,
+    "deadline": "2027-01-16",
+    "deadline_type": "날짜",
+    "deadline_note": "지원서 심사 후 2차 인터뷰 진행 예정",
+    "tags": [
+      "예술/콘텐츠"
+    ],
+    "summary": "문화예술 기획에 관심이 있는 청년/청소년 문화예술서포터즈 모집",
+    "eligibility_text": [
+      "문화예술 기획에 관심이 있는 청년(20-24세)"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "청년(20-24세) 및 청소년석",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "대외활동",
+    "title": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
+    "organizer": null,
+    "apply_start": "2026-12-03",
+    "deadline": "2026-12-28",
+    "deadline_type": "날짜",
+    "deadline_note": "14시까지",
+    "tags": [
+      "인문/사회"
+    ],
+    "summary": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토를 모집합니다.",
+    "eligibility_text": [
+      "전국 4년제 이상 대학 재학생, 휴학생 및 대학원생"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "대학(원)생, 재학생 및 휴학생",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "장학금",
+    "title": "티앤씨재단 대학생 장학생 모집",
+    "organizer": "티앤씨재단",
+    "apply_start": "2026-11-16",
+    "deadline": "2026-12-31",
+    "deadline_type": "날짜",
+    "deadline_note": "16시 마감",
+    "tags": [],
+    "summary": null,
+    "eligibility_text": [
+      "대학교 1~3학년 재학생 및 휴학생 (2027년 기준)",
+      "사회적 가치를 창출하는 ‘공감인재’로 성장할 잠재력이 있는 대학생",
+      "최소 월 2~3회 적극적인 활동 참여가 가능한 대학생"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": null,
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "대학생(휴학생 포함) 및 휴학생 (2027년 기준 대학교 1~3학년 재학생 및 휴학생 )오타 주의: 1~3학년 재학생 및 휴학생이 지원 대상입니다. 본문: '대학교 1~3학년 재학생 및 휴학생 (2027년 기준)'을 반영하여 대학교 1~3학년 재학생 및 휴학생으로 타겟 지정 가능하나 엄밀한 신분은 대학(원)생 또는 재학생/휴학생입니다. 예외 처리용으로 빈 문자열은 불가하므로 대학교 1~3학년 재학생 및 휴학생을 씀. 하지만 target_group은 '대학(원)생' 같은 신분 표현 권장. 본문 내용 반영하여 '대학교 1~3학년 재학생 및 휴학생'으로 설정함. 그러나 시스템 프롬프트 예시엔 '대학(원)생'등이므로 본문 그대로 사용함: '대학교 1~3학년 재학생 및 휴학생'",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "디지털 크리에이티브 인턴십",
+    "organizer": "SM엔터테인먼트",
+    "apply_start": null,
+    "deadline": "2026-12-16",
+    "deadline_type": "날짜",
+    "deadline_note": "23:59까지",
+    "tags": [
+      "디자인",
+      "예술/콘텐츠"
+    ],
+    "summary": "SM엔터테인먼트에서 디지털 크리에이티브 인턴을 모집합니다.",
+    "eligibility_text": [
+      "신입 또는 6개월 이상의 유관 업무 경력을 보유한 분",
+      "학사 이상의 학위를 소지한 분",
+      "대·내외 커뮤니케이션 및 협업이 원활한 분",
+      "영상 제작 프로세스에 대한 기본적인 이해를 갖춘 분",
+      "해외 촬영에 결격 사유가 없는 분",
+      "아티스트 프로젝트 및 다양한 영상 콘텐츠 제작에 높은 관심을 가진 분",
+      "Adobe Premiere Pro, Photoshop, Illustrator, After Effects 등 그래픽 툴 활용이 가능한 분",
+      "유튜브 OAP, 썸네일, CG 제작 및 인물 보정 등 전반적인 디자인 업무에 능숙한 분",
+      "직무 역량을 보여줄 수 있는 포트폴리오 제출이 가능한 분"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "유관 업무 경력이 있는 분",
+      "아티스트에 대한 이해도가 높고 리얼리티 콘텐츠 제작 경험이 있는 분",
+      "SNS 및 K-POP 트렌드 이해도가 높은 분"
+    ],
+    "required_documents": [
+      "포트폴리오"
+    ],
+    "benefits": null,
+    "activity_period": "3개월 (상호 협의 하에 연장 가능)",
+    "extra": {
+      "work_location": "대한민국 서울특별시 성동구 왕십리로 83-21"
+    },
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "대학(원)졸업생",
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "글로벌 인플루언서 마케팅 채용전환형 인턴",
+    "organizer": "더파운더즈",
+    "apply_start": null,
+    "deadline": "2026-12-23",
+    "deadline_type": "날짜",
+    "deadline_note": "오후 11시 59분 마감",
+    "tags": [
+      "마케팅"
+    ],
+    "summary": "더파운더즈 프롬랩스 글로벌 인플루언서 마케팅 채용전환형 인턴 모집",
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": null,
+    "extra": {
+      "work_location": "더파운더즈 본사 East(동관)"
+    },
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": null,
+    "link": null,
+    "source_format": "text"
+  },
+  {
+    "type": "인턴십",
+    "title": "2027년 신한은행 동계 체험형 청년인턴 채용",
+    "organizer": "신한은행",
+    "apply_start": null,
+    "deadline": "2026-12-10",
+    "deadline_type": "날짜",
+    "deadline_note": "오후 2:00 마감",
+    "tags": [],
+    "summary": "신한은행에서 2027년 동계 체험형 청년인턴을 채용합니다.",
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "2027년 8월 졸업 예정자",
+      "국가보훈 대상자",
+      "신한은행 대학생 홍보대사 우수활동자",
+      "헤이영 우수 서포터즈"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "activity_period": "2027.1.6~2027.1.29",
+    "extra": {
+      "work_location": "신한은행 연수원 및 권역별 소재 영업점",
+      "work_schedule": "주 35시간, 1일 7시간 근무"
+    },
+    "mode": null,
+    "participation": null,
+    "max_grade": null,
+    "target_group": "청년",
     "link": null,
     "source_format": "text"
   }

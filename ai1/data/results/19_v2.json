@@ -1,0 +1,32 @@
+{
+  "type": "인턴십",
+  "title": "DeepAI팀 인턴십 프로그램",
+  "organizer": null,
+  "apply_start": null,
+  "deadline": null,
+  "deadline_type": "미정",
+  "deadline_note": null,
+  "tags": [
+    "IT/개발",
+    "공학"
+  ],
+  "summary": "DeepAI팀에서 비전 기반 AI 모델 연구 및 개발 인턴을 모집합니다.",
+  "eligibility_text": [
+    "비전 기반 AI 모델 연구/개발 경험이 있으신 분",
+    "3d Reconstruction 연구/개발 경험이 있으신 분",
+    "대학(원) 재학 중일 경우 수업 수강에 상관없이 주 5일 근무 가능하신 분"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": "대학(원)생 및 기졸업자 등 (재학생의 경우 주 5일 근무 가능자 조건 있음)",
+  "link": null,
+  "source_format": "text"
+}

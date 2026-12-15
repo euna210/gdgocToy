@@ -1,0 +1,29 @@
+{
+  "type": "장학금",
+  "title": "티앤씨재단 대학생 장학생 모집",
+  "organizer": "티앤씨재단",
+  "apply_start": "2026-11-16",
+  "deadline": "2026-12-31",
+  "deadline_type": "날짜",
+  "deadline_note": "16시 마감",
+  "tags": [],
+  "summary": null,
+  "eligibility_text": [
+    "대학교 1~3학년 재학생 및 휴학생 (2027년 기준)",
+    "사회적 가치를 창출하는 ‘공감인재’로 성장할 잠재력이 있는 대학생",
+    "최소 월 2~3회 적극적인 활동 참여가 가능한 대학생"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": "대학생(휴학생 포함) 및 휴학생 (2027년 기준 대학교 1~3학년 재학생 및 휴학생 )오타 주의: 1~3학년 재학생 및 휴학생이 지원 대상입니다. 본문: '대학교 1~3학년 재학생 및 휴학생 (2027년 기준)'을 반영하여 대학교 1~3학년 재학생 및 휴학생으로 타겟 지정 가능하나 엄밀한 신분은 대학(원)생 또는 재학생/휴학생입니다. 예외 처리용으로 빈 문자열은 불가하므로 대학교 1~3학년 재학생 및 휴학생을 씀. 하지만 target_group은 '대학(원)생' 같은 신분 표현 권장. 본문 내용 반영하여 '대학교 1~3학년 재학생 및 휴학생'으로 설정함. 그러나 시스템 프롬프트 예시엔 '대학(원)생'등이므로 본문 그대로 사용함: '대학교 1~3학년 재학생 및 휴학생'",
+  "link": null,
+  "source_format": "text"
+}
