@@ -1,0 +1,32 @@
+{
+  "type": "공모전",
+  "title": "NEW TAKE ON AI 영상 공모전",
+  "organizer": null,
+  "apply_start": null,
+  "deadline": "2027-01-05",
+  "deadline_type": "날짜",
+  "deadline_note": "23:59까지",
+  "tags": [
+    "예술/콘텐츠"
+  ],
+  "summary": "AI 영상과 뉴테이크 AI 광고를 모집하는 공모전입니다.",
+  "eligibility_text": [
+    "만 14세 이상 대한민국 국민 누구나"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": "총 상금 및 뉴테이크 픽 시상",
+  "activity_period": "2026-12-07 ~ 2027-01-05",
+  "extra": {
+    "prize_detail": "종합 대상 1명 1천만원, AI 스토리텔링 부문 최우수상 각 250만원, AI 스토리텔링 부문 우수상 각 100만원, AI 광고 부문 최우수상 각 150만원, AI 광고 부문 우수상 각 100만원, Newtake Pick 16명",
+    "theme": "AI 영상 및 뉴테이크 AI 광고"
+  },
+  "mode": null,
+  "participation": "둘다",
+  "max_grade": null,
+  "target_group": "대한민국 국민",
+  "link": null,
+  "source_format": "text"
+}

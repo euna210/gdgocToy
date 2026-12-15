@@ -1,7 +1,7 @@
 {
   "type": "대외활동",
-  "title": "갤럭시 대학생 서포터즈 7기 모집",
-  "organizer": "삼성전자",
+  "title": "갤럭시 대학생 서포터즈 7기",
+  "organizer": null,
   "apply_start": "2026-11-09",
   "deadline": "2026-11-30",
   "deadline_type": "날짜",
@@ -10,7 +10,7 @@
     "마케팅",
     "예술/콘텐츠"
   ],
-  "summary": "갤럭시 제품 및 서비스 홍보와 마케팅 활동을 수행하는 대학생 서포터즈 모집",
+  "summary": "삼성전자 공식 갤럭시 대학생 서포터즈 7기를 모집합니다.",
   "eligibility_text": [
     "국내 대학에 재학 중인 전국의 모든 대학생",
     "휴학/졸업예정자도 지원 가능",
@@ -26,6 +26,7 @@
   "mode": null,
   "participation": null,
   "max_grade": null,
+  "target_group": "대학생, 휴학생, 졸업예정자 등 대학(원)생 전반(국내 대학 재학생 등)",
   "link": null,
   "source_format": "text"
 }

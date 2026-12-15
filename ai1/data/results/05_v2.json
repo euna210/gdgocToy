@@ -1,13 +1,16 @@
 {
   "type": "대외활동",
-  "title": "서포터즈",
-  "organizer": null,
+  "title": "상상마당 서포터즈 23기",
+  "organizer": "상상마당",
   "apply_start": "2026-11-23",
   "deadline": "2026-12-13",
   "deadline_type": "날짜",
   "deadline_note": "이메일 접수",
-  "tags": [],
-  "summary": null,
+  "tags": [
+    "마케팅",
+    "예술/콘텐츠"
+  ],
+  "summary": "상상마당 문화예술 콘텐츠를 기획하고 제작하는 23기 서포터즈 모집",
   "eligibility_text": [
     "상상마당 및 문화예술 전반 관심자(나이, 학력, 직업 제한 없음)",
     "콘텐츠 기획, 촬영, 편집, 출연 가능자"
@@ -22,6 +25,7 @@
   "mode": null,
   "participation": null,
   "max_grade": null,
+  "target_group": "제한 없음 (나이, 학력, 직업 제한 없음으로 명시됨) 또는 지원자 모두",
   "link": null,
   "source_format": "text"
 }

@@ -10,18 +10,24 @@
     "마케팅",
     "예술/콘텐츠"
   ],
-  "summary": "국내 대학생들을 대상으로 창의적인 PR 아이디어를 발굴하는 공모전입니다.",
+  "summary": "국내 대학생들을 위한 PR 아이디어 공모전입니다.",
   "eligibility_text": [],
   "min_grade": null,
   "allowed_majors": [],
   "preferred": [],
-  "required_documents": [],
-  "benefits": null,
+  "required_documents": [
+    "PR기획서"
+  ],
+  "benefits": "대상 상금 500만원 및 KPR 인턴십 기회 제공 등",
   "activity_period": null,
-  "extra": null,
+  "extra": {
+    "prize_detail": "대상(1팀): 상금 500만원, 최우수상(2팀): 상금 200만원, 우수상(2팀): 상금 100만원, 장려상(5팀): 상금 50만원",
+    "theme": "PR 아이디어"
+  },
   "mode": null,
   "participation": null,
   "max_grade": null,
+  "target_group": "대학생",
   "link": null,
   "source_format": "text"
 }
