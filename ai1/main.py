@@ -35,7 +35,7 @@ MOCK_RESULT = {
     "link": "https://example.com/contest/123",
     "source_format": "text",
     "mode": "온라인",
-    "participation": "무관",
+    "participation": "둘다",
     "target_group": "대학(원)생",
 }
 
