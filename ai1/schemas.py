@@ -33,7 +33,7 @@ class PostingOut(BaseModel):
     activity_period: Optional[str] = None 
     extra: Optional[Extra] = None
     mode: Optional[Literal["온라인", "오프라인", "혼합"]] = None
-    participation: Optional[Literal["개인", "팀", "무관"]] = None
+    participation: Optional[Literal["개인", "팀", "둘다"]] = None
     max_grade: Optional[int] = None
     target_group: Optional[str] = None
 
