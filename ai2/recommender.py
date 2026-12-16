@@ -15,13 +15,42 @@ DATA_DIR = os.path.join(HERE, "data")
 SCHEMA_DIR = os.path.join(HERE, "schemas")
 
 DEFAULT_CONFIG = {
-    "weights": {"interest_similarity": 0.75, "qualification_match": 0.15, "preference_match": 0.1},
+    "weights": {
+        "interest_similarity": 0.45,
+        "tag_match": 0.15,
+        "qualification_match": 0.1,
+        "major_fit": 0.1,
+        "type_preference": 0.1,
+        "preference_match": 0.05,
+        "deadline_urgency": 0.05,
+    },
+    "backend_weights": {
+        "st": {
+            "interest_similarity": 0.45,
+            "tag_match": 0.35,
+            "qualification_match": 0.05,
+            "major_fit": 0.05,
+            "type_preference": 0.05,
+            "preference_match": 0.025,
+            "deadline_urgency": 0.025,
+        },
+    },
+
+    "history": {
+        "blend": 0.35,
+        "saved": 1.0,
+        "clicked": 0.5,
+        "hidden_penalty": 0.15,
+        "max_items": 20,
+    },
+    "mmr_lambda": 0.6,
+    "mmr_min_sim": {"st": 0.85, "tfidf": 0.6},
     "qual_floor": 0.5,
     "min_interest": {"st": None, "tfidf": 0.03},
     "user_text": "interests",
     "rerank_k": 10,
     "drop_low_fit": True,
-    "tag_bonus": 0.3,
+    "expand_categories": True,
 }
 
 CATEGORY_KEYWORDS = {
@@ -36,6 +65,81 @@ CATEGORY_KEYWORDS = {
     "기타": [],
 }
 
+TUNED_CONFIG_PATH = os.path.join(HERE, "tuned_config.json")
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _clean_weights(raw):
+    if not isinstance(raw, dict):
+        return None
+    weights = {k: float(v) for k, v in raw.items() if k in SCORE_COMPONENTS and _num(v) and v >= 0}
+    total = sum(weights.values())
+    return {k: round(v / total, 4) for k, v in weights.items()} if total > 0 else None
+
+
+def _apply_tuned(cfg, path=TUNED_CONFIG_PATH):
+    if not os.path.exists(path):
+        return
+    try:
+        with open(path, encoding="utf-8") as f:
+            tuned = json.load(f)
+        for backend, value in (tuned.get("min_interest") or {}).items():
+            if backend in cfg["min_interest"] and (value is None or _num(value)):
+                cfg["min_interest"][backend] = value
+        weights = _clean_weights(tuned.get("weights"))
+        if weights:
+            cfg["weights"] = weights
+        for backend, value in (tuned.get("backend_weights") or {}).items():
+            if backend in cfg["min_interest"] and _clean_weights(value):
+                cfg["backend_weights"][backend] = _clean_weights(value)
+        for k, v in (tuned.get("history") or {}).items():
+            if k in cfg["history"] and _num(v) and v >= 0:
+                cfg["history"][k] = int(v) if k == "max_items" else float(v)
+        if _num(tuned.get("mmr_lambda")) and 0 <= tuned["mmr_lambda"] <= 1:
+            cfg["mmr_lambda"] = float(tuned["mmr_lambda"])
+        for backend, value in (tuned.get("mmr_min_sim") or {}).items():
+            if backend in cfg["mmr_min_sim"] and _num(value) and 0 <= value <= 1:
+                cfg["mmr_min_sim"][backend] = float(value)
+    except Exception as e:
+        print(f"[recommender] tuned_config.json 무시: {type(e).__name__}: {e}", file=sys.stderr)
+
+SCORE_COMPONENTS = {
+    "interest_similarity": "의미 유사도(관심 분야 ↔ 공고 제목·요약·태그 임베딩, 저장·클릭 이력 반영)",
+    "tag_match": "관심 분야와 공고 태그가 글자로 겹치는 정도(Dice 계수)",
+    "qualification_match": "우대 조건 충족(기술·수상·경험)",
+    "major_fit": "전공 적합(지원 가능 전공에 있음 1.0, 공고 글에 전공이 나옴 0.8, 언급 없음 0.5)",
+    "type_preference": "희망 유형 순서(첫 번째 희망 유형 1.0 ~ 마지막 0.5)",
+    "preference_match": "팀/개인, 온·오프라인 선호 일치",
+    "deadline_urgency": "마감 임박도(D-3 이내 1.0 → D-30 이상 0, 상시·미정 0.3)",
+}
+
+
+_apply_tuned(DEFAULT_CONFIG)
+
+BASELINE_CONFIG = dict(
+    DEFAULT_CONFIG,
+    weights={"interest_similarity": 0.6, "qualification_match": 0.3, "preference_match": 0.1},
+    qual_floor=0.0,
+    min_interest={"st": None, "tfidf": None},
+    user_text="interests",
+    drop_low_fit=False,
+    mmr_lambda=1.0,
+    backend_weights={},
+    expand_categories=False,
+)
+
+WEEK5_CONFIG = dict(
+    DEFAULT_CONFIG,
+    weights={"interest_similarity": 0.75, "qualification_match": 0.15, "preference_match": 0.1},
+    mmr_lambda=1.0,
+    backend_weights={},
+    expand_categories=False,
+)
+
+WEIGHTS = DEFAULT_CONFIG["weights"]
 STAGE2_TOP_K = 20
 RERANK_K = DEFAULT_CONFIG["rerank_k"]
 DEADLINE_MENTION_DAYS = 14
@@ -49,22 +153,47 @@ ST_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 FIT_LEVELS = ("높음", "보통", "낮음")
 _FIT_ALIASES = {"high": "높음", "medium": "보통", "mid": "보통", "low": "낮음"}
 
-LLM_SYSTEM = (
-    "너는 대학생에게 공모전·인턴십·장학금을 추천하는 도우미다. "
-    "주어진 후보 안에서만 순위를 정하고, 후보에 없는 공고를 만들지 않는다. "
-    "순위는 사용자의 관심 분야와 공고 주제가 실제로 맞는지를 가장 중요하게 본다. "
-    "우대 조건이 맞는다는 이유만으로 관심 분야와 무관한 공고를 높게 두지 않는다. "
-    "입력의 score는 참고용 사전 점수이며, 틀렸다고 판단하면 순서를 바꿔도 된다. "
-    "각 공고에 fit을 붙인다: 관심 분야와 직접 맞으면 \"높음\", 일부만 겹치면 \"보통\", "
-    "관심 분야와 거의 관련이 없으면 \"낮음\". 억지로 높게 주지 않는다. "
-    "추천 이유는 한 문장, 70자 이내로 쓴다. 사용자의 관심사·기술·경험 중 무엇이 공고와 맞는지를 "
-    "사용자 프로필과 공고에 실제로 적힌 내용만 근거로 쓴다. "
-    "추천 이유에 마감일, D-day, 상시 모집 여부는 쓰지 않는다(시스템이 따로 붙인다). "
-    "공고에 없는 사실을 추측해서 쓰지 않는다."
-)
+LLM_SYSTEM = """너는 대학생에게 공모전·인턴십·장학금·대외활동을 추천하는 도우미다. 주어진 후보 안에서만 순위를 정한다.
+
+[평가 기준] 위에 있을수록 중요하다.
+1. 관심 분야 일치: 사용자 interests와 공고 title·summary·tags가 실제로 같은 분야인가.
+2. 전공·기술 적합: major·skills가 공고 내용이나 우대 조건(preferred)과 맞는가.
+3. 우대 조건·이력: skills·awards·experiences 중 preferred와 맞는 것이 있는가. 우대 조건만 맞고 관심 분야가 다르면 높게 두지 않는다.
+4. 선호: preferred_types 앞쪽 유형, team_preference·mode_preference를 조금 더 높게 본다. liked_titles(사용자가 저장·클릭한 공고)와 비슷한 공고는 높이고, hidden_titles(숨긴 공고)와 비슷한 공고는 낮춘다.
+5. 점수가 비슷하면 서로 다른 분야·유형의 공고가 위쪽에 고르게 오게 한다.
+score는 규칙 기반 사전 점수다. 참고만 하고, 틀렸다고 판단하면 순서를 바꿔도 된다.
+
+[fit] 관심 분야와 직접 맞으면 "높음", 일부만 겹치면 "보통", 거의 관련 없으면 "낮음". 억지로 높게 주지 않는다.
+
+[reason] 1~2문장, 합쳐서 100자 이내. 사용자의 관심사·전공·기술·경험 중 무엇이 공고의 어떤 내용과 맞는지 쓴다.
+
+[금지]
+- 입력 JSON에 없는 내용(상금 액수, 경쟁률, 기관 평판, 일정, 합격 가능성, 채용 연계 등)을 쓰지 않는다.
+- 사용자 프로필에 없는 경험·기술·수상을 있다고 쓰지 않는다.
+- 마감일, D-day, 상시 모집 여부는 쓰지 않는다(시스템이 따로 붙인다).
+- reason에 저장·클릭·숨김 이력(liked_titles, hidden_titles)을 쓰지 않는다. 이력은 순서를 정할 때만 참고한다.
+- 후보에 없는 post_id를 만들지 않는다. 모든 후보를 한 번씩만 넣는다.
+
+[출력] JSON 배열만 출력한다. 배열 순서가 최종 순위다."""
+
+RERANK_SCHEMA = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "post_id": {"type": "string"},
+            "fit": {"type": "string", "enum": list(FIT_LEVELS)},
+            "reason": {"type": "string"},
+        },
+        "required": ["post_id", "fit", "reason"],
+    },
+}
+REASON_MAX_SENTENCES = 2
+REASON_MAX_CHARS = 120
 
 
 class TTLCache:
+
     def __init__(self, maxsize=500, ttl=6 * 3600, now=time.monotonic):
         self.maxsize, self.ttl, self.now = maxsize, ttl, now
         self._data = OrderedDict()
@@ -102,6 +231,7 @@ class LLMUnavailable(RuntimeError):
 
 
 class LLMGuard:
+
     def __init__(self, fn, cooldown=60, now=time.monotonic):
         self.fn, self.cooldown, self.now = fn, cooldown, now
         self.open_until = 0.0
@@ -156,10 +286,17 @@ def make_config(overrides=None):
         if k not in cfg:
             raise KeyError(f"알 수 없는 설정: {k}")
         cfg[k] = dict(v) if isinstance(v, dict) else v
+    if "weights" in (overrides or {}) and "backend_weights" not in overrides:
+        cfg["backend_weights"] = {}
     return cfg
 
 
+def weights_for(cfg, backend):
+    return (cfg.get("backend_weights") or {}).get(backend) or cfg["weights"]
+
+
 class TfidfEmbedder:
+
     name = "tfidf"
 
     def fit_transform(self, texts):
@@ -205,14 +342,42 @@ class TfidfEmbedder:
         return [text[i:i + n] for n in (2, 3) for i in range(len(text) - n + 1)]
 
 
+def st_model_cached(model=ST_MODEL):
+    name = model if "/" in model else f"sentence-transformers/{model}"
+    home = os.environ.get("HF_HOME") or os.path.join(os.path.expanduser("~"), ".cache", "huggingface")
+    hub = os.environ.get("HF_HUB_CACHE") or os.path.join(home, "hub")
+    snapshots = os.path.join(hub, "models--" + name.replace("/", "--"), "snapshots")
+    return os.path.isdir(snapshots) and bool(os.listdir(snapshots))
+
+
+def _set_hf_offline(on):
+    os.environ["HF_HUB_OFFLINE"] = "1" if on else "0"
+    hub = sys.modules.get("huggingface_hub")
+    if hub is not None and hasattr(hub, "constants"):
+        hub.constants.HF_HUB_OFFLINE = on
+
+
+def load_st_model(model=ST_MODEL):
+    forced = "HF_HUB_OFFLINE" not in os.environ and st_model_cached(model)
+    if forced:
+        _set_hf_offline(True)
+    from sentence_transformers import SentenceTransformer
+
+    try:
+        return SentenceTransformer(model, local_files_only=True)
+    except Exception:
+        if forced:
+            _set_hf_offline(False)
+        return SentenceTransformer(model)
+
+
 class SentenceTransformerEmbedder:
+
     name = "st"
 
     def __init__(self, model=ST_MODEL, cache_path=None, encoder=None):
         if encoder is None:
-            from sentence_transformers import SentenceTransformer
-
-            encoder = SentenceTransformer(model)
+            encoder = load_st_model(model)
         self.model_name = model
         self.model = encoder
         self.cache_path = cache_path or os.path.join(
@@ -292,19 +457,11 @@ def posting_text(post):
     return " ".join([post["title"], post.get("summary") or "", " ".join(post.get("tags", []))])
 
 
-def _norm(text):
-    return re.sub(r"\s+", "", str(text)).lower()
-
-
-def tag_match(user, post):
-    interests = {_norm(i) for i in user["interests"] if str(i).strip()}
-    return any(_norm(tag) in interests for tag in post.get("tags") or [])
-
-
-def user_text(user, mode="interests"):
+def user_text(user, mode="interests", expand=False):
     parts = list(user["interests"])
-    for interest in user["interests"]:
-        parts += CATEGORY_KEYWORDS.get(str(interest).strip(), [])
+    if expand:
+        for interest in user["interests"]:
+            parts += CATEGORY_KEYWORDS.get(str(interest).strip(), [])
     if mode in ("interests_major", "interests_major_skills"):
         parts.append(user.get("major") or "")
     if mode == "interests_major_skills":
@@ -338,7 +495,7 @@ def preference_match(user, post):
         part = post.get("participation")
         if part is None and ("팀" in text or "개인" in text):
             part = "팀" if "팀" in text else "개인"
-        scores.append(0.5 if part is None else 1.0 if part in ("무관", team) else 0.0)
+        scores.append(0.5 if part is None else 1.0 if part in ("둘다", "무관", team) else 0.0)
     mode = user.get("mode_preference", "무관")
     if mode != "무관":
         m = post.get("mode")
@@ -346,6 +503,56 @@ def preference_match(user, post):
             m = "온라인" if "온라인" in text else "오프라인"
         scores.append(0.5 if m is None else 1.0 if m in ("무관", "혼합", mode) else 0.0)
     return float(np.mean(scores)) if scores else 0.5
+
+
+def tag_match(user, post):
+    interests = [i.strip().lower() for i in user.get("interests", []) if i and i.strip()]
+    tags = [t.strip().lower() for t in post.get("tags", []) if t and t.strip()]
+    if not interests or not tags:
+        return 0.0
+    hit_i = sum(any(i in t or t in i for t in tags) for i in interests)
+    hit_t = sum(any(i in t or t in i for i in interests) for t in tags)
+    return (hit_i + hit_t) / (len(interests) + len(tags))
+
+
+def major_fit(user, post):
+    major = (user.get("major") or "").strip().lower()
+    if not major:
+        return 0.5
+    if any(_same(major, m) for m in post.get("allowed_majors") or []):
+        return 1.0
+    text = " ".join([post.get("title") or "", post.get("summary") or "", " ".join(post.get("tags", [])),
+                     " ".join(post.get("eligibility_text", []))]).lower()
+    return 0.8 if re.search(rf"(?<![a-z0-9]){re.escape(major)}(?![a-z0-9])", text) else 0.5
+
+
+def type_preference(user, post):
+    types_ = user.get("preferred_types") or []
+    if post["type"] not in types_ or len(types_) == 1:
+        return 1.0 if post["type"] in types_ else 0.0
+    return 1.0 - 0.5 * types_.index(post["type"]) / (len(types_) - 1)
+
+
+URGENT_DAYS, FAR_DAYS, OPEN_URGENCY = 3, 30, 0.3
+
+
+def deadline_urgency(post, today):
+    dd = d_day(post, today)
+    if dd is None:
+        return OPEN_URGENCY
+    if dd <= URGENT_DAYS:
+        return 1.0
+    return max(0.0, (FAR_DAYS - dd) / (FAR_DAYS - URGENT_DAYS))
+
+
+def current_date():
+    value = os.environ.get("RECOMMENDER_TODAY")
+    if value:
+        try:
+            return datetime.strptime(value, "%Y-%m-%d").date()
+        except ValueError:
+            print(f"[recommender] RECOMMENDER_TODAY 형식 오류(무시): {value}", file=sys.stderr)
+    return date.today()
 
 
 def d_day(post, today):
@@ -382,7 +589,7 @@ def _compact(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
-def build_prompt(user, items, today):
+def build_prompt(user, items, today, extra=None):
     cands = []
     for it in items:
         p = it["_post"]
@@ -402,12 +609,13 @@ def build_prompt(user, items, today):
     profile = {k: user.get(k) for k in
                ("grade", "major", "interests", "preferred_types", "skills", "awards", "experiences",
                 "team_preference", "mode_preference") if user.get(k) not in (None, [], "", "무관")}
+    profile.update({k: v for k, v in (extra or {}).items() if v})
     return (
         "사용자 프로필:\n" + _compact(profile)
         + "\n\n후보 공고(점수순, score는 규칙 기반 사전 점수):\n" + _compact(cands)
-        + "\n\n후보를 이 사용자에게 가장 적합한 순서로 다시 정렬하고 각각 적합도와 추천 이유를 써라. "
-        '다음 JSON 배열만 출력해라: [{"post_id": "...", "fit": "높음|보통|낮음", "reason": "..."}]. '
-        "배열의 순서가 최종 순위다. 모든 후보를 한 번씩만 포함해라."
+        + "\n\n[평가 기준] 순서대로 후보를 다시 정렬하고 각각 fit과 reason을 써라. "
+        '다음 JSON 배열만 출력해라: [{"post_id": "...", "fit": "높음|보통|낮음", "reason": "1~2문장"}]. '
+        "배열의 순서가 최종 순위다. 모든 후보를 한 번씩만 포함하고, 입력에 없는 내용은 쓰지 마라."
     )
 
 
@@ -427,10 +635,38 @@ def clean_reason(reason):
     return cleaned or reason.strip()
 
 
+def limit_reason(reason, max_sentences=REASON_MAX_SENTENCES, max_chars=REASON_MAX_CHARS):
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", reason.strip()) if x.strip()]
+    text = " ".join(sents[:max_sentences])
+    if len(text) > max_chars and sents:
+        text = sents[0]
+    if len(text) > max_chars:
+        cut = text[:max_chars - 1]
+        text = (cut.rsplit(" ", 1)[0] if " " in cut else cut).rstrip(",. ") + "…"
+    return text
+
+UNGROUNDED_WORDS = ("상금", "만원", "경쟁률", "합격", "채용 연계", "정규직", "인턴 전환", "1등", "대상 수상",
+                    "클릭", "저장한", "숨긴")
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def ungrounded(reason, post, user):
+    source = json.dumps([post, user], ensure_ascii=False, default=str)
+    flat = source.replace(",", "")
+    for num in _NUMBER.findall(reason):
+        if num.replace(",", "") not in flat:
+            return f"입력에 없는 숫자: {num}"
+    for word in UNGROUNDED_WORDS:
+        if word in reason and word not in source:
+            return f"입력에 없는 내용: {word}"
+    return None
+
+
 def parse_rerank(raw, valid_ids):
     text = raw.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     data = json.loads(text)
+    by_str = {str(v): v for v in valid_ids}
     if isinstance(data, dict):
         data = data.get("recommendations", data.get("results", []))
     if not isinstance(data, list):
@@ -439,8 +675,8 @@ def parse_rerank(raw, valid_ids):
     for row in data:
         if not isinstance(row, dict):
             continue
-        post_id, reason = row.get("post_id"), row.get("reason")
-        if post_id in valid_ids and post_id not in seen and isinstance(reason, str) and reason.strip():
+        post_id, reason = by_str.get(str(row.get("post_id"))), row.get("reason")
+        if post_id is not None and post_id not in seen and isinstance(reason, str) and reason.strip():
             out.append((post_id, _norm_fit(row.get("fit")), reason.strip()))
             seen.add(post_id)
     if not out:
@@ -448,30 +684,35 @@ def parse_rerank(raw, valid_ids):
     return out
 
 
-def rerank(user, items, llm, today, cache=None, k=RERANK_K, drop_low_fit=True):
+def rerank(user, items, llm, today, cache=None, k=RERANK_K, drop_low_fit=True, extra=None):
     if llm is None or not items:
         return items, {"mode": "rule"}
     top = items[:k]
     key = hashlib.sha1(json.dumps(
-        [user, [(i["post_id"], i["score"]) for i in top], LLM_SYSTEM], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        [user, [(i["post_id"], i["score"]) for i in top], LLM_SYSTEM, extra or {}], ensure_ascii=False, sort_keys=True,
+        default=str).encode()).hexdigest()
     try:
         if cache is not None and key in cache:
             ranked = [tuple(r) if len(r) == 3 else (r[0], None, r[1]) for r in cache[key]]
         else:
-            ranked = parse_rerank(llm(build_prompt(user, top, today)), {i["post_id"] for i in top})
+            ranked = parse_rerank(llm(build_prompt(user, top, today, extra)), {i["post_id"] for i in top})
             if cache is not None:
                 cache[key] = [list(r) for r in ranked]
     except Exception as e:
         return items, {"mode": "rule", "error": error_text(e), "error_code": error_code(e)}
 
     by_id = {i["post_id"]: i for i in top}
-    result, dropped = [], 0
+    result, dropped, bad = [], 0, 0
     for post_id, fit, reason in ranked:
         item = dict(by_id.pop(post_id))
         if drop_low_fit and fit == "낮음":
             dropped += 1
             continue
-        item["reason"] = clean_reason(reason) + deadline_suffix(item["_post"], today)
+        text = limit_reason(clean_reason(reason))
+        if ungrounded(text, item["_post"], user):
+            bad += 1
+        else:
+            item["reason"] = text + deadline_suffix(item["_post"], today)
         if fit:
             item["fit"] = fit
         result.append(item)
@@ -479,6 +720,8 @@ def rerank(user, items, llm, today, cache=None, k=RERANK_K, drop_low_fit=True):
     info = {"mode": "llm"}
     if dropped:
         info["dropped_low_fit"] = dropped
+    if bad:
+        info["ungrounded"] = bad
     return result, info
 
 
@@ -502,7 +745,19 @@ def load_dotenv(path=None):
                 os.environ.setdefault(k, v.strip().strip('"').strip("'"))
 
 
-def gemini_llm(prompt, system=None):
+def _schema_config(schema):
+    from google.genai import types
+
+    if not schema:
+        return {}
+    if "response_json_schema" in getattr(types.GenerateContentConfig, "model_fields", {}):
+        return {"response_json_schema": schema}
+    return {"response_schema": schema}
+
+
+def gemini_llm(prompt, system=None, schema=None):
+    if system is None:
+        system, schema = LLM_SYSTEM, schema or RERANK_SCHEMA
     from google import genai
     from google.genai import types
 
@@ -519,7 +774,8 @@ def gemini_llm(prompt, system=None):
                 model=os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    system_instruction=system or LLM_SYSTEM, temperature=0, response_mime_type="application/json"),
+                    system_instruction=system, temperature=0, response_mime_type="application/json",
+                    **_schema_config(schema)),
             )
             return resp.text
         except Exception as e:
@@ -539,48 +795,128 @@ def _similarities(backend, texts):
     return vecs[1:] @ vecs[0]
 
 
+HISTORY_FIELDS = (("saved", "saved_post_ids"), ("clicked", "clicked_post_ids"), ("hidden", "hidden_post_ids"))
+
+
+def collect_history(user, postings, cfg):
+    by_id = {str(pid(p)): p for p in postings}
+    limit = cfg["history"]["max_items"]
+    out, not_found, seen = {}, [], set()
+    for kind, field in HISTORY_FIELDS:
+        ids = [str(i) for i in (user.get(field) or [])][-limit:] if limit > 0 else []
+        posts = []
+        for i in ids:
+            if i not in by_id:
+                not_found.append(i)
+            elif kind == "hidden":
+                posts.append(by_id[i])
+            elif i not in seen:
+                posts.append(by_id[i])
+                seen.add(i)
+        out[kind] = posts
+    return out, sorted(set(not_found))
+
+
+def _query_sims(backend, queries, docs):
+    if not queries:
+        return np.zeros((0, len(docs)))
+    embedder = get_embedder(backend)
+    if hasattr(embedder, "similarities"):
+        return np.vstack([embedder.similarities([q] + docs) for q in queries])
+    vecs = embedder.fit_transform(list(queries) + list(docs))
+    return vecs[:len(queries)] @ vecs[len(queries):].T
+
+
+def tag_jaccard(a, b):
+    ta = {t.strip().lower() for t in a.get("tags", []) if t and t.strip()}
+    tb = {t.strip().lower() for t in b.get("tags", []) if t and t.strip()}
+    return len(ta & tb) / len(ta | tb) if ta | tb else 0.0
+
+
+def _post_sims(backend, refs, cands, docs):
+    emb = _query_sims(backend, [posting_text(p) for p in refs], docs)
+    tags = np.array([[tag_jaccard(r, c) for c in cands] for r in refs])
+    return (emb + tags) / 2
+
+
+def _interest_sims(backend, user, cfg, hist, docs, cands):
+    base = _similarities(backend, [user_text(user, cfg["user_text"], cfg.get("expand_categories"))] + docs)
+    h = cfg["history"]
+    liked = [(p, h["saved"]) for p in hist["saved"]] + [(p, h["clicked"]) for p in hist["clicked"]]
+    liked = [(p, w) for p, w in liked if w > 0]
+    like_sim = hide_sim = None
+    final = base
+    if liked and h["blend"] > 0:
+        m = _post_sims(backend, [p for p, _ in liked], cands, docs)
+        w = np.array([w for _, w in liked])[:, None]
+        like_sim = (m * w).sum(axis=0) / w.sum()
+        blend = h["blend"] * min(1.0, float(w.sum()))
+        final = (1 - blend) * base + blend * like_sim
+    if hist["hidden"]:
+        hide_sim = _post_sims(backend, hist["hidden"], cands, docs).max(axis=0)
+    return final, base, like_sim, hide_sim
+
+
 def score_candidates(user, postings, backend, today, cfg, info=None):
     info = {} if info is None else info
     info["backend_used"] = backend
+    hist, not_found = collect_history(user, postings, cfg)
+    hidden_ids = {str(pid(p)) for p in hist["hidden"]}
+    info["history"] = {"saved": len(hist["saved"]), "clicked": len(hist["clicked"]), "hidden": len(hist["hidden"]),
+                       "not_found": not_found}
+    info["prompt_extra"] = {
+        "liked_titles": [p["title"] for p in (hist["saved"] + hist["clicked"])[-5:]],
+        "hidden_titles": [p["title"] for p in hist["hidden"][-5:]],
+    }
     candidates, excluded = [], []
     for post in postings:
-        why = hard_filter(user, post, today)
+        why = "숨긴 공고" if str(pid(post)) in hidden_ids else hard_filter(user, post, today)
         (excluded.append({"post_id": pid(post), "reason": why}) if why else candidates.append(post))
 
     items = []
     if not candidates:
         return items, excluded
-    texts = [user_text(user, cfg["user_text"])] + [posting_text(p) for p in candidates]
+    docs = [posting_text(p) for p in candidates]
     try:
-        sims = _similarities(backend, texts)
+        sims, base, like_sim, hide_sim = _interest_sims(backend, user, cfg, hist, docs, candidates)
     except Exception as e:
         if backend == "tfidf":
             raise
         info["backend_used"], info["embedding_error"] = "tfidf", error_text(e)
         backend = "tfidf"
-        sims = _similarities(backend, texts)
-    bonus = cfg.get("tag_bonus") or 0.0
-    hits = [tag_match(user, post) for post in candidates]
-    interest = np.array([min(1.0, max(float(s), 0.0) + (bonus if hit else 0.0)) for s, hit in zip(sims, hits)])
-    order = np.argsort(-interest)[:STAGE2_TOP_K]
+        sims, base, like_sim, hide_sim = _interest_sims(backend, user, cfg, hist, docs, candidates)
+    order = np.argsort(-sims)[:STAGE2_TOP_K]
     min_sim = (cfg["min_interest"] or {}).get(backend)
+    weights = weights_for(cfg, backend)
     for idx in order:
-        post, sim = candidates[idx], float(interest[idx])
-        if min_sim is not None and sim < min_sim and not hits[idx] and post.get("tags"):
+        post, sim = candidates[idx], float(sims[idx])
+        tags_hit = tag_match(user, post) > 0
+        if min_sim is not None and sim < min_sim and not tags_hit and post.get("tags"):
             continue
         qual, matched = history_match(user, post, cfg["qual_floor"])
         detail = {
-            "interest_similarity": round(sim, 3),
+            "interest_similarity": round(max(sim, 0.0), 3),
+            "tag_match": round(tag_match(user, post), 3),
             "qualification_match": round(qual, 3),
+            "major_fit": round(major_fit(user, post), 3),
+            "type_preference": round(type_preference(user, post), 3),
             "preference_match": round(preference_match(user, post), 3),
+            "deadline_urgency": round(deadline_urgency(post, today), 3),
         }
+        score = sum(weights.get(k, 0) * detail[k] for k in weights)
+        if like_sim is not None:
+            detail["profile_similarity"] = round(max(float(base[idx]), 0.0), 3)
+            detail["history_similarity"] = round(max(float(like_sim[idx]), 0.0), 3)
+        if hide_sim is not None:
+            detail["hidden_similarity"] = round(max(float(hide_sim[idx]), 0.0), 3)
+            score -= cfg["history"]["hidden_penalty"] * detail["hidden_similarity"]
         items.append({
             "post_id": pid(post),
             "title": post["title"],
             "type": post["type"],
             "link": post.get("link"),
             "deadline_type": post.get("deadline_type"),
-            "score": round(sum(cfg["weights"][k] * detail[k] for k in cfg["weights"]), 3),
+            "score": round(score, 3),
             "score_detail": detail,
             "reason": build_reason(user, post, detail, matched, today),
             "deadline": post.get("deadline"),
@@ -630,16 +966,50 @@ def build_notices(user, total, excluded, recs, top_n, rerank_info, emb_info, llm
     return out
 
 
+def pairwise_sims(backend, texts):
+    if len(texts) < 2:
+        return np.ones((len(texts), len(texts)))
+    vecs = get_embedder(backend).fit_transform(texts)
+    return vecs @ vecs.T
+
+
+def mmr_order(scores, sims, lam, min_sim=0.0):
+    n = len(scores)
+    if n < 2 or lam >= 1:
+        return list(range(n))
+    s = np.asarray(scores, dtype=float)
+    rel = s / s.max() if s.max() > 0 else np.ones(n)
+    sim = np.where(np.asarray(sims) >= min_sim, sims, 0.0)
+    chosen, left = [], list(range(n))
+    while left:
+        best = max(left, key=lambda i: (lam * rel[i] - (1 - lam) * (max(sim[i][j] for j in chosen) if chosen else 0.0),
+                                        -i))
+        chosen.append(best)
+        left.remove(best)
+    return chosen
+
+
+def diversify(items, backend, cfg):
+    lam = cfg["mmr_lambda"]
+    if lam >= 1 or len(items) < 3:
+        return items
+    sims = pairwise_sims(backend, [posting_text(i["_post"]) for i in items])
+    min_sim = (cfg.get("mmr_min_sim") or {}).get(backend, 0.0) or 0.0
+    return [items[i] for i in mmr_order([i["score"] for i in items], sims, lam, min_sim)]
+
+
 def recommend(request, backend="tfidf", today=None, llm=None, cache=None, config=None):
-    today = today or date.today()
+    today = today or current_date()
     cfg = make_config(config)
     user, postings, top_n = request["user"], request["postings"], request.get("top_n", 5)
 
     emb_info = {}
     items, excluded = score_candidates(user, postings, backend, today, cfg, info=emb_info)
+    items = diversify(items, emb_info["backend_used"], cfg)
 
     items, rerank_info = rerank(user, items, llm, today, cache,
-                                k=max(cfg["rerank_k"], top_n), drop_low_fit=cfg["drop_low_fit"])
+                                k=max(cfg["rerank_k"], top_n), drop_low_fit=cfg["drop_low_fit"],
+                                extra=emb_info.get("prompt_extra"))
 
     recs = []
     for rank, it in enumerate(items[:top_n], 1):
@@ -653,6 +1023,7 @@ def recommend(request, backend="tfidf", today=None, llm=None, cache=None, config
         "recommendations": recs,
         "excluded": excluded,
         "backend": emb_info["backend_used"],
+        "personalization": emb_info["history"],
         "summary": {"total": len(postings), "excluded": len(excluded),
                     "eligible": len(postings) - len(excluded), "shown": len(recs)},
         "notices": build_notices(user, len(postings), excluded, recs, top_n, rerank_info, emb_info, llm is not None),
