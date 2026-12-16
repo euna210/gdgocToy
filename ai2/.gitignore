@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .rerank_cache.json
 *.npz
+tuned_config.json
 venv/
 .venv/
 
