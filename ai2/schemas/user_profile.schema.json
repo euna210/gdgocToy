@@ -48,6 +48,34 @@
         "null"
       ],
       "description": "수상/활동 이력(선택). 쉼표·줄바꿈으로 나눠 우대 조건과 비교"
+    },
+    "interestKeywords": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "세부 관심 키워드(선택, 자유 입력). interests와 함께 추천에 쓴다"
+    },
+    "teamPreference": {
+      "enum": [
+        "팀",
+        "개인",
+        "무관",
+        null
+      ],
+      "description": "참가 형태 선호(선택)"
+    },
+    "modePreference": {
+      "enum": [
+        "온라인",
+        "오프라인",
+        "무관",
+        null
+      ],
+      "description": "진행 방식 선호(선택)"
     }
   },
   "additionalProperties": true

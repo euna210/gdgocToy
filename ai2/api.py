@@ -13,6 +13,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from jsonschema import Draft202012Validator
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 import recommender as rec
 
@@ -32,6 +33,7 @@ POSTING_FIELDS = {
     "targetGroup": "target_group",
     "imageUrl": "image_url",
     "createdAt": "created_at",
+    "teamType": "team_type",
 }
 SPEC_FIELDS = {v: k for k, v in POSTING_FIELDS.items()}
 LIST_FIELDS = ("tags", "eligibility_text", "allowed_majors", "preferred", "required_documents")
@@ -56,7 +58,13 @@ def _pick_default_backend():
         return "tfidf", f"st 사용 불가, tfidf로 대체: {type(e).__name__}: {e}"
 
 
+def _pick_default_llm():
+    value = os.environ.get("RECOMMENDER_LLM", "gemini").strip().lower()
+    return value if value in ("none", "gemini") else "gemini"
+
+
 DEFAULT_BACKEND, BACKEND_WARNING = _pick_default_backend()
+DEFAULT_LLM = _pick_default_llm()
 PROFILE_VALIDATOR = Draft202012Validator(_load_json(os.path.join(rec.SCHEMA_DIR, "user_profile.schema.json")))
 POSTING_VALIDATOR = Draft202012Validator(_load_json(os.path.join(rec.SCHEMA_DIR, "job_posting.schema.json")))
 DUMMY_POSTINGS = _load_json(os.path.join(rec.DATA_DIR, "dummy_postings.json")) or []
@@ -73,11 +81,27 @@ def _camel(d):
     return {re.sub(r"_([a-z])", lambda m: m.group(1).upper(), k): v for k, v in d.items()}
 
 
+def _strings(value):
+    return [v for v in value if isinstance(v, str) and v.strip()] if isinstance(value, list) else []
+
+
+def _dedupe(items):
+    out, seen = [], set()
+    for x in items:
+        key = x.strip().lower()
+        if key not in seen:
+            out.append(x)
+            seen.add(key)
+    return out
+
+
 def to_internal_posting(post):
     out = {POSTING_FIELDS.get(k, k): v for k, v in post.items()}
     for k in LIST_FIELDS:
         if out.get(k) is None:
             out[k] = []
+    if not out.get("participation") and out.get("team_type") in ("팀", "개인", "둘다"):
+        out["participation"] = out["team_type"]
     if out.get("participation") == "둘다":
         out["participation"] = "무관"
     return out
@@ -92,19 +116,27 @@ def to_spec_posting(post):
     return out
 
 
-def to_internal_user(profile):
+def to_internal_user(profile, spec_postings=()):
     activities = profile.get("activities") or ""
     items = [a.strip() for a in re.split(r"[,\n;·]", activities) if a.strip()]
-    return {
+    user = {
         "user_id": str(profile.get("id", "me")),
         "grade": profile["grade"],
         "major": profile["major"],
-        "interests": [i for i in profile["interests"] if isinstance(i, str) and i.strip()],
+        "interests": _dedupe(_strings(profile.get("interestKeywords")) + _strings(profile.get("interests"))),
         "preferred_types": profile.get("preferredTypes") or ALL_TYPES,
-        "skills": [],
-        "awards": [],
+        "skills": _strings(profile.get("skills")),
+        "awards": _strings(profile.get("awards")),
         "experiences": items,
     }
+    scrapped = [p["id"] for p in spec_postings if p.get("scrapped") and p.get("id") is not None]
+    if scrapped:
+        user["saved_post_ids"] = scrapped
+    if profile.get("teamPreference") in ("팀", "개인"):
+        user["team_preference"] = profile["teamPreference"]
+    if profile.get("modePreference") in ("온라인", "오프라인"):
+        user["mode_preference"] = profile["modePreference"]
+    return user
 
 
 def fit_info(user, post):
@@ -129,9 +161,12 @@ def to_spec_response(out, user, originals):
         spec_post, internal_post = originals[str(row["post_id"])]
         recommendations.append({
             "posting": spec_post,
-            "score": row["score"],
+            "score": round(min(1.0, max(0.0, row["score"])), 3),
             "fit": fit_info(user, internal_post),
             "reason": row["reason"],
+            "rank": row["rank"],
+            "aiFit": row.get("fit"),
+            "scoreDetail": _camel(row["score_detail"]),
         })
     return {
         "recommendations": recommendations,
@@ -140,6 +175,7 @@ def to_spec_response(out, user, originals):
         "summary": out["summary"],
         "rerank": _camel(out["rerank"]),
         "backend": out["backend"],
+        "personalization": {"scrapped": out["personalization"]["saved"]},
         "generatedAt": out["generated_at"],
     }
 
@@ -167,6 +203,13 @@ async def input_error(request: Request, exc: InputError):
 async def request_validation_error(request: Request, exc: RequestValidationError):
     return _bad_request([{"field": ".".join(str(x) for x in e.get("loc", [])), "message": str(e.get("msg"))}
                          for e in exc.errors()] or [{"field": "body", "message": "요청을 읽을 수 없습니다"}])
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_error(request: Request, exc: StarletteHTTPException):
+    messages = {404: "요청한 주소를 찾을 수 없습니다", 405: "지원하지 않는 요청 방식입니다"}
+    return JSONResponse(status_code=exc.status_code,
+                        content={"message": messages.get(exc.status_code, "요청을 처리할 수 없습니다")})
 
 
 @app.exception_handler(Exception)
@@ -263,7 +306,7 @@ def validate_request(body):
 
 @app.get("/health")
 def health():
-    out = {"status": "ok", "backend": DEFAULT_BACKEND, "dummyPostings": len(DUMMY_POSTINGS),
+    out = {"status": "ok", "backend": DEFAULT_BACKEND, "llmDefault": DEFAULT_LLM, "dummyPostings": len(DUMMY_POSTINGS),
            "llm": _camel(GEMINI.stats()), "cache": {"recommend": RERANK_CACHE.stats()}}
     if BACKEND_WARNING:
         out["warning"] = BACKEND_WARNING
@@ -279,23 +322,23 @@ def postings():
 def recommend(
     body: dict,
     backend: Optional[Literal["tfidf", "st"]] = Query(None),
-    llm: Literal["none", "gemini"] = Query("none"),
+    llm: Optional[Literal["none", "gemini"]] = Query(None),
 ):
     errors = validate_request(body)
     if errors:
         raise InputError(errors)
 
-    user = to_internal_user(body["profile"])
     if body.get("postings") is None:
         pairs = [(to_spec_posting(p), p) for p in DUMMY_POSTINGS]
     else:
         pairs = [(p, to_internal_posting(p)) for p in body["postings"]]
+    user = to_internal_user(body["profile"], [spec for spec, _ in pairs])
     originals = {str(rec.pid(internal)): (spec, internal) for spec, internal in pairs}
 
     out = rec.recommend(
         {"user": user, "postings": [internal for _, internal in pairs], "top_n": body.get("topN", 5)},
         backend=backend or DEFAULT_BACKEND,
-        llm=GEMINI if llm == "gemini" else None,
+        llm=GEMINI if (llm or DEFAULT_LLM) == "gemini" else None,
         cache=RERANK_CACHE,
     )
     return to_spec_response(out, user, originals)
