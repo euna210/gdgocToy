@@ -5,9 +5,9 @@
   "apply_start": "2027-01-04",
   "deadline": "2027-01-22",
   "deadline_type": "날짜",
-  "deadline_note": "22일 23시 59분까지",
+  "deadline_note": "신청접수 마감",
   "tags": [],
-  "summary": "서울 소재 대학 재학생을 대상으로 유망기업에서의 인턴형 실습 기회를 제공합니다.",
+  "summary": null,
   "eligibility_text": [
     "서울영커리언스 참여 대학(41학교) 재학 청년(만19~39세)"
   ],
@@ -15,13 +15,13 @@
   "allowed_majors": [],
   "preferred": [],
   "required_documents": [],
-  "benefits": "표준현장실습학기제와 연계하여 학점인정(최대 18학점)",
+  "benefits": null,
   "activity_period": null,
   "extra": null,
   "mode": null,
   "participation": null,
   "max_grade": null,
-  "target_group": "재학생",
+  "target_group": "대학 재학생 및 청년 중 지원자격 충족자",
   "link": null,
   "source_format": "text"
 }

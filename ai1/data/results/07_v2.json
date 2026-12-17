@@ -1,15 +1,13 @@
 {
   "type": "장학금",
-  "title": "문우림 제6기 지원자 모집",
+  "title": "문우림 제6기 장학생 모집",
   "organizer": null,
   "apply_start": "2026-11-09",
   "deadline": "2026-12-11",
   "deadline_type": "날짜",
-  "deadline_note": "23시 59분까지, 온라인 지원서 제출",
-  "tags": [
-    "인문/사회"
-  ],
-  "summary": "동아시아 역사와 고전에 관심 있는 대학생을 선발하여 장학금과 교육을 지원합니다.",
+  "deadline_note": "23시 59분까지 온라인 접수",
+  "tags": [],
+  "summary": null,
   "eligibility_text": [
     "대한민국 국적 보유자 ※복수국적자 지원 가능",
     "학부 2, 3학년이며 2개 학기 이상 이수자 (학년 수료 기준은 재학 중인 학교 기준을 따름)",
@@ -32,12 +30,12 @@
   "extra": {
     "amount": "연간 800만원",
     "selection_count": 10,
-    "gpa_requirement": "평균 학점 3.5 이상 (4.5 만점 기준)"
+    "gpa_requirement": "평균 학점 3.5 이상인 자(4.5 만점 기준)"
   },
   "mode": "오프라인",
   "participation": "개인",
   "max_grade": null,
-  "target_group": "학부 2, 3학년",
+  "target_group": "대학(원)생",
   "link": null,
   "source_format": "text"
 }

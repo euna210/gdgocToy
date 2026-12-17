@@ -1,6 +1,6 @@
 {
   "type": "대외활동",
-  "title": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
+  "title": "같이에듀 7기 대학생 멘토 모집",
   "organizer": null,
   "apply_start": "2026-12-03",
   "deadline": "2026-12-28",
@@ -9,9 +9,9 @@
   "tags": [
     "인문/사회"
   ],
-  "summary": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토를 모집합니다.",
+  "summary": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
   "eligibility_text": [
-    "전국 4년제 이상 대학 재학생, 휴학생 및 대학원생"
+    "전국 4년제 이상 대학 재학생, 휴학생 및 대학원생 000명"
   ],
   "min_grade": null,
   "allowed_majors": [],
@@ -23,7 +23,7 @@
   "mode": null,
   "participation": null,
   "max_grade": null,
-  "target_group": "대학(원)생, 재학생 및 휴학생",
+  "target_group": "대학(원)생 및 휴학생",
   "link": null,
   "source_format": "text"
 }

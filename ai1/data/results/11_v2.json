@@ -5,33 +5,29 @@
   "apply_start": "2026-11-16",
   "deadline": "2027-01-15",
   "deadline_type": "날짜",
-  "deadline_note": "온라인 접수",
+  "deadline_note": "공모전 홈페이지를 통한 온라인 접수",
   "tags": [
     "인문/사회",
-    "기타"
+    "경영/창업"
   ],
   "summary": "사회문제 해결을 위한 사랑의열매 신규 배분사업 아이디어 공모전",
   "eligibility_text": [
     "사회문제 해결을 위한 아이디어를 가진 개인, 팀 및 기관·단체",
-    "동일인이 복수의 아이디어를 제출하거나 개인·팀으로 각각 참여할 수 있으나 중복시상은 불가",
-    "공모 주제 또는 제출양식 등 응모요건을 충족하지 않은 경우 심사대상에서 제외 가능",
-    "타인의 제안 또는 자료를 표절·도용하거나 제3자의 권리를 침해한 경우 수상을 취소하고 상장 및 상금을 환수할 수 있음",
-    "타 공모전에서 이미 수상한 제안과 동일하거나 실질적으로 동일한 내용을 제출한 경우 수상을 취소하고 상장 및 상금을 환수할 수 있음"
+    "개인 : 개인 명의로 응모",
+    "팀 : 5인 이내로 구성하여 응모하며 대표 제안자 1인을 지정",
+    "기관·단체 : 법인·기관·단체 명의로 응모하며 담당자(대표 제안자) 1인을 지정"
   ],
   "min_grade": null,
   "allowed_majors": [],
   "preferred": [],
-  "required_documents": [
-    "사랑의열매 배분사업 아이디어 제안서",
-    "개인정보 수집 동의서"
-  ],
-  "benefits": "총 상금 6,000,000원 및 보건복지부 장관상 등 시상",
+  "required_documents": [],
+  "benefits": null,
   "activity_period": null,
   "extra": null,
   "mode": null,
-  "participation": "둘다",
+  "participation": null,
   "max_grade": null,
-  "target_group": "개인, 팀 및 기관·단체 등 누구나 참여 가능하나 제한이 있어 일반적인 대상을 의미함",
+  "target_group": null,
   "link": null,
   "source_format": "text"
 }
