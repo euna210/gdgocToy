@@ -55,7 +55,7 @@ def analyze(req: AnalyzeRequest):
 
     link = req.url if req.url and req.url.startswith(("http://", "https://")) else None
 
-    text = req.text
+    text = None if link else req.text
     source_format = "text"
     if not text:
         if not link:
