@@ -5,21 +5,25 @@
   "apply_start": "2026-11-16",
   "deadline": "2026-12-14",
   "deadline_type": "날짜",
-  "deadline_note": "18시까지, 온라인 접수",
-  "tags": [],
-  "summary": null,
+  "deadline_note": "18:00까지, 온라인 접수",
+  "tags": [
+    "IT/개발"
+  ],
+  "summary": "AI 기술과 국가시범도시의 미래를 열어갈 아이디어·기술 공모전.",
   "eligibility_text": [],
   "min_grade": null,
   "allowed_majors": [],
   "preferred": [],
-  "required_documents": [],
+  "required_documents": [
+    "지원서"
+  ],
   "benefits": "총상금 1,000만원",
   "activity_period": null,
   "extra": {
     "prize_detail": "대상 100만원, 최우수상 60만원, 우수상 30만원, 장려상 10만원",
-    "theme": "AI 기술 중심의 국가시범도시 미래상 발굴 및 도시문제 해결 아이디어"
+    "theme": "세종·부산 국가시범도시에 적용 가능한 미래도시 서비스 모델 및 도시문제 해결 아이디어"
   },
-  "mode": null,
+  "mode": "온라인",
   "participation": null,
   "max_grade": null,
   "target_group": "국민과 기업",

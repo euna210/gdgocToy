@@ -9,21 +9,23 @@
   "tags": [
     "인문/사회"
   ],
-  "summary": "수원시청소년청년재단에서 활동할 홍보 기자단 2기를 모집합니다.",
+  "summary": "수원시청소년청년재단 홍보 기자단 2기 모집",
   "eligibility_text": [
     "19세 ~ 34세 청년 15명"
   ],
   "min_grade": null,
   "allowed_majors": [],
   "preferred": [],
-  "required_documents": [],
+  "required_documents": [
+    "지원신청서"
+  ],
   "benefits": null,
-  "activity_period": null,
+  "activity_period": "2027. 3. ~ 2027. 12.",
   "extra": null,
-  "mode": null,
-  "participation": null,
+  "mode": "오프라인",
+  "participation": "개인",
   "max_grade": null,
-  "target_group": "청년",
+  "target_group": "19세 ~ 34세 청년",
   "link": null,
   "source_format": "text"
 }

@@ -17,13 +17,13 @@
   "required_documents": [
     "지원서"
   ],
-  "benefits": "3억원의 주인공이 되세요.",
+  "benefits": "3억원",
   "activity_period": null,
   "extra": null,
   "mode": null,
   "participation": null,
   "max_grade": null,
-  "target_group": "창업천재",
+  "target_group": null,
   "link": null,
   "source_format": "text"
 }
