@@ -1,0 +1,1383 @@
+[
+  {
+    "type": "공모전",
+    "title": "교내 데이터 분석 아이디어 공모전",
+    "deadline_type": "날짜",
+    "organizer": "OO대학교 산학협력단",
+    "deadline": "2027-01-04",
+    "link": "https://example.com/d001",
+    "tags": [
+      "데이터 분석",
+      "공공데이터"
+    ],
+    "eligibility_text": [
+      "OO대학교 재학생"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "Python 활용 가능자"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "공공데이터를 활용해 분석 아이디어를 겨루는 교내 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d001",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "자연어처리 챗봇 개발 경진대회",
+    "deadline_type": "날짜",
+    "organizer": "정보통신진흥센터",
+    "deadline": "2027-01-19",
+    "link": "https://example.com/d003",
+    "tags": [
+      "자연어처리",
+      "챗봇",
+      "머신러닝"
+    ],
+    "eligibility_text": [
+      "지원 가능 전공: 컴퓨터공학, 소프트웨어학, AI"
+    ],
+    "min_grade": null,
+    "allowed_majors": [
+      "컴퓨터공학",
+      "소프트웨어학",
+      "AI"
+    ],
+    "preferred": [
+      "Python",
+      "LLM 활용 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "언어 모델을 활용한 챗봇 서비스를 개발하는 대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d003",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "UI/UX 디자인 챌린지",
+    "deadline_type": "날짜",
+    "organizer": "한국디자인진흥원",
+    "deadline": "2027-01-14",
+    "link": "https://example.com/d004",
+    "tags": [
+      "UI/UX",
+      "디자인",
+      "프로토타입"
+    ],
+    "eligibility_text": [
+      "지원 가능 전공: 시각디자인, 산업디자인, 컴퓨터공학"
+    ],
+    "min_grade": null,
+    "allowed_majors": [
+      "시각디자인",
+      "산업디자인",
+      "컴퓨터공학"
+    ],
+    "preferred": [
+      "Figma 사용 가능자"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "모바일 앱 화면을 설계하고 프로토타입을 제출하는 대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d004",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "대학생 브랜딩 포스터 공모전",
+    "deadline_type": "날짜",
+    "organizer": "문화체육관광부",
+    "deadline": "2027-01-07",
+    "link": "https://example.com/d005",
+    "tags": [
+      "브랜딩",
+      "디자인",
+      "포스터"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "포트폴리오 제출"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "지역 브랜드 포스터를 제작하는 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d005",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "스타트업 창업 아이디어 공모전",
+    "deadline_type": "날짜",
+    "organizer": "창업진흥원",
+    "deadline": "2027-01-29",
+    "link": "https://example.com/d006",
+    "tags": [
+      "창업",
+      "사업 계획",
+      "기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "팀 참가 가능자",
+      "사업계획서 작성 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "사업계획서를 심사해 창업 자금을 지원하는 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d006",
+    "max_grade": null,
+    "participation": "팀",
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "클라우드 서비스 개발 대회",
+    "deadline_type": "날짜",
+    "organizer": "클라우드산업협회",
+    "deadline": "2027-02-09",
+    "link": "https://example.com/d007",
+    "tags": [
+      "클라우드",
+      "백엔드",
+      "서버"
+    ],
+    "eligibility_text": [
+      "2학년 이상",
+      "지원 가능 전공: 컴퓨터공학, 소프트웨어학, AI"
+    ],
+    "min_grade": 2,
+    "allowed_majors": [
+      "컴퓨터공학",
+      "소프트웨어학",
+      "AI"
+    ],
+    "preferred": [
+      "AWS 사용 경험",
+      "Python",
+      "Java"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "클라우드 인프라 위에 서비스를 구축하는 개발 대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d007",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "정보보안 CTF 대회",
+    "deadline_type": "날짜",
+    "organizer": "한국인터넷진흥원",
+    "deadline": "2027-01-17",
+    "link": "https://example.com/d008",
+    "tags": [
+      "보안",
+      "해킹",
+      "CTF"
+    ],
+    "eligibility_text": [
+      "지원 가능 전공: 컴퓨터공학, 정보보호학"
+    ],
+    "min_grade": null,
+    "allowed_majors": [
+      "컴퓨터공학",
+      "정보보호학"
+    ],
+    "preferred": [
+      "리눅스 사용 가능자"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "해킹 문제를 푸는 보안 경진대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d008",
+    "max_grade": null,
+    "participation": "팀",
+    "mode": "온라인"
+  },
+  {
+    "type": "공모전",
+    "title": "대학생 마케팅 전략 공모전",
+    "deadline_type": "날짜",
+    "organizer": "한국마케팅협회",
+    "deadline": "2027-01-21",
+    "link": "https://example.com/d009",
+    "tags": [
+      "마케팅",
+      "기획",
+      "브랜딩"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "발표 경험",
+      "팀 프로젝트 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "기업 과제에 대한 마케팅 전략을 제안하는 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d009",
+    "max_grade": null,
+    "participation": "팀",
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "대시보드 제작 경진대회",
+    "deadline_type": "날짜",
+    "organizer": "데이터진흥원",
+    "deadline": "2027-02-04",
+    "link": "https://example.com/d010",
+    "tags": [
+      "데이터 시각화",
+      "데이터 분석",
+      "대시보드"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "SQL",
+      "Python",
+      "Tableau 사용 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "공개 데이터를 시각화한 대시보드를 만드는 대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d010",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "교내 앱 서비스 아이디어톤",
+    "deadline_type": "날짜",
+    "organizer": "OO대학교 SW중심대학사업단",
+    "deadline": "2027-01-09",
+    "link": "https://example.com/d011",
+    "tags": [
+      "앱 개발",
+      "프론트엔드",
+      "기획"
+    ],
+    "eligibility_text": [
+      "OO대학교 재학생",
+      "1~2학년 대상"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "React 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "학교 생활에 도움이 되는 앱 서비스를 기획하고 구현",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d011",
+    "max_grade": 2,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "ESG 홍보 영상 공모전",
+    "deadline_type": "날짜",
+    "organizer": "환경부",
+    "deadline": "2026-12-25",
+    "link": "https://example.com/d012",
+    "tags": [
+      "영상",
+      "ESG",
+      "기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "ESG 실천 사례를 담은 홍보 영상 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d012",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "금융 데이터 분석 경진대회",
+    "deadline_type": "날짜",
+    "organizer": "금융감독원",
+    "deadline": "2027-02-14",
+    "link": "https://example.com/d013",
+    "tags": [
+      "금융",
+      "데이터 분석",
+      "머신러닝"
+    ],
+    "eligibility_text": [
+      "3학년 이상",
+      "지원 가능 전공: AI, 경영학, 통계학, 컴퓨터공학"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [
+      "AI",
+      "경영학",
+      "통계학",
+      "컴퓨터공학"
+    ],
+    "preferred": [
+      "Python",
+      "SQL",
+      "통계 지식"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "금융 데이터로 이상 거래 탐지 모델을 만드는 대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d013",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "로봇 아이디어 공모전",
+    "deadline_type": "날짜",
+    "organizer": "한국로봇산업협회",
+    "deadline": "2026-12-15",
+    "link": "https://example.com/d014",
+    "tags": [
+      "로봇",
+      "임베디드",
+      "기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "C언어"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "생활 속 문제를 해결하는 로봇 아이디어 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d014",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "공공 AI 서비스 기획 공모전",
+    "deadline_type": "날짜",
+    "organizer": "행정안전부",
+    "deadline": "2027-01-27",
+    "link": "https://example.com/d015",
+    "tags": [
+      "공공데이터",
+      "AI",
+      "기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "기획서 작성 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "공공 서비스에 AI를 접목하는 기획안을 제출하는 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d015",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "전국 대학생 프로그래밍 경진대회",
+    "deadline_type": "날짜",
+    "organizer": "한국정보과학회",
+    "deadline": "2027-01-02",
+    "link": "https://example.com/d016",
+    "tags": [
+      "알고리즘",
+      "코딩테스트",
+      "백엔드"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "C++ 또는 Python"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "알고리즘 문제 풀이 실력을 겨루는 대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d016",
+    "max_grade": null,
+    "participation": "개인",
+    "mode": "온라인"
+  },
+  {
+    "type": "공모전",
+    "title": "사회문제 해결 디자인씽킹 공모전",
+    "deadline_type": "날짜",
+    "organizer": "사회혁신센터",
+    "deadline": "2027-01-16",
+    "link": "https://example.com/d017",
+    "tags": [
+      "기획",
+      "디자인",
+      "사회혁신"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "팀 참가 가능자"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "사회문제를 디자인씽킹으로 해결하는 팀 공모전",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d017",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  },
+  {
+    "type": "공모전",
+    "title": "교내 창업 동아리 피칭 대회",
+    "deadline_type": "날짜",
+    "organizer": "OO대학교 창업지원단",
+    "deadline": "2027-01-05",
+    "link": "https://example.com/d018",
+    "tags": [
+      "창업",
+      "피칭",
+      "기획"
+    ],
+    "eligibility_text": [
+      "OO대학교 재학생"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "발표 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "창업 아이템을 발표하고 심사받는 교내 피칭 대회",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d018",
+    "max_grade": null,
+    "participation": "팀",
+    "mode": null
+  },
+  {
+    "type": "인턴십",
+    "title": "머신러닝 엔지니어 인턴",
+    "deadline_type": "날짜",
+    "organizer": "OO테크",
+    "deadline": "2027-01-11",
+    "link": "https://example.com/d019",
+    "tags": [
+      "머신러닝",
+      "추천 시스템",
+      "데이터 분석"
+    ],
+    "eligibility_text": [
+      "2학년 이상",
+      "지원 가능 전공: AI, 컴퓨터공학"
+    ],
+    "min_grade": 2,
+    "allowed_majors": [
+      "AI",
+      "컴퓨터공학"
+    ],
+    "preferred": [
+      "Python",
+      "SQL 가능자"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "추천 모델 개발을 보조하는 4주 인턴십",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d019",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "데이터 분석가 인턴",
+    "deadline_type": "날짜",
+    "organizer": "한국핀테크",
+    "deadline": "2027-01-13",
+    "link": "https://example.com/d020",
+    "tags": [
+      "데이터 분석",
+      "SQL",
+      "금융"
+    ],
+    "eligibility_text": [
+      "3학년 이상"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [],
+    "preferred": [
+      "SQL",
+      "Excel",
+      "통계 지식"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "금융 데이터를 분석해 리포트를 작성하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d020",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "백엔드 개발 인턴",
+    "deadline_type": "날짜",
+    "organizer": "클라우드랩",
+    "deadline": "2027-01-08",
+    "link": "https://example.com/d021",
+    "tags": [
+      "백엔드",
+      "서버",
+      "클라우드"
+    ],
+    "eligibility_text": [
+      "3학년 이상",
+      "지원 가능 전공: 컴퓨터공학, 소프트웨어학, AI"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [
+      "컴퓨터공학",
+      "소프트웨어학",
+      "AI"
+    ],
+    "preferred": [
+      "Java",
+      "Python",
+      "AWS 사용 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "API 서버와 DB를 개발하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d021",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "프론트엔드 개발 인턴",
+    "deadline_type": "날짜",
+    "organizer": "웹스튜디오",
+    "deadline": "2027-01-18",
+    "link": "https://example.com/d022",
+    "tags": [
+      "프론트엔드",
+      "React",
+      "UI/UX"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "React",
+      "TypeScript"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "React 기반 웹 서비스를 개발하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d022",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "UX 디자인 인턴",
+    "deadline_type": "날짜",
+    "organizer": "디자인하우스",
+    "deadline": "2027-01-10",
+    "link": "https://example.com/d023",
+    "tags": [
+      "UI/UX",
+      "디자인",
+      "프로토타입"
+    ],
+    "eligibility_text": [
+      "지원 가능 전공: 시각디자인, 산업디자인"
+    ],
+    "min_grade": null,
+    "allowed_majors": [
+      "시각디자인",
+      "산업디자인"
+    ],
+    "preferred": [
+      "Figma 사용 가능자",
+      "포트폴리오 제출"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "서비스 화면을 설계하고 사용성을 개선하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d023",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "마케팅 콘텐츠 인턴",
+    "deadline_type": "날짜",
+    "organizer": "브랜드온",
+    "deadline": "2027-01-15",
+    "link": "https://example.com/d024",
+    "tags": [
+      "마케팅",
+      "콘텐츠",
+      "브랜딩"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "SNS 운영 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "SNS 콘텐츠를 기획하고 운영하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d024",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "서비스 기획 인턴",
+    "deadline_type": "날짜",
+    "organizer": "스타트업허브",
+    "deadline": "2027-01-20",
+    "link": "https://example.com/d025",
+    "tags": [
+      "기획",
+      "창업",
+      "서비스 기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "기획서 작성 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "신규 서비스 기획과 시장 조사를 돕는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d025",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "보안 관제 인턴",
+    "deadline_type": "날짜",
+    "organizer": "시큐어넷",
+    "deadline": "2027-02-07",
+    "link": "https://example.com/d026",
+    "tags": [
+      "보안",
+      "관제",
+      "네트워크"
+    ],
+    "eligibility_text": [
+      "3학년 이상",
+      "지원 가능 전공: 컴퓨터공학, 정보보호학"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [
+      "컴퓨터공학",
+      "정보보호학"
+    ],
+    "preferred": [
+      "리눅스 사용 가능자",
+      "네트워크 지식"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "보안 이벤트를 모니터링하는 관제 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d026",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "AI 연구 보조 인턴",
+    "deadline_type": "날짜",
+    "organizer": "OO대학교 AI연구소",
+    "deadline": "2026-12-30",
+    "link": "https://example.com/d027",
+    "tags": [
+      "딥러닝",
+      "머신러닝",
+      "연구"
+    ],
+    "eligibility_text": [
+      "2학년 이상",
+      "지원 가능 전공: AI",
+      "OO대학교 재학생"
+    ],
+    "min_grade": 2,
+    "allowed_majors": [
+      "AI"
+    ],
+    "preferred": [
+      "Python",
+      "PyTorch 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "딥러닝 연구실에서 실험을 보조하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d027",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "데이터 엔지니어 인턴",
+    "deadline_type": "날짜",
+    "organizer": "데이터웍스",
+    "deadline": "2027-02-11",
+    "link": "https://example.com/d028",
+    "tags": [
+      "데이터 엔지니어링",
+      "SQL",
+      "클라우드"
+    ],
+    "eligibility_text": [
+      "3학년 이상"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [],
+    "preferred": [
+      "SQL",
+      "Python",
+      "클라우드 사용 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "데이터 파이프라인을 구축하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d028",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "해외 IT 인턴십 프로그램",
+    "deadline_type": "미정",
+    "organizer": "한국산업인력공단",
+    "deadline": null,
+    "link": "https://example.com/d029",
+    "tags": [
+      "해외취업",
+      "개발",
+      "어학"
+    ],
+    "eligibility_text": [
+      "3학년 이상"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [],
+    "preferred": [
+      "영어 회화 가능자"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": "채용 일정 추후 공지",
+    "summary": "해외 IT 기업에서 근무하는 인턴십 프로그램",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d029",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "인턴십",
+    "title": "경영 지원 인턴",
+    "deadline_type": "날짜",
+    "organizer": "한빛상사",
+    "deadline": "2026-12-18",
+    "link": "https://example.com/d030",
+    "tags": [
+      "경영",
+      "기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "경영 지원 부서의 사무를 보조하는 인턴",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d030",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "오프라인"
+  },
+  {
+    "type": "장학금",
+    "title": "성적우수 장학금",
+    "deadline_type": "날짜",
+    "organizer": "OO대학교",
+    "deadline": "2027-01-03",
+    "link": "https://example.com/d031",
+    "tags": [
+      "학업",
+      "성적"
+    ],
+    "eligibility_text": [
+      "OO대학교 재학생"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "직전 학기 평점 3.5 이상"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "직전 학기 성적이 우수한 학생에게 지급하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d031",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "AI 인재 장학금",
+    "deadline_type": "날짜",
+    "organizer": "한국AI진흥협회",
+    "deadline": "2027-01-25",
+    "link": "https://example.com/d032",
+    "tags": [
+      "AI",
+      "머신러닝",
+      "학업"
+    ],
+    "eligibility_text": [
+      "2학년 이상",
+      "지원 가능 전공: AI, 컴퓨터공학"
+    ],
+    "min_grade": 2,
+    "allowed_majors": [
+      "AI",
+      "컴퓨터공학"
+    ],
+    "preferred": [
+      "수상 경험",
+      "프로젝트 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "AI 분야 프로젝트와 수상 경험이 있는 학생 지원",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d032",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "디자인 인재 장학금",
+    "deadline_type": "날짜",
+    "organizer": "한국디자인진흥원",
+    "deadline": "2027-01-22",
+    "link": "https://example.com/d033",
+    "tags": [
+      "디자인",
+      "UI/UX",
+      "브랜딩"
+    ],
+    "eligibility_text": [
+      "지원 가능 전공: 시각디자인, 산업디자인"
+    ],
+    "min_grade": null,
+    "allowed_majors": [
+      "시각디자인",
+      "산업디자인"
+    ],
+    "preferred": [
+      "포트폴리오 제출"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "디자인 전공 학생의 작품 활동을 지원하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d033",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "창업 꿈나무 장학금",
+    "deadline_type": "날짜",
+    "organizer": "창업진흥원",
+    "deadline": "2027-02-19",
+    "link": "https://example.com/d034",
+    "tags": [
+      "창업",
+      "기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "창업 동아리 활동 경험"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "창업 활동을 하는 학생에게 지급하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d034",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "글로벌 어학 장학금",
+    "deadline_type": "상시",
+    "organizer": "한국장학재단",
+    "deadline": null,
+    "link": "https://example.com/d035",
+    "tags": [
+      "어학",
+      "해외취업"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "공인 영어 성적 보유자"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": "예산 소진 시까지",
+    "summary": "어학연수와 공인 성적 취득을 지원하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d035",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "봉사활동 우수 장학금",
+    "deadline_type": "날짜",
+    "organizer": "사회복지공동모금회",
+    "deadline": "2027-01-12",
+    "link": "https://example.com/d036",
+    "tags": [
+      "봉사",
+      "학업"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "봉사활동 100시간 이상"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "봉사활동 실적이 우수한 학생에게 지급하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d036",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "정보보호 인재 장학금",
+    "deadline_type": "날짜",
+    "organizer": "한국인터넷진흥원",
+    "deadline": "2027-02-08",
+    "link": "https://example.com/d037",
+    "tags": [
+      "보안",
+      "정보보호",
+      "학업"
+    ],
+    "eligibility_text": [
+      "2학년 이상",
+      "지원 가능 전공: 컴퓨터공학, 정보보호학"
+    ],
+    "min_grade": 2,
+    "allowed_majors": [
+      "컴퓨터공학",
+      "정보보호학"
+    ],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "정보보호 분야를 전공하는 학생을 지원하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d037",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "경영학 우수 학생 장학금",
+    "deadline_type": "날짜",
+    "organizer": "한국경영학회",
+    "deadline": "2027-01-26",
+    "link": "https://example.com/d038",
+    "tags": [
+      "경영",
+      "마케팅",
+      "학업"
+    ],
+    "eligibility_text": [
+      "지원 가능 전공: 경영학"
+    ],
+    "min_grade": null,
+    "allowed_majors": [
+      "경영학"
+    ],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "경영학 전공 우수 학생에게 지급하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d038",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "교내 해외연수 장학금",
+    "deadline_type": "날짜",
+    "organizer": "OO대학교 국제처",
+    "deadline": "2026-12-10",
+    "link": "https://example.com/d039",
+    "tags": [
+      "해외취업",
+      "어학",
+      "연수"
+    ],
+    "eligibility_text": [
+      "OO대학교 재학생"
+    ],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "해외 연수 비용을 지원하는 교내 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d039",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "장학금",
+    "title": "데이터 사이언스 장학금",
+    "deadline_type": "날짜",
+    "organizer": "데이터진흥원",
+    "deadline": "2027-02-17",
+    "link": "https://example.com/d040",
+    "tags": [
+      "데이터 분석",
+      "머신러닝",
+      "학업"
+    ],
+    "eligibility_text": [
+      "3학년 이상",
+      "지원 가능 전공: AI, 통계학, 경영학"
+    ],
+    "min_grade": 3,
+    "allowed_majors": [
+      "AI",
+      "통계학",
+      "경영학"
+    ],
+    "preferred": [
+      "Python",
+      "통계 지식"
+    ],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "데이터 분석 역량이 있는 학생을 지원하는 장학금",
+    "activity_period": null,
+    "source_format": "url",
+    "extra": {},
+    "id": "d040",
+    "max_grade": null,
+    "participation": "무관",
+    "mode": "무관"
+  },
+  {
+    "type": "대외활동",
+    "title": "IT 기업 대학생 서포터즈",
+    "deadline_type": "날짜",
+    "organizer": "테크코리아",
+    "deadline": "2027-01-06",
+    "link": "https://example.com/d041",
+    "tags": [
+      "마케팅",
+      "콘텐츠",
+      "기획"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [
+      "SNS 운영 경험"
+    ],
+    "required_documents": [],
+    "benefits": "활동비 월 20만원",
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "신제품 콘텐츠를 제작하는 6개월 서포터즈 활동",
+    "activity_period": "2027-01 ~ 2027-06",
+    "source_format": "url",
+    "extra": {},
+    "id": "d041",
+    "max_grade": null,
+    "participation": "개인",
+    "mode": "혼합"
+  },
+  {
+    "type": "대외활동",
+    "title": "교육 봉사 멘토링 활동",
+    "deadline_type": "상시",
+    "organizer": "OO대학교 사회봉사단",
+    "deadline": null,
+    "link": "https://example.com/d042",
+    "tags": [
+      "봉사",
+      "교육"
+    ],
+    "eligibility_text": [],
+    "min_grade": null,
+    "allowed_majors": [],
+    "preferred": [],
+    "required_documents": [],
+    "benefits": null,
+    "apply_start": null,
+    "deadline_note": null,
+    "summary": "지역 청소년에게 학습 멘토링을 제공하는 봉사 활동",
+    "activity_period": "2027-03 ~ 2027-06",
+    "source_format": "url",
+    "extra": {},
+    "id": "d042",
+    "max_grade": null,
+    "participation": null,
+    "mode": null
+  }
+]

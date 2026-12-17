@@ -1,0 +1,1 @@
+11	추출 실패: 1 validation error for PostingOut target_group   String should have at most 50 characters [type=string_too_long, input_value='개인, 팀 및 기관·... 팀 

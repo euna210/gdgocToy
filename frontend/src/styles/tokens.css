@@ -1,0 +1,64 @@
+/* Figma "GDGoc_Toy Project_9팀" Variables 기준. 디자인이 바뀌면 이 파일만 수정 */
+:root {
+  /* Primary */
+  --color-primary-main: #006eff;
+  --color-primary-light: #2b8afe;
+  --color-primary-soft: #92c1ff;
+  --gradient-primary: linear-gradient(154deg, #006eff 0%, #4aa2ff 100%);
+  --gradient-button: linear-gradient(90deg, #006eff 0%, #2e8cff 100%);
+  --gradient-onboarding: linear-gradient(180deg, #0c75ff 27%, #cbe1ff 62%, #ebf4ff 100%);
+
+  /* Navy / Slate (텍스트) */
+  --color-navy-900: #0b1f44;
+  --color-navy-800: #10306e;
+  --color-slate-700: #44566f;
+  --color-slate-500: #8393ad;
+  --color-slate-300: #a9b9d3;
+
+  /* Blue 배경·선 */
+  --color-blue-bg-50: #f1f7fe;
+  --color-blue-bg-100: #eaf3ff;
+  --color-blue-bg-200: #cfe6ff;
+  --color-blue-line-100: #dce9fa;
+  --color-blue-line-200: #c6dbf6;
+
+  /* Gray */
+  --color-gray-900: #2e2b2c;
+  --color-gray-800: #5b5658;
+  --color-gray-600: #7b7578;
+  --color-gray-400: #a89ea1;
+  --color-gray-200: #d9d2d4;
+  --color-gray-50: #fafafa;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* 상태 */
+  --color-red-500: #e5484d;
+  --color-yellow-100: #fff7d2;
+  --color-yellow-700: #aa8b00;
+
+  /* Typography (Pretendard) */
+  --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-17: 17px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+
+  /* Radius / Shadow */
+  --radius-card: 16px;
+  --radius-panel: 32px;
+  --radius-pill: 999px;
+  --shadow-header: 0 4px 16.4px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 4px 20px rgba(12, 117, 255, 0.08);
+  --shadow-onboarding-card: 0 4px 28px rgba(12, 117, 255, 0.3);
+
+  /* Layout */
+  --header-height: 134px;
+  --content-max: 1224px;
+}

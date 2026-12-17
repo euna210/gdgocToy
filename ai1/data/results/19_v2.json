@@ -1,0 +1,32 @@
+{
+  "type": "인턴십",
+  "title": "DeepAI팀 인턴십 프로그램",
+  "organizer": null,
+  "apply_start": null,
+  "deadline": null,
+  "deadline_type": "미정",
+  "deadline_note": null,
+  "tags": [],
+  "summary": null,
+  "eligibility_text": [
+    "비전 기반 AI 모델 연구/개발 경험이 있으신 분",
+    "3d Reconstruction 연구/개발 경험이 있으신 분",
+    "대학(원) 재학 중일 경우 수업 수강에 상관없이 주 5일 근무 가능하신 분"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": "6개월",
+  "extra": {
+    "work_schedule": "주 5일 근무 (월/금요일 재택근무 가능)",
+    "selection_count": 0
+  },
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": "대학(원)생",
+  "link": null,
+  "source_format": "text"
+}

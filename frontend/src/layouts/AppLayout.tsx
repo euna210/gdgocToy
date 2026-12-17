@@ -1,0 +1,97 @@
+import { useState, type FormEvent } from 'react';
+import { Link, NavLink, Navigate, Outlet, useNavigate, useSearchParams } from 'react-router-dom';
+import { Button, SearchIcon } from '../components/common';
+import { useProfileStore } from '../store/profileStore';
+import { cx } from '../utils/cx';
+import styles from './layout.module.css';
+
+// 디자인 헤더 순서: 공고 찾기 · 공고 분석 · 맞춤 추천 · 캘린더 · 내 정보
+const NAV_ITEMS = [
+  { to: '/', label: '공고 찾기', end: true },
+  { to: '/analysis', label: '공고 분석' },
+  { to: '/recommend', label: '맞춤 추천' },
+  { to: '/calendar', label: '캘린더' },
+  { to: '/me', label: '내 정보' },
+];
+
+export function Brand() {
+  return (
+    <Link to="/" className={styles.brand}>
+      <span className={styles.logo} aria-hidden />
+      서비스명
+    </Link>
+  );
+}
+
+function Header() {
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const [keyword, setKeyword] = useState(params.get('q') ?? '');
+
+  // 검색하면 공고 찾기 화면으로 이동 (?q=키워드)
+  const onSearch = (e: FormEvent) => {
+    e.preventDefault();
+    const q = keyword.trim();
+    navigate(q ? `/?q=${encodeURIComponent(q)}` : '/');
+  };
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.headerInner}>
+        <Brand />
+        <nav className={styles.nav}>
+          {NAV_ITEMS.map(({ to, label, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) => cx(styles.navLink, isActive && styles.active)}
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <form className={styles.search} onSubmit={onSearch} role="search">
+          <input
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            placeholder="공모전 · 인턴십 · 장학금을 검색해 보세요"
+            aria-label="공고 검색"
+          />
+          <button type="submit" className={styles.searchBtn} aria-label="검색">
+            <SearchIcon />
+          </button>
+        </form>
+        <Button variant="light" className={styles.profileBtn} onClick={() => navigate('/onboarding')}>
+          내 정보 수정
+        </Button>
+      </div>
+    </header>
+  );
+}
+
+/** 첫 화면용 파란 헤더 (로고만) */
+export function BlueHeader() {
+  return (
+    <header className={cx(styles.header, styles.headerBlue)}>
+      <div className={styles.headerInner}>
+        <Brand />
+      </div>
+    </header>
+  );
+}
+
+/** 공통 레이아웃. 프로필이 없으면 첫 화면(정보 입력)으로 보냄 */
+export function AppLayout() {
+  const profile = useProfileStore((s) => s.profile);
+  if (!profile) return <Navigate to="/onboarding" replace />;
+
+  return (
+    <>
+      <Header />
+      <main className={styles.main}>
+        <Outlet />
+      </main>
+    </>
+  );
+}

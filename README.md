@@ -146,3 +146,5 @@
 - 스크랩 취소 시 자동 등록된 일정의 삭제 여부
 - 공고 목록 더보기 구현 방식
 - AI1의 participation, max_grade 반영 및 허용 값 확인
+
+| interestKeywords | string[] | 세부 관심 키워드 (선택, 자유 입력, 예: ["백엔드 개발", "마케팅"]) |

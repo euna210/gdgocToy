@@ -10,18 +10,26 @@
     "마케팅",
     "예술/콘텐츠"
   ],
-  "summary": "국내 대학생들을 대상으로 창의적인 PR 아이디어를 발굴하는 공모전입니다.",
-  "eligibility_text": [],
+  "summary": "국내 대학생들을 위한 제24회 KPR PR 아이디어 공모전",
+  "eligibility_text": [
+    "국내 대학생 및 대학원생 (휴학생 포함)"
+  ],
   "min_grade": null,
   "allowed_majors": [],
   "preferred": [],
-  "required_documents": [],
-  "benefits": null,
+  "required_documents": [
+    "PR기획서"
+  ],
+  "benefits": "대상 500만원 및 상장/상패, 최우수상 200만원 및 상장/상패, 우수상 100만원 및 상장/상패, 장려상 50만원 및 상장/상패 등",
   "activity_period": null,
-  "extra": null,
+  "extra": {
+    "prize_detail": "대상(1팀): 상장/상패 상금 500만원, 최우수상(2팀): 상장/상패 상금 200만원, 우수상(2팀): 상장/상패 상금 100만원, 장려상(5팀): 상장/상패 상금 50만원, 특별상(2팀): 미정, 입선: 미정",
+    "theme": "PR 및 콘텐츠 분야 아이디어"
+  },
   "mode": null,
   "participation": null,
   "max_grade": null,
+  "target_group": "대학(원)생",
   "link": null,
   "source_format": "text"
 }

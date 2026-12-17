@@ -9,20 +9,38 @@
   "tags": [
     "IT/개발"
   ],
-  "summary": "핀다 오픈업에서 B2B CRM 개발 및 DB 설계를 담당할 Product Engineer 인턴을 모집합니다.",
+  "summary": "핀다 오픈업 팀에서 B2B CRM 및 데이터 구조 설계를 담당할 Product Engineer 인턴을 모집합니다.",
   "eligibility_text": [
-    "채용 과정에서 허위사실이나 부정행위가 발견될 경우, 입사 이후에도 채용이 취소될 수 있습니다."
+    "MySQL, PostgreSQL 등 관계형 데이터베이스로 테이블을 설계해 보고, 그 이유를 설명할 수 있는 분",
+    "Python을 활용한 프로그래밍 경험이 있는 분",
+    "NoSQL을 다뤄본 경험이 있는 분",
+    "웹 서비스가 동작하는 구조와 백엔드 개발에 관심이 있는 분",
+    "새로운 기술을 배우고 직접 구현해 보는 것을 즐기는 분",
+    "AI를 활용하여 개발 생산성을 높이면서 결과물에 대한 검증 방법을 고민해 본 분",
+    "개발자가 아닌 동료(기획자, 영업 담당자)에게 질문하고, 요구 사항을 해결해본 분"
   ],
   "min_grade": null,
   "allowed_majors": [],
-  "preferred": [],
+  "preferred": [
+    "Python으로 데이터 처리, 자동화 스크립트 또는 웹 서버를 만들어 본 경험",
+    "React를 활용한 프론트엔드 개발 경험 (관리도구, 어드민 등)",
+    "기존 데이터를 정리하거나 다른 시스템으로 옮겨 본 경험",
+    "AWS 등 클라우드 환경을 사용해 본 경험",
+    "개인정보 암호화 및 접근 기록 경험",
+    "Git을 활용한 협업 및 프로젝트 경험",
+    "Claude, Codex 등 AI 코딩 도구를 활용해 개발해 본 경험",
+    "국가유공자 및 장애인 등 취업보호대상자 우대"
+  ],
   "required_documents": [],
   "benefits": null,
-  "activity_period": null,
-  "extra": null,
+  "activity_period": "3~6개월",
+  "extra": {
+    "work_location": "대한민국 서울특별시 강남구 테헤란로 518, 4층 핀다"
+  },
   "mode": null,
   "participation": null,
   "max_grade": null,
+  "target_group": null,
   "link": null,
   "source_format": "text"
 }

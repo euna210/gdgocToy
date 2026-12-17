@@ -1,6 +1,7 @@
 from typing import Literal, Optional
 from pydantic import BaseModel
 from typing import Any
+from pydantic import BaseModel, Field
 
 Tag = Literal["IT/개발", "디자인", "마케팅", "경영/창업", "공학", "인문/사회", "예술/콘텐츠", "기타"]
 
@@ -33,9 +34,9 @@ class PostingOut(BaseModel):
     activity_period: Optional[str] = None 
     extra: Optional[Extra] = None
     mode: Optional[Literal["온라인", "오프라인", "혼합"]] = None
-    participation: Optional[Literal["개인", "팀", "무관"]] = None
+    participation: Optional[Literal["개인", "팀", "둘다"]] = None
     max_grade: Optional[int] = None
-    target_group: Optional[str] = None
+    target_group: Optional[str] = Field(None, max_length=50)
 
 class AnalyzeRequest(BaseModel):
     url: Optional[str] = None

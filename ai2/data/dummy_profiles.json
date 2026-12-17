@@ -1,0 +1,106 @@
+[
+  {
+    "user_id": "u001",
+    "grade": 2,
+    "major": "AI",
+    "interests": [
+      "데이터 분석",
+      "머신러닝"
+    ],
+    "preferred_types": [
+      "공모전",
+      "인턴십"
+    ],
+    "available_hours_per_week": 10,
+    "skills": [
+      "Python",
+      "SQL"
+    ],
+    "awards": [],
+    "experiences": [
+      "교내 해커톤 참가"
+    ],
+    "team_preference": "무관",
+    "mode_preference": "무관"
+  },
+  {
+    "user_id": "u002",
+    "grade": 3,
+    "major": "컴퓨터공학",
+    "interests": [
+      "백엔드",
+      "클라우드",
+      "보안"
+    ],
+    "preferred_types": [
+      "인턴십",
+      "공모전"
+    ],
+    "available_hours_per_week": 15,
+    "skills": [
+      "Java",
+      "Python",
+      "AWS"
+    ],
+    "awards": [
+      "교내 프로그래밍 대회 입상"
+    ],
+    "experiences": [
+      "팀 프로젝트 경험"
+    ],
+    "team_preference": "무관",
+    "mode_preference": "무관"
+  },
+  {
+    "user_id": "u003",
+    "grade": 1,
+    "major": "시각디자인",
+    "interests": [
+      "UI/UX",
+      "브랜딩",
+      "디자인"
+    ],
+    "preferred_types": [
+      "공모전",
+      "장학금"
+    ],
+    "available_hours_per_week": 8,
+    "skills": [
+      "Figma"
+    ],
+    "awards": [
+      "교내 포스터 공모전 수상"
+    ],
+    "experiences": [],
+    "team_preference": "무관",
+    "mode_preference": "무관"
+  },
+  {
+    "user_id": "u004",
+    "grade": 4,
+    "major": "경영학",
+    "interests": [
+      "창업",
+      "마케팅",
+      "기획"
+    ],
+    "preferred_types": [
+      "공모전",
+      "인턴십",
+      "장학금",
+      "대외활동"
+    ],
+    "available_hours_per_week": 12,
+    "skills": [
+      "Excel"
+    ],
+    "awards": [],
+    "experiences": [
+      "창업 동아리 활동 경험",
+      "팀 프로젝트 경험",
+      "발표 경험"
+    ],
+    "team_preference": "팀",
+    "mode_preference": "무관"
+  }
+]

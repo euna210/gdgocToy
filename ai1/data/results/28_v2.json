@@ -1,0 +1,46 @@
+{
+  "type": "인턴십",
+  "title": "디지털 크리에이티브 인턴십",
+  "organizer": "SM엔터테인먼트",
+  "apply_start": null,
+  "deadline": "2026-12-16",
+  "deadline_type": "날짜",
+  "deadline_note": "23:59까지",
+  "tags": [
+    "디자인",
+    "예술/콘텐츠"
+  ],
+  "summary": "SM엔터테인먼트에서 디지털 크리에이티브 인턴을 모집합니다.",
+  "eligibility_text": [
+    "신입 또는 6개월 이상의 유관 업무 경력을 보유한 분",
+    "학사 이상의 학위를 소지한 분",
+    "대·내외 커뮤니케이션 및 협업이 원활한 분",
+    "영상 제작 프로세스에 대한 기본적인 이해를 갖춘 분",
+    "해외 촬영에 결격 사유가 없는 분",
+    "아티스트 프로젝트 및 다양한 영상 콘텐츠 제작에 높은 관심을 가진 분",
+    "Adobe Premiere Pro, Photoshop, Illustrator, After Effects 등 그래픽 툴 활용이 가능한 분",
+    "유튜브 OAP, 썸네일, CG 제작 및 인물 보정 등 전반적인 디자인 업무에 능숙한 분",
+    "직무 역량을 보여줄 수 있는 포트폴리오 제출이 가능한 분"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [
+    "유관 업무 경력이 있는 분",
+    "아티스트에 대한 이해도가 높고 리얼리티 콘텐츠 제작 경험이 있는 분",
+    "SNS 및 K-POP 트렌드 이해도가 높은 분"
+  ],
+  "required_documents": [
+    "포트폴리오"
+  ],
+  "benefits": null,
+  "activity_period": "3개월 (상호 협의 하에 연장 가능)",
+  "extra": {
+    "work_location": "SM엔터테인먼트 대한민국 서울특별시 성동구 왕십리로 83-21"
+  },
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": "신입 또는 경력자",
+  "link": null,
+  "source_format": "text"
+}

@@ -1,17 +1,21 @@
 {
   "type": "인턴십",
-  "title": "Software Engineer, Backend (인턴) - 서비스 코어 (지도)",
+  "title": "Software Engineer, Backend (인턴)",
   "organizer": "당근",
   "apply_start": null,
   "deadline": "2026-12-27",
   "deadline_type": "날짜",
-  "deadline_note": "오후 11시 59분 마감 예정, 상황에 따라 조기 마감 혹은 연장될 수 있음",
+  "deadline_note": "오후 11시 59분 마감 예정",
   "tags": [
     "IT/개발"
   ],
-  "summary": "당근 지도 Maps 서비스 코어 백엔드 인턴 채용 공고",
+  "summary": "당근 지도 Maps 서비스 코어 백엔드 인턴을 모집합니다.",
   "eligibility_text": [
-    "체험형 인턴 포지션으로 해당 기간 동안 풀타임 근무가 가능해야 해요"
+    "스스로 문제를 발견하고 정의하며, 동료와 맥락을 공유하고 실행까지 이끄는 분",
+    "문제의 원인을 깊이 탐구하고, 해결 결과를 확인하며 개선하는 과정을 즐기는 분",
+    "하나 이상의 프로그래밍 언어를 깊이 있게 사용하고 탐구해 보신 분",
+    "서로 다른 의견을 근거와 함께 나누고, 더 나은 판단을 위해 자신의 생각도 바꿀 수 있는 분",
+    "본 포지션은 3개월 근무 후 평가에 따라 3개월 연장 여부를 결정하는 체험형 인턴 포지션으로 해당 기간 동안 풀타임 근무가 가능해야 해요"
   ],
   "min_grade": null,
   "allowed_majors": [],
@@ -25,14 +29,15 @@
   ],
   "required_documents": [],
   "benefits": null,
-  "activity_period": "3개월 근무 후 평가에 따라 3개월 연장 여부 결정",
+  "activity_period": "3개월",
   "extra": {
     "work_location": "신논현역 오피스",
     "work_schedule": "주 5일 대면 근무, 풀타임"
   },
   "mode": "오프라인",
-  "participation": "개인",
+  "participation": null,
   "max_grade": null,
+  "target_group": "대학(원)생",
   "link": null,
   "source_format": "text"
 }

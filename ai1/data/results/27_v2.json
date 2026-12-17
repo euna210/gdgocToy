@@ -1,0 +1,38 @@
+{
+  "type": "장학금",
+  "title": "티앤씨재단 대학생 장학생 모집",
+  "organizer": "티앤씨재단",
+  "apply_start": "2026-11-16",
+  "deadline": "2026-12-31",
+  "deadline_type": "날짜",
+  "deadline_note": "16시까지. 온라인 지원",
+  "tags": [],
+  "summary": "사회적 가치를 창출하는 대학생 장학생 모집",
+  "eligibility_text": [
+    "대학교 1~3학년 재학생 및 휴학생 (2027년 기준)",
+    "사회적 가치를 창출하는 ‘공감인재’로 성장할 잠재력이 있는 대학생",
+    "최소 월 2~3회 적극적인 활동 참여가 가능한 대학생"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [
+    "사회문제 해결을 위한 프로젝트 경험이 있거나 관심이 있는 대학생"
+  ],
+  "required_documents": [
+    "포트폴리오",
+    "재학증명서",
+    "성적증명서",
+    "대외활동증빙서류"
+  ],
+  "benefits": "월 정기 장학금 30만원 지급, 참여도에 따른 인센티브 장학금 지급, 팀 프로젝트 활동비 전액 지원",
+  "activity_period": "2027년 3월 ~ 2029년 2월",
+  "extra": {
+    "amount": "월 정기 장학금 30만원"
+  },
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": "대학생",
+  "link": null,
+  "source_format": "text"
+}

@@ -1,0 +1,98 @@
+/* ---------- 헤더 (Figma 컴포넌트 "헤더") ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-white);
+  box-shadow: var(--shadow-header);
+}
+.headerInner {
+  max-width: 1440px;
+  height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 74px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: var(--fs-24);
+  font-weight: 700;
+  color: var(--color-navy-800);
+  white-space: nowrap;
+}
+.logo {
+  width: 33px;
+  height: 24px;
+  background: currentColor; /* 로고 이미지가 나오면 <img> 로 교체 */
+}
+.nav {
+  display: flex;
+}
+.navLink {
+  padding: 13px 19px;
+  font-size: var(--fs-18);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  white-space: nowrap;
+}
+.navLink:hover,
+.active {
+  color: var(--color-primary-main);
+}
+.search {
+  flex: 1;
+  max-width: 416px;
+  height: 49px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 0 20px 0 32px;
+  border-radius: 39px;
+  background: var(--color-blue-bg-100);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  font-size: var(--fs-15);
+  color: var(--color-navy-900);
+}
+.search input::placeholder {
+  color: var(--color-slate-500);
+}
+.search input:focus {
+  outline: none;
+}
+.searchBtn {
+  display: inline-flex;
+  border: none;
+  background: none;
+  color: var(--color-primary-main);
+}
+.profileBtn {
+  min-width: 150px;
+  height: 46px;
+  font-size: var(--fs-17);
+}
+
+/* 첫 화면(정보 입력) 헤더: 파란 배경 + 로고만 */
+.headerBlue {
+  background: var(--color-primary-main);
+}
+.headerBlue .headerInner {
+  height: 92px;
+}
+.headerBlue .brand {
+  color: var(--color-white);
+}
+
+.main {
+  position: relative;
+  min-height: calc(100vh - var(--header-height));
+  overflow-x: hidden;
+}

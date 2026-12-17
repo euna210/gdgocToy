@@ -1,0 +1,32 @@
+{
+  "type": "공모전",
+  "title": "2027 국가유산 재난안전 공모전",
+  "organizer": "국가유산청",
+  "apply_start": "2026-11-23",
+  "deadline": "2026-12-28",
+  "deadline_type": "날짜",
+  "deadline_note": "18:00 마감",
+  "tags": [
+    "예술/콘텐츠"
+  ],
+  "summary": "국가유산 재난안전을 주제로 한 동영상 및 포스터 공모전",
+  "eligibility_text": [
+    "대한민국 국민 누구나",
+    "개인 또는 팀(대표자 포함 3인 이내) 참여 가능",
+    "중복 접수는 가능하나 수상은 1인 1작품으로 제한",
+    "AI가 만든 작품 및 디자인 플랫폼(미리캔버스, 망고보드 등)의 무료 디자인 서식(템플릿)을 전적으로 활용해 만든 작품은 출품 불가"
+  ],
+  "min_grade": null,
+  "allowed_majors": [],
+  "preferred": [],
+  "required_documents": [],
+  "benefits": null,
+  "activity_period": null,
+  "extra": null,
+  "mode": null,
+  "participation": null,
+  "max_grade": null,
+  "target_group": null,
+  "link": null,
+  "source_format": "text"
+}
