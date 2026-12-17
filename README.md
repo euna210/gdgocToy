@@ -41,6 +41,7 @@
 | `grade` | number | 학년 `1`~`4` |
 | `major` | string | 전공 |
 | `interests` | string[] | 관심 분야 (1개 이상, 공고 tags와 동일한 분류) |
+| 'interestKeywords' | string[] | 세부 관심 키워드 (선택, 자유 입력, 예: ["백엔드 개발", "마케팅"]) |
 | `preferredTypes` | string[] | 희망 공고 유형 (선택) |
 | `activities` | string \| null | 수상/활동 이력 (선택) |
 
@@ -146,5 +147,3 @@
 - 스크랩 취소 시 자동 등록된 일정의 삭제 여부
 - 공고 목록 더보기 구현 방식
 - AI1의 participation, max_grade 반영 및 허용 값 확인
-
-| interestKeywords | string[] | 세부 관심 키워드 (선택, 자유 입력, 예: ["백엔드 개발", "마케팅"]) |
