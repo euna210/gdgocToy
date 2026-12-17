@@ -41,7 +41,7 @@
 | `grade` | number | 학년 `1`~`4` |
 | `major` | string | 전공 |
 | `interests` | string[] | 관심 분야 (1개 이상, 공고 tags와 동일한 분류) |
-| 'interestKeywords' | string[] | 세부 관심 키워드 (선택, 자유 입력, 예: ["백엔드 개발", "마케팅"]) |
+| `interestKeywords` | string[] | 세부 관심 키워드 (선택, 자유 입력, 예: ["백엔드 개발", "마케팅"]) |
 | `preferredTypes` | string[] | 희망 공고 유형 (선택) |
 | `activities` | string \| null | 수상/활동 이력 (선택) |
 
