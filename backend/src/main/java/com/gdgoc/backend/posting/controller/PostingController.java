@@ -17,9 +17,12 @@ public class PostingController {
 
     @GetMapping
     public List<PostingResponse> getAllPostings(
-            @RequestParam(value = "type", required = false) String type) {
+            @RequestParam(value = "keyword", required = false) String keyword,
+            @RequestParam(value = "type", required = false) String type,
+            @RequestParam(value = "tag", required = false) String tag,
+            @RequestParam(value = "sort", defaultValue = "deadline") String sort) {
 
-        return postingService.getAllPostings(type)
+        return postingService.getAllPostings(keyword, type, tag, sort)
                 .stream()
                 .map(PostingResponse::from)
                 .toList();
