@@ -16,9 +16,9 @@
 
 | 기능 | 메서드 | 경로 | 요청 | 응답 |
 | --- | --- | --- | --- | --- |
-| 프로필 등록 | `POST` | `/api/profiles` | `UserProfile` | `UserProfile` |
+| 프로필 등록 | `POST` | `/api/profiles` | `UserProfile` (id 제외) | `201` + `UserProfile` |
 | 내 프로필 조회 | `GET` | `/api/profiles/me` | - | `UserProfile` |
-| 프로필 수정 | `PUT` | `/api/profiles/me` | `UserProfile` | `UserProfile` |
+| 프로필 수정 | `PUT` | `/api/profiles/me` | `UserProfile` (id 제외) | `UserProfile` |
 | 공고 목록 | `GET` | `/api/postings` | `?keyword=&type=&tag=&sort=deadline` | `Posting[]` |
 | 공고 상세 | `GET` | `/api/postings/{id}` | - | `Posting` |
 | 맞춤 추천 | `GET` | `/api/recommendations` | `?type=` (선택) | `Recommendation[]` |
@@ -32,19 +32,36 @@
 | 일정 등록 | `POST` | `/api/schedules` | `{ "postingId": 1 }` | `Schedule` |
 | 일정 삭제 | `DELETE` | `/api/schedules/{id}` | - | `204 No Content` |
 
+### 사용자 식별
+
+- 별도 회원가입·로그인 없이 UUID 기반으로 사용자를 구분
+- 최초 프로필 등록(`POST /api/profiles`) 시 서버에서 UUID를 발급하고 응답의 `id`로 반환
+- 프론트엔드는 발급받은 `id`를 localStorage에 저장
+- 사용자별 API 요청 시 `X-User-Id` 헤더에 UUID 전달
+- 적용 대상: 내 프로필 조회·수정, 맞춤 추천, 스크랩, 일정 API
+- 사용자별 스크랩 여부가 필요한 공고 목록·상세 조회에도 해당 헤더 전달
+- 헤더 누락 또는 잘못된 UUID 형식은 `400`, 존재하지 않는 사용자 ID는 `404` 반환
+- 최초 프로필 등록 요청에는 해당 헤더가 필요하지 않음
+
 ### 데이터 형식
 
 #### UserProfile
 
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
-| `grade` | number | 학년 `1`~`4` |
-| `major` | string | 전공 |
-| `interests` | string[] | 관심 분야 (1개 이상, 공고 tags와 동일한 분류) |
-| `interestKeywords` | string[] | 세부 관심 키워드 (선택, 자유 입력, 예: ["백엔드 개발", "마케팅"]) |
+| `id` | string | 사용자 UUID (서버 발급, 응답에 포함) |
+| `grade` | number | 학년 `1`~`4` (필수) |
+| `major` | string | 전공 (필수) |
+| `interests` | string[] | 관심 분야 (1개 이상, 공고 tags와 동일한 분류, 필수) |
+| `interestKeywords` | string[] | 세부 관심 키워드 (선택, 자유 입력, 최대 5개, 예: ["백엔드", "마케팅"]) |
 | `preferredTypes` | string[] | 희망 공고 유형 (선택) |
 | `activities` | string \| null | 수상/활동 이력 (선택) |
+| `teamPreference` | string \| null | `팀` / `개인` / `무관` (선택) |
+| `modePreference` | string \| null | `온라인` / `오프라인` / `무관` (선택) |
 
+> 선택 항목은 요청 시 생략 가능하며, 미입력된 배열은 `[]`, 단일 값은 `null`로 반환
+> 프로필 수정(PUT)은 전체 프로필 정보를 전달하는 방식
+> teamPreference, modePreference는 현재 FE 입력 화면에서 사용하지 않아도 됨
 #### Posting
 
 | 필드 | 타입 | 설명 |
@@ -140,7 +157,6 @@
 
 ### 추가 협의 사항
 
-- 사용자 식별 및 인증 방식
 - 공고 상세의 지원 가능 여부 반환 형식
 - AI2 추천 결과 형식
 - 분석된 공고의 접근 범위
