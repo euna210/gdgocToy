@@ -34,9 +34,13 @@ public record PostingResponse(
         String activityPeriod,
         Map<String, Object> extra,
         LocalDateTime createdAt,
-        boolean scrapped
-) {
+        boolean scrapped) {
     public static PostingResponse from(Posting posting) {
+        return from(posting, false);
+    }
+
+    public static PostingResponse from(
+            Posting posting, boolean scrapped) {
         return new PostingResponse(
                 posting.getId(),
                 posting.getType(),
@@ -63,7 +67,6 @@ public record PostingResponse(
                 posting.getActivityPeriod(),
                 posting.getExtra(),
                 posting.getCreatedAt(),
-                false
-        );
+                scrapped);
     }
 }

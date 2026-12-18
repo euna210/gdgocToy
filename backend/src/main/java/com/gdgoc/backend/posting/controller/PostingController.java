@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/postings")
@@ -20,20 +21,19 @@ public class PostingController {
             @RequestParam(value = "keyword", required = false) String keyword,
             @RequestParam(value = "type", required = false) String type,
             @RequestParam(value = "tag", required = false) String tag,
-            @RequestParam(value = "sort", defaultValue = "deadline") String sort) {
+            @RequestParam(value = "sort", defaultValue = "deadline") String sort,
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId) {
 
-        return postingService.getAllPostings(keyword, type, tag, sort)
-                .stream()
-                .map(PostingResponse::from)
-                .toList();
+        return postingService.getAllPostingResponses(
+                keyword, type, tag, sort, userId);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<PostingResponse> getPosting(
-            @PathVariable("id") Long id) {
+            @PathVariable("id") Long id,
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId) {
 
-        return postingService.getPosting(id)
-                .map(PostingResponse::from)
+        return postingService.getPostingResponse(id, userId)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
