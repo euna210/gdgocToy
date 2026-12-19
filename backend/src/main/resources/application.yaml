@@ -19,3 +19,6 @@ server:
 ai:
   ai1:
     base-url: ${AI1_BASE_URL:http://localhost:8001}
+
+  ai2:
+    base-url: ${AI2_BASE_URL:http://localhost:8002}
