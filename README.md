@@ -1,5 +1,101 @@
 # gdgocToy
 
+## 로컬 실행 방법
+
+### 사전 설치 환경
+
+- Java 21
+- Python 3
+- Node.js / npm
+
+### 서버 구성
+
+| 서버    | 포트   | 기술 스택                   |
+| ----- | ---- | ----------------------- |
+| 프론트엔드 | 5173 | React, TypeScript, Vite |
+| 백엔드   | 8080 | Spring Boot, Gradle, H2 |
+| AI1   | 8001 | FastAPI, Gemini         |
+| AI2   | 8002 | FastAPI                 |
+
+### 백엔드
+
+```powershell
+cd backend
+.\gradlew.bat bootRun
+```
+
+H2 File DB를 사용하며, 최초 실행 시 샘플 공고 데이터가 자동으로 등록됩니다.
+
+### AI1                                                                                                                                                                                                           &#x20;
+
+```powershell
+cd ai1
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+`.env` 설정
+
+```dotenv
+AI_MOCK=true
+```
+
+```powershell
+uvicorn main:app --port 8001
+```
+
+실제 Gemini API 연동은 [AI1 README](./ai1/README.md)를 참고합니다.
+
+### AI2
+
+```powershell
+cd ai2
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+로컬 테스트 환경에서는 TF-IDF 기반 추천을 사용합니다.
+
+```powershell
+$env:RECOMMENDER_BACKEND = "tfidf"
+$env:RECOMMENDER_LLM = "none"
+uvicorn api:app --port 8002
+```
+
+### 프론트엔드
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+```
+
+`.env` 설정
+
+```dotenv
+VITE_USE_MOCK=false
+VITE_API_BASE_URL=/api
+```
+
+```powershell
+npm run dev
+```
+
+### 접속 및 실행 확인
+
+각 서버를 프로젝트 루트 기준의 별도 터미널에서 실행합니다. 의존성 설치 및 `.env` 파일 복사는 최초 실행 시에만 진행합니다.
+
+| 서버    | 접속 주소                                                                    |
+| ----- | ------------------------------------------------------------------------ |
+| 프론트엔드 | [http://localhost:5173](http://localhost:5173)                           |
+| 백엔드   | [http://localhost:8080/api/postings](http://localhost:8080/api/postings) |
+| AI1   | [http://localhost:8001/docs](http://localhost:8001/docs)                 |
+| AI2   | [http://localhost:8002/docs](http://localhost:8002/docs)                 |
+
+
 ## API 명세
 
 ### 공통 규칙
