@@ -1,5 +1,7 @@
 # 비밀 값 (절대 올리지 않기)
 .env
+.env.*
+!.env.example
 
 # 파이썬
 .venv/
