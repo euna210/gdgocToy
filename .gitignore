@@ -18,3 +18,8 @@ build/
 .gradle/
 target/
 node_modules/
+
+# 로컬 H2 데이터베이스
+*.mv.db
+*.trace.db
+*.lock.db
