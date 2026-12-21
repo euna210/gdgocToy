@@ -1,12 +1,12 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, CheckIcon, Chip, FieldWrap, Input, SparkleIcon, Tag, TextArea } from '../components/common';
 import { BlueHeader } from '../layouts/AppLayout';
-import { saveProfile } from '../api/profile';
+import { createProfile, updateProfile } from '../api/profile';
 import { getErrorMessage } from '../api/client';
 import { useProfileStore } from '../store/profileStore';
 import { CATEGORIES, POSTING_TYPES } from '../types/posting';
-import { GRADES, type Grade, type UserProfile } from '../types/profile';
+import { GRADES, MAX_KEYWORDS, type Grade, type ProfileInput } from '../types/profile';
 import postingStyles from '../components/posting/posting.module.css';
 import styles from './pages.module.css';
 
@@ -69,6 +69,24 @@ export default function OnboardingPage() {
   const [interests, setInterests] = useState(saved?.interests ?? []);
   const [preferredTypes, setPreferredTypes] = useState(saved?.preferredTypes ?? []);
   const [activities, setActivities] = useState(saved?.activities ?? '');
+  const [keywords, setKeywords] = useState<string[]>(saved?.interestKeywords ?? []);
+  const [keywordDraft, setKeywordDraft] = useState('');
+  const isEdit = Boolean(saved?.id);
+
+  /** 세부 관심 키워드: Enter 또는 쉼표로 추가, 최대 5개 */
+  const addKeyword = () => {
+    const k = keywordDraft.trim().replace(/,$/, '');
+    if (!k || keywords.includes(k) || keywords.length >= MAX_KEYWORDS) return setKeywordDraft('');
+    setKeywords([...keywords, k]);
+    setKeywordDraft('');
+  };
+  const onKeywordKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return; // 한글 조합 중 Enter 무시
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      addKeyword();
+    }
+  };
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -79,18 +97,20 @@ export default function OnboardingPage() {
     e.preventDefault();
     if (!canSubmit || grade === null) return;
 
-    const profile: UserProfile = {
+    const input: ProfileInput = {
       grade,
       major: major.trim(),
       interests,
+      interestKeywords: keywords,
       preferredTypes,
-      activities: activities.trim(),
+      activities: activities.trim() || null,
     };
 
     setSubmitting(true);
     setSubmitError('');
     try {
-      const result = await saveProfile(profile);
+      // 최초 등록은 POST, 이미 UUID 가 있으면 PUT 으로 수정
+      const result = saved?.id ? await updateProfile(saved.id, input) : await createProfile(input);
       setProfile(result);
       navigate('/', { replace: true });
     } catch (err) {
@@ -144,6 +164,25 @@ export default function OnboardingPage() {
                   ))}
                 </div>
               </FieldWrap>
+              <Input
+                label="세부 관심 키워드"
+                labelNote={`(선택, 최대 ${MAX_KEYWORDS}개 · Enter로 추가)`}
+                placeholder={keywords.length >= MAX_KEYWORDS ? '키워드는 5개까지 입력할 수 있어요' : '예: 백엔드, 브랜딩'}
+                value={keywordDraft}
+                disabled={keywords.length >= MAX_KEYWORDS}
+                onChange={(e) => setKeywordDraft(e.target.value)}
+                onKeyDown={onKeywordKeyDown}
+                onBlur={addKeyword}
+              />
+              {keywords.length > 0 && (
+                <div className={styles.chips} role="group" aria-label="세부 관심 키워드">
+                  {keywords.map((k) => (
+                    <Chip key={k} selected onClick={() => setKeywords(keywords.filter((v) => v !== k))}>
+                      #{k} ✕
+                    </Chip>
+                  ))}
+                </div>
+              )}
             </FormCard>
 
             <FormCard step={3} title="희망 조건 / 이력">
@@ -173,7 +212,7 @@ export default function OnboardingPage() {
           {submitError && <p className={styles.formError}>{submitError}</p>}
           <div className={styles.submitWrap}>
             <Button type="submit" size="lg" className={styles.submitBtn} disabled={!canSubmit || submitting}>
-              {submitting ? '저장 중...' : '맞춤 공고 추천 받기'}
+              {submitting ? '저장 중...' : isEdit ? '내 정보 저장하기' : '맞춤 공고 추천 받기'}
             </Button>
           </div>
         </form>

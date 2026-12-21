@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios';
+import { getUserId, useProfileStore } from '../store/profileStore';
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
-export const TOKEN_KEY = 'accessToken';
 
 /** 화면에서 status 로 분기할 수 있게 만든 공통 에러 */
 export class ApiError extends Error {
@@ -17,10 +17,10 @@ export const api = axios.create({
   timeout: 15000,
 });
 
-// 요청: 토큰이 있으면 Authorization 헤더 추가 (인증 방식은 백엔드와 협의 후 수정)
+// 요청: 로그인 대신 서버가 발급한 UUID 를 X-User-Id 헤더로 전달
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  const userId = getUserId();
+  if (userId) config.headers['X-User-Id'] = userId;
   return config;
 });
 
@@ -36,15 +36,18 @@ api.interceptors.response.use(
     }
 
     const { status, data } = error.response;
-    if (status === 401) localStorage.removeItem(TOKEN_KEY);
+
+    // 서버 DB 가 초기화돼서 저장된 UUID 가 없어진 경우 → 프로필을 지우고 정보 입력 화면으로
+    if (status === 404 && data?.message?.includes('사용자')) {
+      useProfileStore.getState().clearProfile();
+    }
 
     const fallback: Record<number, string> = {
       400: '입력값을 다시 확인해 주세요.',
-      401: '로그인이 필요해요.',
-      403: '접근 권한이 없어요.',
       404: '요청한 정보를 찾을 수 없어요.',
-      422: '내용을 읽을 수 없어요.',
+      422: '공고 내용을 읽을 수 없어요.',
       500: '서버에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.',
+      503: 'AI 서비스에 일시적인 문제가 있어요. 잠시 후 다시 시도해 주세요.',
     };
     return Promise.reject(
       new ApiError(status, data?.message ?? fallback[status] ?? '알 수 없는 오류가 발생했어요.'),

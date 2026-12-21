@@ -1,13 +1,24 @@
-// 디자인 "1. 정보 입력" 화면 기준: 학년·전공 / 관심 분야 / 희망 공고 유형·수상/활동 이력
+// 백엔드 README "UserProfile" 스키마 기준
 import type { Category, PostingType } from './posting';
 
 export const GRADES = [1, 2, 3, 4] as const;
 export type Grade = (typeof GRADES)[number];
 
-export interface UserProfile {
+export const MAX_KEYWORDS = 5;
+
+/** 등록·수정 요청 본문 (id 제외) */
+export interface ProfileInput {
   grade: Grade;
   major: string;
   interests: Category[]; // 필수, 복수 선택
+  interestKeywords: string[]; // 선택, 최대 5개
   preferredTypes: PostingType[]; // 선택
-  activities: string; // 선택, 자유 입력 (예: 교내 해커톤 참가, 프로젝트 2개)
+  activities: string | null; // 선택, 자유 입력
+}
+
+/** 서버 응답: 서버가 발급한 UUID 포함 */
+export interface UserProfile extends ProfileInput {
+  id: string;
+  teamPreference?: string | null;
+  modePreference?: string | null;
 }

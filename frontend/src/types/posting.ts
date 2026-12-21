@@ -1,54 +1,70 @@
-// AI팀 "공고 JSON 스키마" + Figma 디자인에 나온 항목 기준.
-// 백엔드 API 명세가 나오면 필드명(camel/snake)을 다시 확인하세요.
+// 백엔드 README "Posting" 스키마 기준 (평면 구조, camelCase)
 
 export const POSTING_TYPES = ['공모전', '인턴십', '장학금', '대외활동'] as const;
 export type PostingType = (typeof POSTING_TYPES)[number];
 
-export const CATEGORIES = ['IT/개발', '디자인', '마케팅', '경영', '공학'] as const;
+export const CATEGORIES = [
+  'IT/개발',
+  '디자인',
+  '마케팅',
+  '경영/창업',
+  '공학',
+  '인문/사회',
+  '예술/콘텐츠',
+  '기타',
+] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 /** 날짜: 마감일 있음 / 상시: 상시모집 / 미정: 마감일 미정 */
-export type DeadlineType = 'date' | 'always' | 'undecided';
+export type DeadlineType = '날짜' | '상시' | '미정';
 
-/** 카드 하단 속성 태그 (디자인: 참여형태 / 참여단위) */
-export type ParticipationMode = '온라인' | '오프라인' | '온·오프라인';
-export type ParticipationUnit = '개인' | '팀' | '개인/팀';
+/** 진행 방식 / 참가 형태 */
+export type PostingMode = '온라인' | '오프라인' | '혼합';
+export type Participation = '개인' | '팀' | '둘다';
 
-/** 상세 화면 "지원 자격" 박스 (학년 / 전공 / 학력) */
-export interface Eligibility {
-  grade: string; // 표시용: "3학년 이상", "제한 없음"
-  minGrade?: number; // 판정용
-  major: string; // 표시용: "제한 없음", "이공계열"
-  majors?: string[]; // 판정용 (비어 있으면 제한 없음)
-  education: string; // "대학(원)생"
-}
-
-export interface PostingDetails {
-  eligibility: Eligibility;
-  preferences: string[]; // 우대 조건
-  documents: string[]; // 제출 서류
-  benefits: string[]; // 혜택
-  activityPeriod?: string; // 활동 기간
+/** 유형별 추가 정보 (해당 공고에 있는 필드만 내려옴) */
+export interface PostingExtra {
+  prizeDetail?: string;
+  theme?: string;
+  workLocation?: string;
+  workSchedule?: string;
+  pay?: string;
+  amount?: string;
+  selectionCount?: number;
+  gpaRequirement?: string;
 }
 
 export interface Posting {
   id: number;
   type: PostingType;
   title: string;
-  host: string; // 주최
-  summary: string; // 한 줄 설명
-  applyStart: string | null; // ISO
-  applyEnd: string | null; // ISO (시간 포함), deadlineType 이 date 일 때만
+  organizer: string | null;
+  summary: string | null;
+  applyStart: string | null; // YYYY-MM-DD
+  deadline: string | null; // YYYY-MM-DD, deadlineType 이 '날짜'일 때만
   deadlineType: DeadlineType;
-  link: string;
+  deadlineNote: string | null; // 마감 시간 등
+  link: string | null;
+  imageUrl: string | null;
   tags: Category[];
-  mode?: ParticipationMode;
-  unit?: ParticipationUnit;
-  details: PostingDetails;
+  mode: PostingMode | null;
+  participation: Participation | null;
+  targetGroup: string | null;
+  eligibilityText: string[];
+  minGrade: number | null;
+  maxGrade: number | null;
+  allowedMajors: string[];
+  preferred: string[];
+  requiredDocuments: string[];
+  benefits: string | null;
+  activityPeriod: string | null;
+  extra: PostingExtra | null;
+  createdAt: string;
+  scrapped: boolean;
 }
 
-/** 공고 분석 결과: 저장 전이라 id 가 없음 */
-export type AnalyzedPosting = Omit<Posting, 'id'>;
+/** 분석 결과도 DB 저장 후 id 가 포함되어 내려오므로 Posting 과 같음 */
+export type AnalyzedPosting = Posting;
 
 export type SortKey = 'deadline' | 'latest';
 

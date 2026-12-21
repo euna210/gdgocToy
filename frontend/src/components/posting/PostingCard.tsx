@@ -14,10 +14,12 @@ interface PostingCardProps {
   reason?: string | null;
   /** compact: 랜딩 상단 AI 추천 영역의 작은 카드 (분야 태그·속성 태그 생략) */
   compact?: boolean;
+  /** 스크랩 상태가 바뀌었을 때 (내정보 스크랩 목록 새로고침용) */
+  onScrapChange?: (scrapped: boolean) => void;
 }
 
-export function PostingCard({ posting, onClick, fit, reason, compact }: PostingCardProps) {
-  const { id, type, title, host, summary, applyEnd, deadlineType, tags, mode, unit } = posting;
+export function PostingCard({ posting, onClick, fit, reason, compact, onScrapChange }: PostingCardProps) {
+  const { type, title, organizer, summary, deadline, deadlineType, tags, mode, participation } = posting;
   const showReason = reason !== undefined;
 
   return (
@@ -27,20 +29,20 @@ export function PostingCard({ posting, onClick, fit, reason, compact }: PostingC
           <Tag variant="type">{type}</Tag>
           {!compact && tags.slice(0, 1).map((t) => <Tag key={t}>{t}</Tag>)}
         </div>
-        <ScrapButton id={id} />
+        <ScrapButton posting={posting} onChange={onScrapChange} />
       </div>
 
       <h3 className={styles.cardTitle}>{title}</h3>
       <p className={styles.hostRow}>
-        <span className={styles.host}>{host}</span>
-        <DeadlineText deadlineType={deadlineType} applyEnd={applyEnd} />
+        <span className={styles.host}>{organizer ?? '주최 정보 없음'}</span>
+        <DeadlineText deadlineType={deadlineType} deadline={deadline} />
       </p>
-      <p className={styles.summary}>{summary}</p>
+      {summary && <p className={styles.summary}>{summary}</p>}
 
-      {!compact && (mode || unit) && (
+      {!compact && (mode || participation) && (
         <div className={styles.tagRow}>
           {mode && <Tag variant="attr">{mode}</Tag>}
-          {unit && <Tag variant="attr">{unit}</Tag>}
+          {participation && <Tag variant="attr">{participation === '둘다' ? '개인/팀' : participation}</Tag>}
         </div>
       )}
 

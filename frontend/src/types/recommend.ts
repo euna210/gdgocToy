@@ -1,6 +1,6 @@
-import type { AnalyzedPosting, Posting } from './posting';
+import type { Posting } from './posting';
 
-/** 디자인의 "지원 가능 여부": 지원 가능 / 일부 부족 */
+/** "지원 가능 여부": 지원 가능 / 일부 부족 */
 export type FitStatus = 'eligible' | 'partial';
 
 export interface Fit {
@@ -13,10 +13,23 @@ export interface Recommendation {
   posting: Posting;
   score: number; // 0~1
   fit: Fit;
-  reason?: string; // LLM 재랭킹 후 들어올 추천 이유
+  reason?: string | null; // AI 추천 이유
 }
 
 export interface AnalysisResult {
-  posting: AnalyzedPosting;
-  strategy: string[]; // AI 지원 전략 · 체크리스트
+  posting: Posting; // DB 저장 후 id 포함
+  strategy: string[]; // AI 지원 전략 · 체크리스트 (미구현 시 [])
+}
+
+export interface ScrapResult {
+  postingId: number;
+  scrapped: boolean;
+  scheduleRegistered: boolean;
+}
+
+export interface Schedule {
+  id: number;
+  postingId: number;
+  title: string;
+  date: string; // YYYY-MM-DD
 }

@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import type { UserProfile } from '../types/profile';
 
 interface ProfileState {
+  /** 서버에서 받은 프로필 (id = 서버 발급 UUID) */
   profile: UserProfile | null;
   setProfile: (profile: UserProfile) => void;
   clearProfile: () => void;
@@ -18,9 +19,12 @@ export const useProfileStore = create<ProfileState>()(
     }),
     {
       name: 'user-profile',
-      // 프로필 구조가 바뀌면 version 을 올리세요. 예전 형식의 저장값은 버리고 다시 입력받음
-      version: 2,
+      // v3: 서버 UUID(id)·interestKeywords 추가. 예전 형식의 저장값은 버리고 다시 입력받음
+      version: 3,
       migrate: () => ({ profile: null }) as unknown as ProfileState,
     },
   ),
 );
+
+/** API 요청 헤더용 사용자 UUID */
+export const getUserId = (): string | null => useProfileStore.getState().profile?.id ?? null;
