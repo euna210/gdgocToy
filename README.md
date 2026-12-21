@@ -1,6 +1,10 @@
 ﻿<div align="center">
 
-<img src="./docs/assets/fitcok-logo.svg" alt="fitcok" width="150" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/fitcokLogo_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/fitcokLogo_light.svg">
+  <img src="./docs/assets/fitcokLogo_light.svg" alt="fitcok" width="150" />
+</picture>
 
 **대학생을 위한 AI 맞춤형 공고 탐색 플랫폼**
 
