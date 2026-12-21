@@ -1,26 +1,28 @@
 import { api, delay, USE_MOCK } from './client';
-import type { UserProfile } from '../types/profile';
+import type { ProfileInput, UserProfile } from '../types/profile';
 
-// 엔드포인트 경로는 백엔드 API 명세에 맞춰 수정
-export async function saveProfile(profile: UserProfile): Promise<UserProfile> {
+/** 최초 등록: POST /api/profiles → 서버가 UUID(id) 발급 */
+export async function createProfile(input: ProfileInput): Promise<UserProfile> {
   if (USE_MOCK) {
     await delay();
-    return profile;
+    return { ...input, id: crypto.randomUUID() };
   }
-  const { data } = await api.post<UserProfile>('/profiles', profile);
+  const { data } = await api.post<UserProfile>('/profiles', input);
   return data;
 }
 
+/** 내 프로필 조회: GET /api/profiles/me (X-User-Id) */
 export async function fetchMyProfile(): Promise<UserProfile> {
   const { data } = await api.get<UserProfile>('/profiles/me');
   return data;
 }
 
-export async function updateProfile(profile: UserProfile): Promise<UserProfile> {
+/** 수정: PUT /api/profiles/me (전체 프로필 전달) */
+export async function updateProfile(id: string, input: ProfileInput): Promise<UserProfile> {
   if (USE_MOCK) {
     await delay();
-    return profile;
+    return { ...input, id };
   }
-  const { data } = await api.put<UserProfile>('/profiles/me', profile);
+  const { data } = await api.put<UserProfile>('/profiles/me', input);
   return data;
 }

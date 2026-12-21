@@ -30,7 +30,7 @@ function AiRecommendBox() {
   const navigate = useNavigate();
   const profile = useProfileStore((s) => s.profile);
   const { data, loading, error } = useAsync(
-    () => (profile ? fetchRecommendations(profile) : Promise.resolve([])),
+    () => (profile ? fetchRecommendations() : Promise.resolve([])),
     [profile],
   );
 
@@ -94,6 +94,12 @@ function ProfileSummary() {
           {profile.interests.map((i) => (
             <Tag key={i}>{i}</Tag>
           ))}
+          {/* 세부 관심 키워드 */}
+          {profile.interestKeywords.map((k) => (
+            <Tag key={k} variant="attr">
+              #{k}
+            </Tag>
+          ))}
         </div>
       )}
 
@@ -103,7 +109,7 @@ function ProfileSummary() {
           <li key={p.id} onClick={() => navigate(`/postings/${p.id}`)}>
             <span className={styles.topRank}>{i + 1}</span>
             <Tag variant="type">{p.type}</Tag>
-            <DeadlineText deadlineType={p.deadlineType} applyEnd={p.applyEnd} />
+            <DeadlineText deadlineType={p.deadlineType} deadline={p.deadline} />
             <span className={styles.topName}>{p.title}</span>
           </li>
         ))}

@@ -18,7 +18,7 @@ export function Brand() {
   return (
     <Link to="/" className={styles.brand}>
       <span className={styles.logo} aria-hidden />
-      서비스명
+      fitcok
     </Link>
   );
 }

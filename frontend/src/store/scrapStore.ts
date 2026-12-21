@@ -1,19 +1,13 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 
-// 카드의 ☆ 스크랩. 백엔드 스크랩 API 가 생기면 toggle 안에서 API 호출 추가
+// 스크랩 여부의 기준은 서버(posting.scrapped).
+// 화면 사이를 오가도 방금 누른 스크랩 상태가 유지되도록, 이번 세션에서 바꾼 값만 기억해 둠
 interface ScrapState {
-  ids: number[];
-  toggle: (id: number) => void;
+  overrides: Record<number, boolean>;
+  setScrapped: (id: number, scrapped: boolean) => void;
 }
 
-export const useScrapStore = create<ScrapState>()(
-  persist(
-    (set) => ({
-      ids: [],
-      toggle: (id) =>
-        set((s) => ({ ids: s.ids.includes(id) ? s.ids.filter((v) => v !== id) : [...s.ids, id] })),
-    }),
-    { name: 'scraps' },
-  ),
-);
+export const useScrapStore = create<ScrapState>()((set) => ({
+  overrides: {},
+  setScrapped: (id, scrapped) => set((s) => ({ overrides: { ...s.overrides, [id]: scrapped } })),
+}));

@@ -1,0 +1,225 @@
+/* 내정보 · 캘린더 화면 */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 32px 0 20px;
+}
+
+.panel {
+  background: var(--color-white);
+  border: 1px solid var(--color-blue-line-100);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+}
+
+/* ---------- 내정보 ---------- */
+.infoRows {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  row-gap: 14px;
+  column-gap: 16px;
+  align-items: start;
+  font-size: var(--fs-15);
+  color: var(--color-navy-900);
+}
+
+.infoKey {
+  color: var(--color-slate-500);
+  font-weight: 600;
+}
+
+.tagWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.muted {
+  color: var(--color-slate-500);
+}
+
+.subTitle {
+  font-size: var(--fs-20);
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin: 0 0 16px;
+}
+
+/* ---------- 캘린더 ---------- */
+.monthNav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.monthLabel {
+  font-size: var(--fs-20);
+  font-weight: 700;
+  color: var(--color-navy-900);
+  min-width: 120px;
+  text-align: center;
+}
+
+.navBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-blue-line-200);
+  background: var(--color-white);
+  color: var(--color-navy-800);
+  cursor: pointer;
+  font-size: var(--fs-16);
+}
+
+.navBtn:hover {
+  background: var(--color-blue-bg-100);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--color-blue-line-100);
+  border-left: 1px solid var(--color-blue-line-100);
+}
+
+.weekday {
+  padding: 10px 0;
+  text-align: center;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--color-slate-500);
+  background: var(--color-blue-bg-50);
+  border-right: 1px solid var(--color-blue-line-100);
+  border-bottom: 1px solid var(--color-blue-line-100);
+}
+
+.sun {
+  color: var(--color-red-500);
+}
+
+.cell {
+  min-height: 104px;
+  padding: 6px;
+  border-right: 1px solid var(--color-blue-line-100);
+  border-bottom: 1px solid var(--color-blue-line-100);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.cellEmpty {
+  background: var(--color-gray-50);
+}
+
+.dayNum {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--color-slate-700);
+}
+
+.today .dayNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary-main);
+  color: var(--color-white);
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-blue-bg-100);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: var(--fs-12);
+  color: var(--color-navy-800);
+}
+
+.eventTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.eventTitle:hover {
+  text-decoration: underline;
+}
+
+.del {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  color: var(--color-slate-500);
+  cursor: pointer;
+  font-size: var(--fs-12);
+}
+
+.del:hover {
+  color: var(--color-red-500);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-blue-line-100);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.listItem:hover {
+  background: var(--color-blue-bg-50);
+}
+
+.listDate {
+  font-size: var(--fs-14);
+  color: var(--color-slate-500);
+  min-width: 88px;
+}
+
+.listTitle {
+  flex: 1;
+  font-size: var(--fs-15);
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+@media (max-width: 768px) {
+  .cell {
+    min-height: 72px;
+  }
+  .event {
+    font-size: 10px;
+  }
+  .infoRows {
+    grid-template-columns: 90px 1fr;
+  }
+}

@@ -151,7 +151,7 @@ export default function AnalysisPage() {
 
   const renderResult = () => {
     if (status.step === 'loading')
-      return <LoadingState message="AI가 공고를 분석하고 있어요. 최대 1분 정도 걸릴 수 있어요." />;
+      return <LoadingState message="AI가 공고를 분석하고 있어요. 최대 1분 30초 정도 걸릴 수 있어요." />;
     if (status.step === 'error')
       return (
         <ErrorState
@@ -169,7 +169,7 @@ export default function AnalysisPage() {
         <div className={styles.analysisBottom}>
           <FitPanel fit={profile ? computeFit(posting, profile) : null} horizontal />
           <div className={styles.analysisRight}>
-            <DeadlinePanel posting={posting} bar onAddCalendar={() => showToast(addToCalendar(posting))} />
+            <DeadlinePanel posting={posting} bar onAddCalendar={async () => showToast(await addToCalendar(posting))} />
             <StrategyBox items={strategy} />
           </div>
         </div>

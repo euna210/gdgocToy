@@ -17,12 +17,13 @@ export default function RecommendPage() {
   const [type, setType] = useState<PostingType | undefined>();
   const [visible, setVisible] = useState(PAGE_SIZE);
 
+  // 유형 필터는 서버(?type=)에서 처리. 프로필이 바뀌면 다시 요청
   const { data, loading, error, reload } = useAsync(
-    () => (profile ? fetchRecommendations(profile) : Promise.resolve([])),
-    [profile],
+    () => (profile ? fetchRecommendations(type) : Promise.resolve([])),
+    [profile, type],
   );
 
-  const list = useMemo(() => (data ?? []).filter((r) => !type || r.posting.type === type), [data, type]);
+  const list = useMemo(() => data ?? [], [data]);
 
   const renderBody = () => {
     if (loading)
@@ -86,6 +87,11 @@ export default function RecommendPage() {
               <Tag>{profile.major}</Tag>
               {profile.interests.map((i) => (
                 <Tag key={i}>{i}</Tag>
+              ))}
+              {profile.interestKeywords.map((k) => (
+                <Tag key={k} variant="attr">
+                  #{k}
+                </Tag>
               ))}
               <span>조건에 맞는 공고를 선정했어요.</span>
             </p>

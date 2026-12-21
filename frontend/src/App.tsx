@@ -5,7 +5,9 @@ import PostingListPage from './pages/PostingListPage';
 import PostingDetailPage from './pages/PostingDetailPage';
 import AnalysisPage from './pages/AnalysisPage';
 import RecommendPage from './pages/RecommendPage';
-import { CalendarPage, MyPage, NotFoundPage } from './pages/PlaceholderPages';
+import MyPage from './pages/MyPage';
+import CalendarPage from './pages/CalendarPage';
+import { NotFoundPage } from './pages/PlaceholderPages';
 
 // 화면 7개 (IA 기준)
 const router = createBrowserRouter([
