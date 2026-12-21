@@ -4,9 +4,10 @@
   --color-primary-main: #006eff;
   --color-primary-light: #2b8afe;
   --color-primary-soft: #92c1ff;
+  --color-primary-dark: #0045b8;
   --gradient-primary: linear-gradient(154deg, #006eff 0%, #4aa2ff 100%);
   --gradient-button: linear-gradient(90deg, #006eff 0%, #2e8cff 100%);
-  --gradient-onboarding: linear-gradient(180deg, #0c75ff 27%, #cbe1ff 62%, #ebf4ff 100%);
+  --gradient-onboarding: linear-gradient(180deg, #0c75ff 27.45%, #cbe1ff 62.36%, #ebf4ff 100%);
 
   /* Navy / Slate (텍스트) */
   --color-navy-900: #0b1f44;
@@ -25,9 +26,10 @@
   /* Gray */
   --color-gray-900: #2e2b2c;
   --color-gray-800: #5b5658;
-  --color-gray-600: #7b7578;
-  --color-gray-400: #a89ea1;
-  --color-gray-200: #d9d2d4;
+  --color-gray-600: #75767b;
+  --color-gray-400: #9ea0a8;
+  --color-gray-200: #d2d4d9;
+  --color-gray-100: #ececec;
   --color-gray-50: #fafafa;
   --color-white: #ffffff;
   --color-black: #000000;
@@ -55,7 +57,7 @@
   --radius-panel: 32px;
   --radius-pill: 999px;
   --shadow-header: 0 4px 16.4px rgba(0, 0, 0, 0.12);
-  --shadow-card: 0 4px 20px rgba(12, 117, 255, 0.08);
+  --shadow-card: 0 6px 24px rgba(16, 48, 110, 0.07);
   --shadow-onboarding-card: 0 4px 28px rgba(12, 117, 255, 0.3);
 
   /* Layout */

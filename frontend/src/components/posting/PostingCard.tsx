@@ -23,13 +23,13 @@ export function PostingCard({ posting, onClick, fit, reason, compact, onScrapCha
   const showReason = reason !== undefined;
 
   return (
-    <Card onClick={onClick} className={cx(styles.card, compact && styles.cardCompact)}>
+    <Card onClick={onClick} className={cx(styles.card, compact && styles.cardCompact, showReason && styles.cardLarge)}>
       <div className={styles.cardTop}>
         <div className={styles.tagRow}>
           <Tag variant="type">{type}</Tag>
           {!compact && tags.slice(0, 1).map((t) => <Tag key={t}>{t}</Tag>)}
         </div>
-        <ScrapButton posting={posting} onChange={onScrapChange} />
+        <ScrapButton posting={posting} size={showReason ? 22 : 18} onChange={onScrapChange} />
       </div>
 
       <h3 className={styles.cardTitle}>{title}</h3>

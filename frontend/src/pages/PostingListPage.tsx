@@ -7,6 +7,7 @@ import {
   Chip,
   EditIcon,
   EmptyState,
+  ILLUSTS,
   ErrorState,
   Skeleton,
   SparkleIcon,
@@ -29,7 +30,7 @@ const PAGE_SIZE = 8; // 4열 x 2줄, "공고 더보기"로 8개씩 추가
 function AiRecommendBox() {
   const navigate = useNavigate();
   const profile = useProfileStore((s) => s.profile);
-  const { data, loading, error } = useAsync(
+  const { data, loading, error, reload } = useAsync(
     () => (profile ? fetchRecommendations() : Promise.resolve([])),
     [profile],
   );
@@ -38,7 +39,20 @@ function AiRecommendBox() {
     if (loading)
       return [0, 1, 2].map((i) => <Skeleton key={i} style={{ height: 237 }} />);
     // 와이어프레임 "AI추천 분석 오류" 상태
-    if (error) return <p className={styles.aiEmpty}>AI 추천을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>;
+    // Figma "2. 랜딩페이지_AI 분석 오류"
+    if (error)
+      return (
+        <div className={styles.aiError}>
+          <img src={ILLUSTS.error} alt="" width={168} height={140} />
+          <div>
+            <p className={styles.aiErrorTitle}>분석 중 오류가 발생했어요.</p>
+            <p className={styles.aiErrorDesc}>잠시 후 다시 시도해 주세요.</p>
+            <button type="button" className={styles.aiRetry} onClick={reload}>
+              다시 시도
+            </button>
+          </div>
+        </div>
+      );
     if (!data || data.length === 0)
       return <p className={styles.aiEmpty}>아직 추천할 공고가 없어요. 관심 분야를 더 추가해 보세요.</p>;
     return data.slice(0, 3).map((r) => (
@@ -73,7 +87,7 @@ function AiRecommendBox() {
 }
 
 /** 상단 우측: 내 정보 + 마감 임박 TOP 3 */
-function ProfileSummary() {
+export function ProfileSummary() {
   const navigate = useNavigate();
   const profile = useProfileStore((s) => s.profile);
   const { data: closing } = useAsync(() => fetchClosingSoon(3), []);
@@ -189,6 +203,7 @@ export default function PostingListPage() {
 
   return (
     <>
+      <div className={styles.blobs} aria-hidden />
       <div className={styles.arc} aria-hidden />
       <div className={styles.container}>
         <div className={styles.landingTop}>

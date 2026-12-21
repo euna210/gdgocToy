@@ -68,10 +68,18 @@ VITE_API_BASE_URL=/api
 - **AI 분석 대기 처리**: 분석·추천 요청은 timeout을 길게 잡고 로딩 문구 표시, 422(본문을 읽을 수 없음) 등은 안내 메시지 + 다시 시도
 - **mock 모드**: `VITE_USE_MOCK=true`면 모든 API가 `src/mocks`의 데이터로 동작해 백엔드 없이 화면 확인 가능
 
+## 디자인 반영
+
+- Figma `디자인` 섹션(1. 정보 입력 ~ 7. 내정보, 토스트, 빈 상태)을 기준으로 화면을 구현했습니다.
+- 색·글꼴 크기는 Figma Variables 값을 `src/styles/tokens.css`에 옮겼습니다.
+- 로고·일러스트(`Illust/*`)·번호 뱃지·배경 장식은 Figma에서 SVG로 내보내 `src/assets/figma/`에 넣었습니다.
+- 공고 상세는 Figma "5. 공고 분석" 결과 영역과 같은 레이아웃(공고 카드 + 지원 가능 여부 + AI 지원 전략·제출 체크리스트)을 씁니다.
+
 ## 폴더 구조
 
 ```
 src/
+├─ assets/       # Figma에서 내보낸 로고·일러스트 SVG
 ├─ api/          # axios 인스턴스 + API 함수 (postings, profile, recommend, analysis, scraps, schedules)
 ├─ components/   # common(버튼·카드·태그·입력·상태화면·토스트), posting(카드·뱃지·상세 블록)
 ├─ hooks/        # useAsync(로딩/에러/재시도), useAddToCalendar

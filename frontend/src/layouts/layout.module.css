@@ -18,16 +18,12 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 15px;
-  font-size: var(--fs-24);
-  font-weight: 700;
-  color: var(--color-navy-800);
-  white-space: nowrap;
+  flex-shrink: 0;
 }
-.logo {
-  width: 33px;
-  height: 24px;
-  background: currentColor; /* 로고 이미지가 나오면 <img> 로 교체 */
+.brand img {
+  display: block;
+  width: 124px;
+  height: 38.139px;
 }
 .nav {
   display: flex;
@@ -95,6 +91,10 @@
   position: relative;
   min-height: calc(100vh - var(--header-height));
   overflow-x: hidden;
+}
+/* 공고 분석 · 캘린더 · 내 정보 · 상세 화면 배경 */
+.mainBlue {
+  background: var(--color-blue-bg-50);
 }
 
 @media (max-width: 1200px) {

@@ -1,35 +1,20 @@
-// 공고 상세 / 공고 분석 결과 화면에서 같이 쓰는 블록들 (Figma "4. 공고 상세", "5. 공고 분석")
-import { Button, CheckIcon, SparkleIcon, Tag } from '../common';
+// 공고 상세 / 공고 분석 결과 화면에서 같이 쓰는 블록들 (Figma "5. 공고 분석" 결과 영역)
+import { useEffect, useState } from 'react';
+import { Button, CheckCircleIcon, CheckIcon, ExternalIcon, SparkleIcon, Tag } from '../common';
 import { FitBadge, ScrapButton } from './Badges';
-import { formatDate, formatDeadline, getDeadlineInfo } from '../../utils/deadline';
-import { gradeLabel } from '../../utils/fit';
-import type { Posting, PostingExtra } from '../../types/posting';
-import type { Fit } from '../../types/recommend';
+import { formatDate, formatDeadlineLong, getDeadlineInfo } from '../../utils/deadline';
+import { FIT_ROW_TEXT, getFitRows, type FitRow } from '../../utils/fit';
+import type { Posting } from '../../types/posting';
+import type { UserProfile } from '../../types/profile';
 import { cx } from '../../utils/cx';
 import styles from './posting.module.css';
 
 const openLink = (link: string) => window.open(link, '_blank', 'noopener,noreferrer');
 
-const EXTRA_LABELS: Record<keyof PostingExtra, string> = {
-  theme: '공모 주제',
-  prizeDetail: '시상 내역',
-  workLocation: '근무 장소',
-  workSchedule: '근무 일정',
-  pay: '급여',
-  amount: '장학금액',
-  selectionCount: '선발 인원',
-  gpaRequirement: '학점 조건',
-};
+const PARTICIPATION_TEXT = { 개인: '개인 참가', 팀: '팀 참가', 둘다: '개인·팀 참가' } as const;
 
-/** 메인 카드: 태그 · 주최 · 제목 · 설명 · 원문 보기 · 지원 자격 · 우대/서류/혜택/기간 */
-export function PostingMainCard({
-  posting,
-  showApplyStart,
-}: {
-  posting: Posting;
-  /** 분석 결과 화면에는 "접수 시작일" 박스가 하나 더 있음 */
-  showApplyStart?: boolean;
-}) {
+/** 공고 분석 결과 / 공고 상세 메인 카드 */
+export function PostingResultCard({ posting, profile }: { posting: Posting; profile: UserProfile | null }) {
   const {
     type,
     tags,
@@ -40,92 +25,98 @@ export function PostingMainCard({
     summary,
     link,
     applyStart,
-    minGrade,
-    maxGrade,
-    allowedMajors,
-    targetGroup,
-    eligibilityText,
+    deadline,
+    deadlineType,
+    deadlineNote,
     preferred,
     requiredDocuments,
     benefits,
     activityPeriod,
-    extra,
   } = posting;
+  const { label: dday, tone } = getDeadlineInfo(deadlineType, deadline);
+  const rows = getFitRows(posting, profile);
+  const row = (key: FitRow['key']) => rows.find((r) => r.key === key)!;
 
-  const qualifications = [
-    { label: '학년', value: gradeLabel(minGrade, maxGrade) },
-    { label: '전공', value: allowedMajors.length ? allowedMajors.join(', ') : '제한 없음' },
-    { label: '지원 대상', value: targetGroup },
-    ...(showApplyStart ? [{ label: '접수 시작일', value: formatDate(applyStart) }] : []),
-  ];
+  const subline = [
+    summary,
+    participation && PARTICIPATION_TEXT[participation],
+    mode && `${mode} 진행`,
+  ].filter(Boolean);
 
-  const extraItems = extra
-    ? (Object.keys(EXTRA_LABELS) as (keyof PostingExtra)[])
-        .filter((k) => extra[k] !== undefined && extra[k] !== null && extra[k] !== '')
-        .map((k) => `${EXTRA_LABELS[k]}: ${extra[k]}`)
-    : [];
+  const join = (list: string[]) => (list.length ? list.join(' · ') : null);
 
-  const infoCards = [
-    { label: '지원 자격', items: eligibilityText },
-    { label: '우대 조건', items: preferred },
-    { label: '제출 서류', items: requiredDocuments },
-    { label: '혜택', items: [benefits, ...extraItems].filter((v): v is string => Boolean(v)) },
-    { label: '활동 기간', items: activityPeriod ? [activityPeriod] : [] },
+  // 지원 자격 · 상세 조건 (4 x 2). matched: 내 정보와 일치하면 파란 배경 + 체크
+  const cells: { label: string; value: string | null; matched?: boolean }[] = [
+    { label: '학년', value: row('grade').value, matched: !!profile && row('grade').status === 'met' },
+    { label: '전공', value: row('major').value, matched: !!profile && row('major').status === 'met' },
+    { label: '학력', value: posting.targetGroup, matched: row('education').status === 'met' },
+    { label: '접수 시작일', value: applyStart ? formatDate(applyStart) : null },
+    { label: '우대 조건', value: join(preferred) },
+    { label: '제출 서류', value: join(requiredDocuments) },
+    { label: '혜택', value: benefits },
+    { label: '활동 기간', value: activityPeriod },
   ];
 
   return (
-    <section className={cx(styles.panel, styles.mainCard)}>
-      <div className={styles.cardTop}>
-        <div className={styles.tagRow}>
-          <Tag variant="type">{type}</Tag>
-          {tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-          {mode && <Tag variant="attr">{mode}</Tag>}
-          {participation && <Tag variant="attr">{participation === '둘다' ? '개인/팀' : participation}</Tag>}
+    <section className={cx(styles.panel, styles.resultCard)}>
+      <div className={styles.resultHead}>
+        <div className={styles.resultInfo}>
+          <div className={styles.tagRow}>
+            <Tag variant="type">{type}</Tag>
+            {tags.map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+            {mode && <Tag variant="attr">{mode}</Tag>}
+            {participation && <Tag variant="attr">{participation === '둘다' ? '개인/팀' : participation}</Tag>}
+          </div>
+          <p className={styles.resultOrganizer}>{organizer ?? '주최 정보 없음'}</p>
+          <h1 className={styles.resultTitle}>{title}</h1>
+          {subline.length > 0 && <p className={styles.resultSub}>{subline.join(' · ')}</p>}
         </div>
-        <ScrapButton posting={posting} size={24} />
+        <div className={styles.resultActions}>
+          <span className={styles.squareBtn}>
+            <ScrapButton posting={posting} size={18} />
+          </span>
+          <button
+            type="button"
+            className={styles.outlineBtn}
+            onClick={() => link && openLink(link)}
+            disabled={!link}
+          >
+            <ExternalIcon size={14} />
+            원문 보기
+          </button>
+        </div>
       </div>
 
-      <div className={styles.titleRow}>
-        <div>
-          <p className={styles.detailHost}>{organizer ?? '주최 정보 없음'}</p>
-          <h1 className={styles.detailTitle}>{title}</h1>
-          {summary && <p className={styles.detailSummary}>{summary}</p>}
-        </div>
-        <Button
-          variant="light"
-          onClick={() => link && openLink(link)}
-          disabled={!link}
-          className={styles.originalBtn}
-        >
-          원문 보기
+      <div className={styles.resultDeadline}>
+        <strong className={cx(styles.bigDday, tone === 'urgent' && styles.bigDdayUrgent, (tone === 'closed' || tone === 'neutral') && styles.bigDdayMuted)}>
+          {dday}
+        </strong>
+        <span className={styles.resultDeadlineText}>{formatDeadlineLong(deadlineType, deadline, deadlineNote)}</span>
+        <Button variant="light" className={styles.applyBtn} onClick={() => link && openLink(link)} disabled={!link}>
+          지원하기
         </Button>
       </div>
 
-      <h2 className={styles.blockTitle}>지원 자격</h2>
-      <div className={cx(styles.qualGrid, showApplyStart && styles.qualGrid4)}>
-        {qualifications.map((q) => (
-          <div key={q.label} className={styles.qualBox}>
-            <span className={styles.qualLabel}>{q.label}</span>
-            <p className={styles.qualValue}>{q.value || '정보 없음'}</p>
-          </div>
-        ))}
-      </div>
+      <hr className={styles.divider} />
 
-      <div className={styles.infoGrid}>
-        {infoCards.map((c) => (
-          <div key={c.label} className={styles.infoCard}>
-            <h3 className={styles.infoLabel}>{c.label}</h3>
-            {c.items.length > 0 ? (
-              <ul className={styles.infoList}>
-                {c.items.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className={styles.infoNone}>정보 없음</p>
-            )}
+      <div className={styles.sectionHead}>
+        <h2>지원 자격 · 상세 조건</h2>
+        {profile && (
+          <span className={styles.legend}>
+            <CheckCircleIcon size={14} className={styles.checkBlue} />내 정보와 일치
+          </span>
+        )}
+      </div>
+      <div className={styles.condGrid}>
+        {cells.map((c) => (
+          <div key={c.label} className={cx(styles.condCell, c.matched && styles.condMatched)}>
+            <span className={styles.condLabel}>{c.label}</span>
+            <p className={styles.condValue}>
+              {c.value || '정보 없음'}
+              {c.matched && <CheckCircleIcon size={14} className={styles.checkBlue} />}
+            </p>
           </div>
         ))}
       </div>
@@ -133,97 +124,125 @@ export function PostingMainCard({
   );
 }
 
-/** 지원 가능 여부 패널. horizontal: 분석 화면처럼 충족/부족을 좌우로 배치 */
-export function FitPanel({ fit, horizontal }: { fit: Fit | null; horizontal?: boolean }) {
+/** 우측: 지원 가능 여부 (학년 · 학력 · 전공) */
+export function FitPanel({ posting, profile }: { posting: Posting; profile: UserProfile | null }) {
+  if (!profile)
+    return (
+      <section className={cx(styles.panel, styles.railPanel)}>
+        <h2 className={styles.fitHeadline}>지원 가능 여부</h2>
+        <p className={styles.fitSub}>내 정보를 입력하면 확인할 수 있어요.</p>
+      </section>
+    );
+
+  const rows = getFitRows(posting, profile);
+  const required = rows.filter((r) => r.status === 'met' || r.status === 'unmet');
+  const metCount = required.filter((r) => r.status === 'met').length;
+  const ok = required.every((r) => r.status === 'met');
+
+  const headline = ok ? '바로 지원할 수 있어요!' : '일부 조건이 부족해요';
+  const sub = required.length === 0
+    ? '학년·전공 제한이 없는 공고예요'
+    : ok
+      ? `필수 조건 ${required.length}개를 모두 충족했어요`
+      : `필수 조건 ${required.length}개 중 ${metCount}개를 충족했어요`;
+
   return (
-    <section className={cx(styles.panel, styles.fitPanel)}>
-      <h2 className={styles.panelTitle}>지원 가능 여부</h2>
-      {fit ? (
-        <>
-          <FitBadge status={fit.status} />
-          <div className={cx(styles.fitLists, horizontal && styles.fitListsRow)}>
-            <div>
-              <h3 className={styles.fitSubTitle}>충족한 조건</h3>
-              {fit.met.length ? (
-                <ul className={styles.checkList}>
-                  {fit.met.map((m) => (
-                    <li key={m}>
-                      <span className={styles.checkDot}>
-                        <CheckIcon size={9} />
-                      </span>
-                      {m}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className={styles.infoNone}>없음</p>
-              )}
-            </div>
-            <div>
-              <h3 className={styles.fitSubTitle}>부족한 조건</h3>
-              {fit.unmet.length ? (
-                <ul className={cx(styles.checkList, styles.unmetList)}>
-                  {fit.unmet.map((m) => (
-                    <li key={m}>{m}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p className={styles.infoNone}>없음</p>
-              )}
-            </div>
-          </div>
-        </>
-      ) : (
-        <p className={styles.infoNone}>내 정보를 입력하면 지원 가능 여부를 알려드려요.</p>
-      )}
+    <section className={cx(styles.panel, styles.railPanel)}>
+      <FitBadge status={ok ? 'eligible' : 'partial'} />
+      <h2 className={styles.fitHeadline}>{headline}</h2>
+      <p className={styles.fitSub}>{sub}</p>
+      <hr className={styles.divider} />
+      <ul className={styles.fitRows}>
+        {rows.map((r) => (
+          <li key={r.key}>
+            <span className={cx(styles.fitIcon, r.status === 'unmet' && styles.fitIconBad)}>
+              {r.status === 'unmet' ? '!' : <CheckIcon size={9} />}
+            </span>
+            <span className={styles.fitRowLabel}>{r.label}</span>
+            <span className={cx(styles.fitRowStatus, r.status !== 'met' && styles.fitRowMuted, r.status === 'unmet' && styles.fitRowBad)}>
+              {FIT_ROW_TEXT[r.status]}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-/** D-day 패널 + 캘린더에 마감일 등록. bar: 분석 화면의 가로형 */
-export function DeadlinePanel({
-  posting,
-  onAddCalendar,
-  bar,
-}: {
-  posting: Posting;
-  onAddCalendar: () => void;
-  bar?: boolean;
-}) {
-  const { deadlineType, deadline, deadlineNote } = posting;
-  const { label } = getDeadlineInfo(deadlineType, deadline);
-  const canAdd = deadlineType === '날짜' && Boolean(deadline) && label !== '마감';
+/** 체크 상태를 공고별로 브라우저에 저장 */
+function useChecklist(postingId: number) {
+  const key = `checklist-${postingId}`;
+  const [checked, setChecked] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? '[]');
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(checked));
+    } catch {
+      /* 저장 실패는 무시 */
+    }
+  }, [key, checked]);
+  const toggle = (item: string) =>
+    setChecked((c) => (c.includes(item) ? c.filter((v) => v !== item) : [...c, item]));
+  return { checked, toggle };
+}
+
+/** 우측: AI 지원 전략 + 제출 체크리스트 */
+export function StrategyPanel({ posting, strategy }: { posting: Posting; strategy: string[] }) {
+  const docs = posting.requiredDocuments;
+  const { checked, toggle } = useChecklist(posting.id);
+  const done = docs.filter((d) => checked.includes(d)).length;
 
   return (
-    <section className={cx(styles.deadlinePanel, bar && styles.deadlineBar)}>
-      <div className={styles.deadlineHead}>
-        <strong className={styles.dday}>{label}</strong>
-        <span className={styles.deadlineAt}>{formatDeadline(deadlineType, deadline, deadlineNote)}</span>
+    <section className={cx(styles.panel, styles.railPanel, styles.strategyPanel)}>
+      <div>
+        <h2 className={styles.strategyTitle}>
+          <SparkleIcon size={20} />
+          AI 지원 전략
+        </h2>
+        {strategy.length > 0 ? (
+          <ul className={styles.strategyNote}>
+            {strategy.map((s, i) => (
+              <li key={i}>{s}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className={cx(styles.strategyNote, styles.strategyEmpty)}>공고를 분석하면 AI가 지원 전략을 정리해 드려요.</p>
+        )}
       </div>
-      <Button variant="white" fullWidth={!bar} onClick={onAddCalendar} disabled={!canAdd}>
-        {canAdd ? '캘린더에 마감일 등록' : label === '마감' ? '이미 마감된 공고예요' : '마감일이 없어 등록할 수 없어요'}
-      </Button>
-    </section>
-  );
-}
 
-/** AI 지원 전략 · 체크리스트 */
-export function StrategyBox({ items, dashed }: { items: string[]; dashed?: boolean }) {
-  return (
-    <section className={cx(styles.panel, styles.strategy, dashed && styles.strategyDashed)}>
-      <h2 className={styles.strategyTitle}>
-        <SparkleIcon size={20} />
-        AI 지원 전략 · 체크리스트
-      </h2>
-      {items.length > 0 ? (
-        <ul className={styles.strategyList}>
-          {items.map((s, i) => (
-            <li key={i}>{s}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className={styles.strategyEmpty}>지원 전략을 준비 중이에요.</p>
-      )}
+      <div>
+        <div className={styles.checkHead}>
+          <h2>제출 체크리스트</h2>
+          {docs.length > 0 && (
+            <span>
+              {done} / {docs.length} 완료
+            </span>
+          )}
+        </div>
+        {docs.length > 0 ? (
+          <ul className={styles.checkItems}>
+            {docs.map((d) => {
+              const on = checked.includes(d);
+              return (
+                <li key={d}>
+                  <label className={cx(styles.checkItem, on && styles.checkItemDone)}>
+                    <input type="checkbox" checked={on} onChange={() => toggle(d)} />
+                    <span className={styles.checkBox}>{on && <CheckIcon size={10} />}</span>
+                    {d}
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className={styles.infoNone}>제출 서류 정보가 없어요.</p>
+        )}
+      </div>
     </section>
   );
 }

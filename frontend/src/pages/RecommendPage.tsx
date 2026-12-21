@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Chip, EmptyState, ErrorState, Skeleton, Tag } from '../components/common';
+import { Button, Chip, ErrorState, IllustState, Skeleton, Tag } from '../components/common';
 import { PostingCard } from '../components/posting/PostingCard';
 import { fetchRecommendations } from '../api/recommend';
 import { useAsync } from '../hooks/useAsync';
@@ -35,18 +35,21 @@ export default function RecommendPage() {
         </div>
       );
     if (error) return <ErrorState title="AI 추천을 불러오지 못했어요" message={error} onRetry={reload} />;
-    // 와이어프레임 "조건에 맞는 공고 없을 시"
+    // Figma "3. 맞춤 추천_공고 없을 시"
     if (list.length === 0)
       return (
-        <EmptyState
-          title="조건에 맞는 공고가 없어요"
-          description="관심 분야나 희망 공고 유형을 바꾸면 더 많은 공고를 추천받을 수 있어요."
-          action={
-            <Button variant="light" onClick={() => navigate('/onboarding')}>
-              내 정보 수정
-            </Button>
-          }
-        />
+        <section className={styles.emptyPanel}>
+          <IllustState
+            name="empty"
+            title="조건에 맞는 공고가 없어요."
+            description="정보를 수정하거나 공고 유형을 다시 설정해 보세요."
+            action={
+              <Button variant="primary" size="sm" className={styles.emptyBtn} onClick={() => navigate('/me')}>
+                내 정보 수정하기
+              </Button>
+            }
+          />
+        </section>
       );
 
     return (
@@ -75,6 +78,7 @@ export default function RecommendPage() {
 
   return (
     <>
+      <div className={styles.blobs} aria-hidden />
       <div className={styles.arc} aria-hidden />
       <div className={styles.container}>
         <div className={styles.recHead}>

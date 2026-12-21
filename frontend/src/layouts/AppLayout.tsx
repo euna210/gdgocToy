@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Link, NavLink, Navigate, Outlet, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, SearchIcon } from '../components/common';
 import { useProfileStore } from '../store/profileStore';
 import { cx } from '../utils/cx';
+import logoNavy from '../assets/figma/logo-navy.svg';
+import logoWhite from '../assets/figma/logo-white.svg';
 import styles from './layout.module.css';
 
 // 디자인 헤더 순서: 공고 찾기 · 공고 분석 · 맞춤 추천 · 캘린더 · 내 정보
@@ -14,11 +16,11 @@ const NAV_ITEMS = [
   { to: '/me', label: '내 정보' },
 ];
 
-export function Brand() {
+/** fitcok 로고 (Figma "fitcok 로고 A"). 파란 헤더에서는 흰색 */
+export function Brand({ white }: { white?: boolean }) {
   return (
-    <Link to="/" className={styles.brand}>
-      <span className={styles.logo} aria-hidden />
-      fitcok
+    <Link to="/" className={styles.brand} aria-label="fitcok 홈">
+      <img src={white ? logoWhite : logoNavy} alt="fitcok" width={124} height={38} />
     </Link>
   );
 }
@@ -75,7 +77,7 @@ export function BlueHeader() {
   return (
     <header className={cx(styles.header, styles.headerBlue)}>
       <div className={styles.headerInner}>
-        <Brand />
+        <Brand white />
       </div>
     </header>
   );
@@ -84,12 +86,15 @@ export function BlueHeader() {
 /** 공통 레이아웃. 프로필이 없으면 첫 화면(정보 입력)으로 보냄 */
 export function AppLayout() {
   const profile = useProfileStore((s) => s.profile);
+  const { pathname } = useLocation();
   if (!profile) return <Navigate to="/onboarding" replace />;
+  // 공고 찾기·맞춤 추천은 회색 배경, 나머지 화면은 연한 파란 배경 (Figma 기준)
+  const blue = pathname !== '/' && pathname !== '/recommend';
 
   return (
     <>
       <Header />
-      <main className={styles.main}>
+      <main className={cx(styles.main, blue && styles.mainBlue)}>
         <Outlet />
       </main>
     </>

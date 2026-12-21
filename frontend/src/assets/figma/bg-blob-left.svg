@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="880" height="880" viewBox="0 0 880 880" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Vector" opacity="0.55" d="M440 880C683.005 880 880 683.005 880 440C880 196.995 683.005 0 440 0C196.995 0 0 196.995 0 440C0 683.005 196.995 880 440 880Z" fill="url(#paint0_radial_0_126)"/>
+<defs>
+<radialGradient id="paint0_radial_0_126" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(440 440) scale(440)">
+<stop stop-color="#006EFF" stop-opacity="0.09"/>
+<stop offset="1" stop-color="#CFE6FF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

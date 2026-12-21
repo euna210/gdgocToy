@@ -7,3 +7,6 @@ export { Input, TextArea, FieldWrap } from './Field';
 export { Modal } from './Modal';
 export { LoadingState, EmptyState, ErrorState, Skeleton } from './States';
 export * from './Icons';
+export { IllustState } from './Illust';
+export { ILLUSTS } from './illusts';
+export type { IllustName } from './illusts';

@@ -58,11 +58,7 @@ export function ScrapButton({
     try {
       if (next) {
         const res = await addScrap(id);
-        showToast(
-          res.scheduleRegistered
-            ? '스크랩했어요. 캘린더에 마감일도 등록했어요.'
-            : '스크랩했어요. 마감일이 없어 일정은 등록되지 않았어요.',
-        );
+        showToast(res.scheduleRegistered ? '스크랩했어요 · 캘린더에 마감일도 등록했어요' : '스크랩했어요 · 마감일이 없어 일정은 등록되지 않았어요');
       } else {
         await removeScrap(id);
         showToast('스크랩을 취소했어요.');
@@ -70,7 +66,7 @@ export function ScrapButton({
       onChange?.(next);
     } catch (err) {
       setScrapped(id, !next); // 실패하면 되돌리기
-      showToast(getErrorMessage(err));
+      showToast(getErrorMessage(err), 'error');
     } finally {
       setBusy(false);
     }

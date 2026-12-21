@@ -63,3 +63,14 @@ export function formatDeadline(deadlineType: DeadlineType, deadline: string | nu
 export function toYmd(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
+
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+/** 상세 마감 줄: '2026.12.31 (목) 18:00 마감' */
+export function formatDeadlineLong(deadlineType: DeadlineType, deadline: string | null, note?: string | null): string {
+  if (deadlineType === '상시') return '상시 모집';
+  if (deadlineType === '미정' || !deadline) return '마감일 미정';
+  const d = parseDate(deadline);
+  const time = note?.match(/\d{1,2}:\d{2}/)?.[0];
+  return `${formatDate(deadline)} (${WEEKDAYS[d.getDay()]}) ${time ? `${time} ` : ''}마감`;
+}

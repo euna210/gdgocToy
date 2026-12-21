@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from 'react';
 import styles from './common.module.css';
 import { cx } from '../../utils/cx';
 
-export type ButtonVariant = 'primary' | 'light' | 'white' | 'navy' | 'outline' | 'ghost';
+export type ButtonVariant = 'primary' | 'light' | 'white' | 'navy' | 'dark' | 'outline' | 'ghost';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

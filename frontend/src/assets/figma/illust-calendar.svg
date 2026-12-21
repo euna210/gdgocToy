@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200" fill="none">
+<g id="Illust/ìºë¦°ë">
+<ellipse id="ground" cx="120" cy="178" rx="84" ry="11" fill="#EAF3FF" />
+<rect id="calendar body" x="46" y="30" width="148" height="138" rx="16" fill="#006EFF" />
+<rect id="page" x="54" y="60" width="132" height="100" rx="10" fill="white" />
+<rect id="ring left" x="80" y="18" width="12" height="28" rx="6" fill="#CFE6FF" />
+<rect id="ring right" x="148" y="18" width="12" height="28" rx="6" fill="#CFE6FF" />
+<rect id="date" x="66" y="72" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_2" x="95" y="72" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_3" x="124" y="72" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_4" x="153" y="72" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_5" x="66" y="100" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_6" x="95" y="100" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_7" x="153" y="100" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_8" x="66" y="128" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_9" x="95" y="128" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_10" x="124" y="128" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="date_11" x="153" y="128" width="20" height="16" rx="5" fill="#CFE6FF" />
+<rect id="deadline" x="120" y="95" width="28" height="26" rx="8" fill="#006EFF" />
+<path id="check" d="M127 108L132 113L141 102" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" />
+<path id="pin" d="M133 91L121 75C117.591 70.4547 117.043 64.3736 119.584 59.2918C122.125 54.21 127.319 51 133 51C138.682 51 143.876 54.21 146.416 59.2918C148.957 64.3736 148.409 70.4547 145 75L133 91Z" fill="#2B8AFE" stroke-width="3" stroke="white" />
+<circle id="pin dot" cx="133" cy="66" r="5" fill="white" />
+</g>
+</svg>

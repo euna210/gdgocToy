@@ -83,3 +83,22 @@ export function SparkleIcon({ size = 24, ...p }: IconProps) {
     </svg>
   );
 }
+
+/** ↗ 외부 링크 (원문 보기) */
+export function ExternalIcon({ size = 14, ...p }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" {...base(size, p)} strokeWidth={2}>
+      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </svg>
+  );
+}
+
+/** 파란 원 안의 체크 (내 정보와 일치, 충족한 조건) */
+export function CheckCircleIcon({ size = 14, ...p }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" width={size} height={size} aria-hidden {...p}>
+      <circle cx="8" cy="8" r="8" fill="currentColor" />
+      <path d="M4.6 8.2l2.3 2.2 4.5-4.7" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
