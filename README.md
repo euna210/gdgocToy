@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/fitcokLogo_dark.svg">
@@ -52,7 +52,7 @@ fitcok은 대학생이 자신에게 적합한 공고를 탐색하고,
 | Backend | Java 21, Spring Boot, Spring Data JPA, Gradle |
 | Database | H2 File Database |
 | AI Analysis | Python, FastAPI, Gemini |
-| AI Recommendation | Python, FastAPI |
+| AI Recommendation | Python, FastAPI, Gemini |
 | Design | Figma |
 | Collaboration | Git, GitHub |
 
@@ -130,7 +130,7 @@ gdgocToy/
 | 프론트엔드 | 5173 | React, TypeScript, Vite |
 | 백엔드   | 8080 | Spring Boot, Gradle, H2 |
 | AI1   | 8001 | FastAPI, Gemini         |
-| AI2   | 8002 | FastAPI                 |
+| AI2   | 8002 | FastAPI, Gemini        |
 
 ### 백엔드
 
@@ -180,6 +180,27 @@ $env:RECOMMENDER_LLM = "none"
 uvicorn api:app --port 8002
 ```
 
+Gemini 재랭킹을 사용하려면 `.env` 파일을 만들고 `RECOMMENDER_LLM`을 `gemini`로 설정합니다.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+`.env` 설정
+
+```dotenv
+GEMINI_API_KEY=발급받은키
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+```powershell
+$env:RECOMMENDER_BACKEND = "tfidf"
+$env:RECOMMENDER_LLM = "gemini"
+uvicorn api:app --port 8002
+```
+
+환경변수는 터미널을 새로 열 때마다 다시 설정하며, Gemini 키가 없거나 호출에 실패하면 규칙 기반 추천으로 자동 전환됩니다.
+
 ### 프론트엔드
 
 ```powershell
@@ -228,10 +249,10 @@ Spring Boot 기반의 15개 REST API를 제공합니다.
 
 ## 팀원 및 역할
 
-| 이름 | 역할 |
+| 역할 | GitHub |
 | --- | --- |
-| 박예림 | Planning & Design |
-| 최은빈 | Frontend |
-| 김주희 | Backend |
-| 김은아 | AI Analysis |
-| 윤채현 | AI Recommendation |
+| Planning & Design | [@yxcqw000](https://github.com/yxcqw000) |
+| Frontend | [@Eunbeen-zoey](https://github.com/Eunbeen-zoey) |
+| Backend | [@kimjuhi](https://github.com/kimjuhi) |
+| AI Analysis | [@euna210](https://github.com/euna210) |
+| AI Recommendation | [@lnye25](https://github.com/lnye25) |
