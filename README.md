@@ -1,4 +1,119 @@
-# gdgocToy
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/fitcokLogo_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/fitcokLogo_light.svg">
+  <img src="./docs/assets/fitcokLogo_light.svg" alt="fitcok" width="120" />
+</picture>
+
+**대학생을 위한 AI 맞춤형 공고 탐색 플랫폼**
+
+탐색부터 분석, 추천, 일정 관리까지.
+
+<br>
+
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+
+GDGoC Toy Project · Team 9
+
+</div>
+
+---
+
+## 프로젝트 소개
+
+fitcok은 대학생이 자신에게 적합한 공고를 탐색하고,
+지원 자격과 조건을 파악할 수 있도록 돕는 AI 기반 서비스입니다.
+
+여러 플랫폼에 흩어진 공모전, 인턴십, 장학금, 대외활동 정보를
+한곳에서 확인하고, 개인 프로필을 기반으로 맞춤형 공고를 추천받을 수 있습니다.
+
+## 주요 기능
+
+| 기능 | 설명 |
+| --- | --- |
+| 공고 탐색 | 공고 유형별 필터링, 키워드 검색 및 마감일순 정렬 |
+| 맞춤 추천 | 학년, 전공, 관심 분야, 활동 이력 및 스크랩 기반 공고 추천 |
+| AI 공고 분석 | URL 및 PDF 기반 공고 정보 구조화와 지원 조건 확인 |
+| 스크랩 | 관심 있는 공고 저장 및 관리 |
+| 마감 캘린더 | 스크랩한 공고의 유효한 마감일 자동 등록 및 일정 관리 |
+| 사용자 프로필 | 개인 정보 및 관심 분야 등록·수정 |
+
+## 기술 스택
+
+| 영역 | 기술 |
+| --- | --- |
+| Frontend | React, TypeScript, Vite |
+| Backend | Java 21, Spring Boot, Spring Data JPA, Gradle |
+| Database | H2 File Database |
+| AI Analysis | Python, FastAPI, Gemini |
+| AI Recommendation | Python, FastAPI, Gemini |
+| Design | Figma |
+| Collaboration | Git, GitHub |
+
+## 시스템 아키텍처
+
+프론트엔드, 백엔드, AI 분석 및 AI 추천 서버를 분리하여
+각 서비스의 역할과 책임을 구분했습니다.
+
+백엔드는 REST API를 통해 프론트엔드와 통신하며,
+AI 서버 연동 및 데이터 저장·관리를 담당합니다.
+
+```mermaid
+flowchart TD
+    U["User / Web Browser"]
+    FE["Frontend<br/>React · TypeScript · Vite<br/>Port 5173"]
+    BE["Backend<br/>Java 21 · Spring Boot<br/>Port 8080"]
+    DB[("H2 Database<br/>File Mode")]
+    AI1["AI1 · 공고 분석<br/>Python · FastAPI<br/>Port 8001"]
+    AI2["AI2 · 맞춤 추천<br/>Python · FastAPI<br/>Port 8002"]
+    GEMINI["Google Gemini API"]
+
+    U <-->|Web UI| FE
+    FE <-->|REST API / Vite Proxy| BE
+    BE <-->|Spring Data JPA| DB
+    BE <-->|POST /analyze| AI1
+    BE <-->|POST /recommend| AI2
+    AI1 <-->|Real Mode| GEMINI
+    AI2 -.->|Optional LLM| GEMINI
+```
+
+[시스템 아키텍처 및 데이터 흐름](./docs/architecture.md)
+
+## ERD
+
+사용자 프로필, 공고, 스크랩, 캘린더 일정을 중심으로
+데이터베이스를 설계했습니다.
+
+```mermaid
+erDiagram
+    USER_PROFILES ||--o{ SCRAPS : scraps
+    POSTINGS ||--o{ SCRAPS : referenced_by
+    USER_PROFILES ||--o{ SCHEDULES : manages
+    POSTINGS ||--o{ SCHEDULES : referenced_by
+```
+
+[상세 ERD 및 데이터 모델](./docs/erd.md)
+
+## 프로젝트 구조
+
+```text
+gdgocToy/
+├── frontend/       # React 프론트엔드
+├── backend/        # Spring Boot 백엔드
+├── ai1/            # AI 공고 분석 서버
+├── ai2/            # AI 맞춤 추천 서버
+├── docs/
+│   ├── api.md
+│   ├── architecture.md
+│   └── erd.md
+└── README.md
+```
 
 ## 로컬 실행 방법
 
@@ -15,7 +130,7 @@
 | 프론트엔드 | 5173 | React, TypeScript, Vite |
 | 백엔드   | 8080 | Spring Boot, Gradle, H2 |
 | AI1   | 8001 | FastAPI, Gemini         |
-| AI2   | 8002 | FastAPI,  Gemini        |
+| AI2   | 8002 | FastAPI, Gemini        |
 
 ### 백엔드
 
@@ -116,170 +231,28 @@ npm run dev
 | AI1   | [http://localhost:8001/docs](http://localhost:8001/docs)                 |
 | AI2   | [http://localhost:8002/docs](http://localhost:8002/docs)                 |
 
-
 ## API 명세
 
-### 공통 규칙
+Spring Boot 기반의 15개 REST API를 제공합니다.
 
-- Base URL: `/api` (개발 중에는 프론트 dev 서버가 `localhost:8080`으로 프록시)
-- 요청·응답: JSON, 필드 이름은 camelCase (PDF 업로드는 multipart/form-data)
-- 날짜: `YYYY-MM-DD` (예: `2026-12-31`)
-- 일시: ISO 8601 (예: `2026-12-31T18:00:00`)
-- 확인되지 않은 단일 값은 `null`, 배열은 `[]`로 반환
-- 에러: HTTP 상태 코드로 오류 유형을 구분하며, AI 분석·추천의 서비스 오류는 `message` 필드를 포함한 JSON으로 반환
-- `400` 입력 오류 · `404` 없음 · `422` 공고 내용을 읽을 수 없음 · `500` 서버 오류 · `503` AI 서비스 일시 오류
-- UUID는 사용자 식별 용도로 사용하며, 별도의 인증·인가 기능은 구현하지 않음
+| 영역 | API 수 | 주요 기능 |
+| --- | :---: | --- |
+| Profile | 3 | 프로필 등록, 조회, 수정 |
+| Posting | 2 | 공고 목록 및 상세 조회 |
+| Recommendation | 1 | 사용자 맞춤 추천 |
+| Analysis | 3 | URL, PDF, 텍스트 분석 |
+| Scrap | 3 | 스크랩 조회, 등록, 취소 |
+| Schedule | 3 | 일정 조회, 등록, 삭제 |
+| **Total** | **15** | |
 
-### API 목록
+[REST API 상세 명세](./docs/api.md)
 
-| 기능 | 메서드 | 경로 | 요청 | 응답 |
-| --- | --- | --- | --- | --- |
-| 프로필 등록 | `POST` | `/api/profiles` | `UserProfile` (id 제외) | `201` + `UserProfile` |
-| 내 프로필 조회 | `GET` | `/api/profiles/me` | - | `UserProfile` |
-| 프로필 수정 | `PUT` | `/api/profiles/me` | `UserProfile` (id 제외) | `UserProfile` |
-| 공고 목록 | `GET` | `/api/postings` | `?keyword=&type=&tag=&sort=deadline` | `Posting[]` |
-| 공고 상세 | `GET` | `/api/postings/{id}` | - | `Posting` |
-| 맞춤 추천 | `GET` | `/api/recommendations` | `?type=` (선택) | `Recommendation[]` |
-| URL 분석 | `POST` | `/api/analysis/url` | `{ "url": "..." }` | `AnalysisResult` |
-| PDF 분석 | `POST` | `/api/analysis/pdf` | `multipart/form-data`, 필드명 `file` | `AnalysisResult` |
-| 텍스트 분석 | `POST` | `/api/analysis/text` | `{ "text": "..." }` | `AnalysisResult` |
-| 스크랩 목록 | `GET` | `/api/scraps` | - | `Posting[]` |
-| 스크랩 등록 | `POST` | `/api/scraps/{postingId}` | - | `ScrapResult` |
-| 스크랩 취소 | `DELETE` | `/api/scraps/{postingId}` | - | `204 No Content` |
-| 일정 목록 | `GET` | `/api/schedules` | `?year=2026&month=12` | `Schedule[]` |
-| 일정 등록 | `POST` | `/api/schedules` | `{ "postingId": 1 }` | `Schedule` |
-| 일정 삭제 | `DELETE` | `/api/schedules/{id}` | - | `204 No Content` |
+## 팀원 및 역할
 
-### 사용자 식별
-
-- 별도 회원가입·로그인 없이 UUID 기반으로 사용자를 구분
-- 최초 프로필 등록(`POST /api/profiles`) 시 서버에서 UUID를 발급하고 응답의 `id`로 반환
-- 프론트엔드는 발급받은 `id`를 localStorage에 저장
-- 사용자별 API 요청 시 `X-User-Id` 헤더에 UUID 전달
-- 적용 대상: 내 프로필 조회·수정, 맞춤 추천, 스크랩, 일정 API
-- 사용자별 스크랩 여부가 필요한 공고 목록·상세 조회에도 해당 헤더 전달
-- 사용자 식별이 필수인 API에서 헤더 누락 시 `400` 반환
-- 잘못된 UUID 형식은 `400`, 존재하지 않는 사용자 ID는 `404` 반환
-- 공고 목록·상세 조회에서 헤더를 생략하면 `scrapped: false` 반환
-- 최초 프로필 등록 요청에는 해당 헤더가 필요하지 않음
-
-### 데이터 형식
-
-#### UserProfile
-
-| 필드 | 타입 | 설명 |
-| --- | --- | --- |
-| `id` | string | 사용자 UUID (서버 발급, 응답에 포함) |
-| `grade` | number | 학년 `1`~`4` (필수) |
-| `major` | string | 전공 (필수) |
-| `interests` | string[] | 관심 분야 (1개 이상, 공고 tags와 동일한 분류, 필수) |
-| `interestKeywords` | string[] | 세부 관심 키워드 (선택, 자유 입력, 최대 5개, 예: ["백엔드", "마케팅"]) |
-| `preferredTypes` | string[] | 희망 공고 유형 (선택) |
-| `activities` | string \| null | 수상/활동 이력 (선택) |
-| `teamPreference` | string \| null | `팀` / `개인` / `무관` (선택) |
-| `modePreference` | string \| null | `온라인` / `오프라인` / `무관` (선택) |
-
-> 선택 항목은 요청 시 생략 가능하며, 미입력된 배열은 `[]`, 단일 값은 `null`로 반환
-> 프로필 수정(PUT)은 전체 프로필 정보를 전달하는 방식
-> teamPreference, modePreference는 현재 FE 입력 화면에서 사용하지 않아도 됨
-#### Posting
-
-| 필드 | 타입 | 설명 |
-| --- | --- | --- |
-| `id` | number | 공고 ID |
-| `type` | string | `공모전` / `인턴십` / `장학금` / `대외활동` |
-| `title` | string | 제목 |
-| `organizer` | string \| null | 주최 |
-| `summary` | string \| null | 공고 요약 |
-| `applyStart` | string \| null | 접수 시작일 |
-| `deadline` | string \| null | 마감일 (`deadlineType`이 `날짜`일 때만) |
-| `deadlineType` | string | `날짜` / `상시` / `미정` |
-| `deadlineNote` | string \| null | 마감 시간 등 추가 정보 |
-| `link` | string \| null | 공고 원문 URL |
-| `imageUrl` | string \| null | 공고 이미지 URL |
-| `tags` | string[] | `IT/개발` / `디자인` / `마케팅` / `경영/창업` / `공학` / `인문/사회` / `예술/콘텐츠` / `기타` |
-| `mode` | string \| null | `온라인` / `오프라인` / `혼합` |
-| `participation` | string \| null | `개인` / `팀` / `둘다` |
-| `targetGroup` | string \| null | 지원 대상 |
-| `eligibilityText` | string[] | 지원 자격 |
-| `minGrade` | number \| null | 최소 학년 |
-| `maxGrade` | number \| null | 최대 학년 |
-| `allowedMajors` | string[] | 지원 가능 전공 |
-| `preferred` | string[] | 우대 조건 |
-| `requiredDocuments` | string[] | 제출 서류 |
-| `benefits` | string \| null | 혜택 |
-| `activityPeriod` | string \| null | 활동 기간 |
-| `extra` | object \| null | 공고 유형별 추가 정보 |
-| `createdAt` | string | 서비스 등록 일시 |
-| `scrapped` | boolean | 현재 사용자의 스크랩 여부 |
-
-#### Extra
-
-| 필드 | 타입 | 설명 |
-| --- | --- | --- |
-| `prizeDetail` | string | 시상 내역 |
-| `theme` | string | 공모 주제 |
-| `workLocation` | string | 근무 장소 |
-| `workSchedule` | string | 근무 일정 |
-| `pay` | string | 급여 |
-| `amount` | string | 장학금액 |
-| `selectionCount` | number | 선발 인원 |
-| `gpaRequirement` | string | 학점 조건 |
-
-> extra는 해당 공고에 존재하는 필드만 반환
-
-#### Recommendation
-
-| 필드 | 타입 | 설명 |
-| --- | --- | --- |
-| `posting` | Posting | 추천 공고 |
-| `score` | number | 추천 점수 `0`~`1` |
-| `fit.status` | string | `eligible`(지원 가능) / `partial`(일부 부족) |
-| `fit.met` | string[] | 충족한 조건 |
-| `fit.unmet` | string[] | 부족한 조건 |
-| `reason` | string | 추천 이유 (선택) |
-
-> 사용자 프로필, 공고 목록 및 스크랩 정보를 기반으로 AI2 서버에서 추천 결과를 생성한다.
-
-#### AnalysisResult
-
-| 필드 | 타입 | 설명 |
-| --- | --- | --- |
-| `posting` | Posting | 분석된 공고 (DB 저장 후 ID 포함) |
-| `strategy` | string[] | AI 지원 전략 (현재 버전에서는 빈 배열 반환) |
-
-#### ScrapResult
-
-| 필드 | 타입 | 설명 |
-| --- | --- | --- |
-| `postingId` | number | 공고 ID |
-| `scrapped` | boolean | 스크랩 여부 |
-| `scheduleRegistered` | boolean | 일정 등록 여부 |
-
-#### Schedule
-
-| 필드 | 타입 | 설명 |
-| --- | --- | --- |
-| `id` | number | 일정 ID |
-| `postingId` | number | 연결된 공고 ID |
-| `title` | string | 일정 제목 |
-| `date` | string | 일정 날짜 |
-
-### 참고 사항
-
-- 공고 정렬: `deadline`(마감 임박순) / `latest`(최신 등록순, createdAt 기준)
-- 분석 성공 시 공고를 DB에 저장하여 상세 조회, 스크랩 및 일정 등록에 활용
-- 지원 전략 미구현 시 `strategy: []` 반환
-- 스크랩 시 유효한 마감일이 있는 공고는 캘린더에 자동 등록
-- 상시·미정·마감일 누락·마감 종료 공고는 스크랩만 등록
-- 스크랩 및 일정 중복 등록 방지
-- 일정 제목은 `공고 제목 + 마감`, 일정 날짜는 공고 마감일을 기준으로 생성
-- 스크랩 취소 시 기존 캘린더 일정 유지
-- 캘린더 일정 삭제 시 기존 스크랩 유지
-- 등록 가능한 마감일이 없는 공고의 일정 등록 요청은 `400` 반환
-- 마감된 공고 및 필수 지원 자격 미충족 공고는 추천 대상에서 제외
-- 키워드 검색은 공고 제목, 주최 기관, 요약을 대상으로 수행
-- 마감 임박순 정렬은 모집 중인 공고, 상시·미정 등 마감일이 확정되지 않은 공고, 마감 종료 공고 순으로 표시
-- 공고 목록은 전체 결과를 반환하며, 서버 측 페이지네이션은 적용하지 않음
-- AI 분석을 통해 등록된 공고는 일반 공고와 동일하게 조회 가능
-- AI1 응답의 snake_case 필드는 camelCase로 변환하며, participation의 `무관`은 `둘다`로 정규화
+| 역할 | GitHub |
+| --- | --- |
+| Planning & Design | [@yxcqw000](https://github.com/yxcqw000) |
+| Frontend | [@Eunbeen-zoey](https://github.com/Eunbeen-zoey) |
+| Backend | [@kimjuhi](https://github.com/kimjuhi) |
+| AI Analysis | [@euna210](https://github.com/euna210) |
+| AI Recommendation | [@lnye25](https://github.com/lnye25) |
