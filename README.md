@@ -15,7 +15,7 @@
 | 프론트엔드 | 5173 | React, TypeScript, Vite |
 | 백엔드   | 8080 | Spring Boot, Gradle, H2 |
 | AI1   | 8001 | FastAPI, Gemini         |
-| AI2   | 8002 | FastAPI                 |
+| AI2   | 8002 | FastAPI,  Gemini        |
 
 ### 백엔드
 
@@ -64,6 +64,27 @@ $env:RECOMMENDER_BACKEND = "tfidf"
 $env:RECOMMENDER_LLM = "none"
 uvicorn api:app --port 8002
 ```
+
+Gemini 재랭킹을 사용하려면 `.env` 파일을 만들고 `RECOMMENDER_LLM`을 `gemini`로 설정합니다.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+`.env` 설정
+
+```dotenv
+GEMINI_API_KEY=발급받은키
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+```powershell
+$env:RECOMMENDER_BACKEND = "tfidf"
+$env:RECOMMENDER_LLM = "gemini"
+uvicorn api:app --port 8002
+```
+
+환경변수는 터미널을 새로 열 때마다 다시 설정하며, Gemini 키가 없거나 호출에 실패하면 규칙 기반 추천으로 자동 전환됩니다.
 
 ### 프론트엔드
 
